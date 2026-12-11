@@ -4,7 +4,9 @@
 
 ### *(K BNG BeamNG Multiplayer Hoster)* - **v0.8.0** *(Installer Edition)*
 
-**The All-In-One Automated BeamMP Hosting & Joining Tool**
+![Version](https://img.shields.io/badge/version-0.7.1.1-blue?style=flat-square)
+![Platform](https://img.shields.io/badge/platform-Windows-lightgrey?style=flat-square)
+![Status](https://img.shields.io/badge/status-active-brightgreen?style=flat-square)
 
 > **Download the latest release:** [GitHub Releases](https://github.com/YOUR_GITHUB_USERNAME/K-BNG-M-Hoster/releases/latest)
 
@@ -41,7 +43,7 @@
 
 ## How friends connect
 
-Pick **one** method:
+**The video tutorial shows you everything.** It goes through installing the app, setting up your server, choosing a VPN and making the network, and joining in BeamMP — from start to finish.
 
 | Method | When to use it | What friends do |
 |---|---|---|
