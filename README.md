@@ -2,214 +2,98 @@
 
 # K BNG M Hoster
 
-**Kinan BeamMP Multiplayer Hoster**
+### *(K BNG BeamNG Multiplayer Hoster)* - **v0.8.0** *(Installer Edition)*
 
 ![Version](https://img.shields.io/badge/version-0.7.1.1-blue?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey?style=flat-square)
 ![Status](https://img.shields.io/badge/status-active-brightgreen?style=flat-square)
 
-### The easy way to host a BeamNG.drive server with your friends
+> **Download the latest release:** [GitHub Releases](https://github.com/YOUR_GITHUB_USERNAME/K-BNG-M-Hoster/releases/latest)
 
-**v0.7.1.1 — New Command Centre, faster performance, better checks**
-
-[**⬇️ Download**](https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest) &nbsp;·&nbsp; [**▶️ Watch the tutorial**](https://youtu.be/lfS44IkpkBo) &nbsp;·&nbsp; [**💬 Join the Discord**](https://discord.gg/Ga5dpsMaqR)
-
-<br>
-
-<!-- [2] YOUTUBE TUTORIAL — clickable thumbnail, 16:9 -->
-<a href="https://youtu.be/lfS44IkpkBo">
-  <img src="https://img.youtube.com/vi/lfS44IkpkBo/maxresdefault.jpg"
-       alt="Watch the K BNG M Hoster tutorial"
-       width="760">
-</a>
-
-**▶️ [Watch the tutorial](https://youtu.be/lfS44IkpkBo)**
+> **Official download only:** Get K BNG M Hoster exclusively from the GitHub Releases page above. Please do **not** share, reupload, or forward this tool - everyone should download it from here so they always get the latest version.
 
 </div>
 
 ---
 
-> ⚠️ **Download it from here only**
-> Get K BNG M Hoster **only** from the [Releases page](https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest). Please don't share it, reupload it, or send it to other people. If everyone downloads from here, everyone gets the newest version and stays safe.
+## Installation & Usage
+
+1. Download `K BNG M Hoster Setup 0.8.0.exe` from the [latest GitHub Release](https://github.com/YOUR_GITHUB_USERNAME/K-BNG-M-Hoster/releases/latest).
+2. Run the installer. It installs K BNG M Hoster per-user (no administrator rights required) and creates Start Menu and Desktop shortcuts.
+3. Launch **K BNG M Hoster** from the desktop or Start Menu.
+4. On first launch, enter your free BeamMP server AuthKey from `https://keymaster.beammp.com` when prompted (stored privately on your PC, injected only while hosting).
+5. Press **Start** to host. The tool handles keys, ports, firewall, and VPN/tunnel networking for you. Friends join with one of the addresses shown on the Home/Dashboard page (LAN / VPN / FRP tunnel / public).
+6. To remove: use **Uninstall K BNG M Hoster** from the Start Menu (or the installed folder).
+
+**Unsupported/manual (optional):** the repository also still contains the legacy script edition
+(double-click `Start_Here.bat`, or `Server\Play_BeamMP.bat`). See `Server\README.txt`.
 
 ---
 
-## 🤖 What is K BNG M Hoster?
+## What it does
 
-**K BNG M Hoster** is a free Windows app that **automates the technical side of hosting a BeamNG.drive server** through **BeamMP** — installing mods, setting the server key, sorting the network, and launching the server.
+- **Starts and runs your BeamMP server** with one click - no config files, no console commands.
+- **Dashboard (`Ctrl+H`)** with telemetry (server state, port & protocol, visibility, reachability), AuthKey readiness, recommended friend route, and a connection matrix with one-click copy buttons.
+- **Server Settings (`Ctrl+T`):** server name, max players, max cars, port, IP lock, server key, searchable map picker, Public/Private visibility, and saved Presets.
+- **Scan & Fix (`Ctrl+F`):** checks key, port, firewall, VPNs, maps, CGNAT, and external reachability - each with its own one-click Fix, plus **Fix All Possible**.
+- **Network & Tunnels (`Ctrl+V`):** Radmin VPN / Hamachi / ZeroTier / Tailscale / Playit.gg helpers and a bundled **FRP tunnel** (no router port forwarding, works behind CGNAT).
+- **Mod Manager (`Ctrl+M`):** drag & drop `.zip` mods, multi-select enable/disable, and scan mods for safety.
+- **Cloud Transfer (`Ctrl+U`):** export server mods into cloud-sized chunks, install downloaded client mods, selectively delete client mods.
+- **Built-in Guide (`Ctrl+G`):** step-by-step interactive walkthrough.
 
-**No commands. No config files.** Everything is clicks in one window.
-
-You still choose the fun stuff: map, mods, title, description, visibility, tags.
-
-**The best part is presets.** A preset saves a whole server vibe — the map, the mods, the title, all of it. So switching vibes takes seconds. Touge tonight, drag racing tomorrow, free roam on the weekend — pick the preset and press start.
-
-**In one sentence:** K BNG M Hoster is a free Windows app that automates the technical side of hosting a BeamMP server for BeamNG.drive with no commands and no config files, plus presets that make switching server vibes fast and easy.
-
----
-
-## 🎬 Getting Started
+## How friends connect
 
 **The video tutorial shows you everything.** It goes through installing the app, setting up your server, choosing a VPN and making the network, and joining in BeamMP — from start to finish.
 
-<div align="center">
+| Method | When to use it | What friends do |
+|---|---|---|
+| **FRP tunnel** | Anywhere, even CGNAT - needs a shared frps server | Direct Connect to the FRP server address shown on your Stats page |
+| **Tailscale** | Easy, no router changes, private group | Join your Tailscale network, then Direct Connect to your Tailscale IP |
+| **Port forwarding** (Public) | You want anyone to find your server in the BeamMP list | Search your server name in the BeamMP browser, or Direct Connect to your public IP |
+| **P2P VPN** (Radmin / Hamachi / ZeroTier) | Your ISP blocks port forwarding (CGNAT) | Install the same VPN app, join your network, then Direct Connect to your VPN IP |
 
-### ▶️ [Watch the tutorial](https://youtu.be/lfS44IkpkBo)
+## License
 
-*First time hosting? Watch this first.*
-
-</div>
-
----
-
-<!-- [3] MAIN SCREENSHOT — Command Centre overview -->
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/60319916-7d2e-4196-8ca2-954eb1aa3f85"
-       alt="K BNG M Hoster Command Centre"
-       width="820">
-  <br>
-  <sub><i>The Command Centre — set up and start servers from one screen.</i></sub>
-</p>
+MIT - see [LICENSE](LICENSE).
 
 ---
 
-## ✨ What's New in v0.7.1.1
+## What changed from v0.7.1.1 to v0.8.0
 
-<!-- [4] BEFORE / AFTER — side by side -->
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/1715a6a3-2cb9-4722-9213-74a2e19b7b43"
-       alt="Old interface"
-       width="400">
-  <img src="https://github.com/user-attachments/assets/6b3d86f9-cbaf-488d-afe1-6acecf62140e"
-       alt="New Command Centre"
-       width="400">
-  <br>
-  <sub><i>Old interface (left) and the new Command Centre (right).</i></sub>
-</p>
+### Distribution & packaging
 
-- **New Command Centre** — everything on one screen.
-- **Faster** — the app opens quicker and runs smoother.
-- **Better checks** — it catches setup mistakes before you start the server.
-- **New design** by [`@bomberrie`](https://github.com/bomberrie).
+| Area | v0.7.1.1 (last release) | v0.8.0 |
+|---|---|---|
+| **Delivery** | ZIP archive extracted by hand | Single **Windows installer** (`K BNG M Hoster Setup 0.8.0.exe`) - per-user install (no admin needed), Start Menu + Desktop shortcuts, registered uninstaller |
+| **App shell** | PowerShell/WinForms scripts launched from `Start_Here.bat` | Packaged desktop application (Chromium/Electron shell `K BNG M Hoster.exe`) running the same PowerShell engine in the background |
+| **BeamMP server binary** | `BeamMP-Server.exe` tracked inside the repository | No longer tracked in the repo; ships inside the installer |
+| **FRP client** | Bundled `frp_0.70.1` zip tracked in the repo | Bundled in the packaged build; repo copy removed |
+| **License** | Proprietary EULA (LICENSE + in-app EULA gate) | **MIT License** (LICENSE files + in-app notice replaced) |
+| **Code signing** | Unsigned | Unsigned (unchanged) |
 
----
+### Features
 
-## 🎯 Features
+- **Installer:** automatic per-user installation, shortcuts, uninstaller (new in this format).
+- **New app surface:** the desktop app hosts the server engine headlessly; all v0.7.1.1 features (dashboard, settings, scan & fix, network/VPN manager, mod manager, cloud transfer, guide) remain available.
+- **VPN detection rework:** install detection no longer scans Start-Menu shortcuts (slow); uses a cached registry-only lookup with a `-Force` refresh option.
+- **VPN IP detection rework:** network adapters are enumerated via .NET APIs instead of PowerShell cmdlets - faster and more reliable IP lookups for Radmin/Hamachi/ZeroTier/Tailscale.
 
-<!-- [5] SCREENSHOT GRID — two across (add a third when you have it) -->
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/dbaba0f5-2b8e-4b08-a684-ad76f12549b4"
-       alt="Presets for every vibe"
-       width="360">
-  <img src="https://github.com/user-attachments/assets/8290c0fa-768f-44c5-96f8-d5f294f47b87"
-       alt="Mods handled for you"
-       width="360">
-</p>
+### Fixes & behavior changes
 
-- **No commands, no config files** — everything is done with clicks in the app
-- **Presets for fast switching** — save a server vibe once, then jump between vibes in seconds
-- **Mods handled for you** — the app installs and enables them
-- **One-click start** — the app sets the server key and launches the server
-- **VPN options with guided setup** — pick one from the list and the app walks you through the network *(the VPN isn't included — you install the one you choose)*
-- **Copy IP with one button** — send it to a friend, they paste it into BeamMP
-- **Checks your setup** before starting, so mistakes show up early
-- **Updates itself** from GitHub
+- Command Centre UI/UX overhaul and rendering performance work from the v0.7.1 line is included (dark carbon/orange design system, cached fonts/brushes/pens, double-buffered paint, cached page trees, batched log rendering).
+- Cleaner changelog and window title (attribution simplified).
+- Startup license gate now shows the MIT notice instead of the proprietary EULA text.
 
----
+### Removals & breaking changes
 
-## 📋 Requirements
+- **Repository no longer contains `BeamMP-Server.exe`:** ZIP-based distribution users must switch to the installer (or supply their own server binary).
+- **`Server/bin/frp_0.70.1_windows_amd64.zip` removed** from the repo (frpc is now packaged in the installer).
+- **Breaking:** `ServerConfig.toml` default map changed from `/levels/2k_sadamine/info.json` to `/levels/gridmap_v2/info.json`.
+- **Attribution & links:** author handles, social links, and hard-coded repository URLs were replaced with placeholders (`YOUR_GITHUB_USERNAME`, `YOUR_INVITE`, etc.) across docs, scripts, and the packaged app; set them to your own repository/community URLs where needed (update-check, issue-report, and license-version lookups use the placeholder repo URL).
+- **EULA gate relaxed:** acceptance tracking for the legacy script edition remains, but the enforced proprietary terms are gone (MIT applies).
 
-- **Windows 10 or 11 (64-bit)** — not tested on Linux yet
-- **BeamNG.drive** — newest version
-- A **BeamMP** account and server access — newest version
-- A **VPN** for private games — the app shows you a list of options, and you install the one you choose *(the VPN is not included in K BNG M Hoster)*
+### Configuration & metadata
 
----
-
-## 🛠️ Troubleshooting
-
-| Problem | What to do |
-|---|---|
-| The app won't open | Extract the ZIP first. Don't run it from inside the ZIP. |
-| The server won't start | Check your BeamMP server path and login in the Command Centre. |
-| Mods didn't load | Pick the preset again, and wait for the mods to finish before clicking Start Server. |
-| No VPN options showing | The app gives you a list of VPNs to pick from — it doesn't install one for you. Choose one, install it, then come back to the **Network and Tunnels** tab. |
-| Your friend can't join | They must join your VPN network **before** you start the server. Then send them the exact IP and port from the app, and they paste it into BeamMP's Direct Connect. |
-| You get a warning message | v0.7.1.1 checks your setup and tells you what's wrong. Read the message and fix what it points to. |
-
-*Still stuck? Watch the [tutorial](https://youtu.be/lfS44IkpkBo), ask in the [Discord](https://discord.gg/Ga5dpsMaqR), or open an [issue](https://github.com/Kinan0713/K-BNG-M-Hoster/issues) and include your log.*
-
----
-
-## ❤️ Support the Project
-
-K BNG M Hoster is free and always will be. If it saves you time, supporting on Patreon helps keep it updated and improving.
-
-<div align="center">
-
-### [❤️ Support on Patreon](https://patreon.com/KBNGMHosterbykinan)
-
-*Every bit helps — thank you.*
-
-</div>
-
-Other ways to help, at no cost:
-
-- ⭐ **Star the repo** — helps other players find it
-- 🐛 **Report bugs** — open an [issue](https://github.com/Kinan0713/K-BNG-M-Hoster/issues) with your log
-- 📣 **Share the tutorial** — send the [video](https://youtu.be/lfS44IkpkBo) to friends who want to host
-
----
-
-## 💬 Community & Socials
-
-Need help, want to find people to play with, or just want to see new updates first? Join the Discord.
-
-<div align="center">
-
-### [💬 Join the Discord server](https://discord.gg/Ga5dpsMaqR)
-
-<br>
-
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/kinan_sx240)
-[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtube.com/@kinan_sx240)
-[![TikTok](https://img.shields.io/badge/TikTok-000000?style=flat-square&logo=tiktok&logoColor=white)](https://www.tiktok.com/@kinan_sx240)
-
-</div>
-
-Follow for clips, updates and new releases:
-
-- **Instagram** — [@kinan_sx240](https://www.instagram.com/kinan_sx240)
-- **YouTube** — [@kinan_sx240](https://youtube.com/@kinan_sx240)
-- **TikTok** — [@kinan_sx240](https://www.tiktok.com/@kinan_sx240)
-
----
-
-## 🔗 Links
-
-| | |
-|---|---|
-| **Latest version** | [github.com/Kinan0713/K-BNG-M-Hoster/releases/latest](https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest) |
-| **Tutorial video** | [youtu.be/lfS44IkpkBo](https://youtu.be/lfS44IkpkBo) |
-| **Discord** | [discord.gg/Ga5dpsMaqR](https://discord.gg/Ga5dpsMaqR) |
-| **Patreon** | [patreon.com/KBNGMHosterbykinan](https://patreon.com/KBNGMHosterbykinan) |
-| **Instagram** | [@kinan_sx240](https://www.instagram.com/kinan_sx240) |
-| **YouTube** | [@kinan_sx240](https://youtube.com/@kinan_sx240) |
-| **TikTok** | [@kinan_sx240](https://www.tiktok.com/@kinan_sx240) |
-| **Report a problem** | [github.com/Kinan0713/K-BNG-M-Hoster/issues](https://github.com/Kinan0713/K-BNG-M-Hoster/issues) |
-| **Project page** | [github.com/Kinan0713/K-BNG-M-Hoster](https://github.com/Kinan0713/K-BNG-M-Hoster) |
-
----
-
-## 👏 Credits
-
-- **Made by** Kinan ([`@kinan_sx240`](https://github.com/Kinan0713))
-- **New design by** [`@bomberrie`](https://github.com/bomberrie)
-
----
-
-<div align="center">
-
-*If K BNG M Hoster saves you time, a ⭐ on the repo helps a lot.*
-
-</div>
+- `ServerConfig.toml`: default map changed to `gridmap_v2`; AuthKey stays empty by default (user-supplied).
+- `mods.json` (client mods manifest) reset/emptied in the packaged build.
+- `.gitignore` extended (Export/, Presets/, agent folders, OS temp files).

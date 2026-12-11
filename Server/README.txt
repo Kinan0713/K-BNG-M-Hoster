@@ -1,11 +1,11 @@
 # ðŸš— K BNG M HOSTER
 
-### *(Kinan BeamNG Multiplayer Hoster)* — **v0.7.1.1** *(Command Centre UI, Performance & Validation Overhaul)*
+### *(K BNG BeamNG Multiplayer Hoster)* — **v0.8.0** *(Installer Edition)*
 
 **The All-In-One Automated BeamMP Hosting & Joining Tool**
 
 > âš ï¸ **OFFICIAL DOWNLOAD ONLY** - This tool is distributed exclusively through the
-> GitHub Releases page: https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest
+> GitHub Releases page: https://github.com/YOUR_GITHUB_USERNAME/K-BNG-M-Hoster/releases/latest
 > Please do NOT share, reupload, or forward this tool to others - everyone should
 > download it from there so they always get the latest version.
 
@@ -24,7 +24,7 @@ That's everything. The tool handles the server key, settings, ports and problems
 
 ## ðŸ“Œ What is K BNG M Hoster?
 
-**K BNG M Hoster** (*Kinan BeamNG Multiplayer Hoster*) is an all-in-one automation utility designed to make hosting, configuring, and joining BeamMP multiplayer servers effortless. Built entirely from scratch, it handles process execution, automates background server management, and streamlines the direct connection workflow so you and your friends can drive together in seconds.
+**K BNG M Hoster** (*K BNG BeamNG Multiplayer Hoster*) is an all-in-one automation utility designed to make hosting, configuring, and joining BeamMP multiplayer servers effortless. Built entirely from scratch, it handles process execution, automates background server management, and streamlines the direct connection workflow so you and your friends can drive together in seconds.
 
 ### âœ¨ Key Features
 
@@ -235,47 +235,35 @@ To load custom vehicles, maps, or physics mods onto your server:
 
 ---
 
-## ðŸ‘‘ Credits & Ownership
+## ðŸ‘‘ Credits
 
-- **Sole Developer & Creator:** **Kinan** (`@kinan_sx240`)
-- *All original code, tools, scripts, and rights belong strictly and exclusively to the original author.*
-- **Official Discord:** https://discord.gg/2FxsJvKr4a (Innocent BeamMP Server Community)
+- **Original creators & community contributors:** the K BNG M Hoster Team
+- *All source code is released under the MIT License (see LICENSE).*
+- **Community Discord:** https://discord.gg/YOUR_INVITE
 
 ### ðŸ¤ Contributions
 
-- **`@bomberrie`** - v0.7.1 Command Center UI/UX Redesign & Performance Engineering:
+- **Community contributor** - v0.7.1 Command Center UI/UX Redesign & Performance Engineering:
   - Frameless dark Command Center layout with custom Win32/DWM window chrome and left sidebar navigation
   - BeamNG Carbon & Racing Orange (`#FF731D`) 5-tier surface hierarchy and custom owner-drawn controls
   - 4-Pill Telemetry KPI Strip, AuthKey readiness banner, Recommended Friend Route badge, and 5-row Connection Matrix
   - Rebuilt Guide & Walkthrough (`Ctrl+G`) with structured typography, callout badges, and quick-jump buttons
   - Zero-allocation GDI+ resource caching, hardware double-buffering, cached page trees (`< 1ms` switching), dirty-checked telemetry updates, and batched log rendering
-- **Ali Alldoboni** (`@alialldoboni`) - early co-development of the launcher:
+- **Community contributor** - early co-development of the launcher:
   - v0.2: initial launcher, README, server config, port fixes
   - v0.3: launcher bug fixes and improvements
   - v0.4: user-friendly features and auto-diagnostics
   - v0.5: zero-skill "Simplest Edition" - guided setup + auto-fix
   - v0.5.1 / v0.5.2: IPv4/IPv6 binding fixes so same-PC clients can connect
 
-*(Changes by contributors are merged only after review and approval by the maintainer.)*
+*(Changes by contributors are merged only after review and approval by the maintainers.)*
 
 ---
 
-## ðŸ“œ License & Legal
+## ðŸ“œ License
 
-This project is distributed under a proprietary EULA. By using this software you agree to its terms.
+This project is distributed under the **MIT License**. See the LICENSE file for the full text.
 
-**Permitted actions:**
-- Running the unmodified packaged software
-- Editing the server settings through the app's Settings tab
-- Adding your own mod files for server-side mod syncing
+**Permitted:** use, copy, modify, merge, publish, distribute, sublicense, and sell the software, provided the copyright notice and permission notice are included in all copies or substantial portions of the software.
 
-**Strictly prohibited:**
-- Modifying, patching, or reverse-engineering the internal scripts and logic
-- Decompiling or attempting to derive the source code of the software
-- Reuploading, mirroring, forking, redistributing, or selling the software
-- Sharing the ZIP or the tool itself outside the official GitHub Releases page
-- Using the software for paid hosting or commercial services without written permission
-- Removing, altering, or obscuring author attribution (Kinan / @kinan_sx240)
-- Accessing internal scripts or proprietary files not explicitly permitted
-
-**For permissions, DMCA, or legal inquiries:** open an issue on GitHub: https://github.com/Kinan0713/K-BNG-M-Hoster/issues
+**For permissions, DMCA, or legal inquiries:** open an issue on GitHub: https://github.com/YOUR_GITHUB_USERNAME/K-BNG-M-Hoster/issues

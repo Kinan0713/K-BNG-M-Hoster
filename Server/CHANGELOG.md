@@ -1,3 +1,24 @@
+## v0.8.0 - Installer Edition
+
+- **New installer-based distribution:** the whole tool now ships as a single
+  `K BNG M Hoster Setup 0.8.0.exe` installer (see the GitHub Releases page). The setup
+  installs the app per-user, creates Start Menu/Desktop shortcuts, and registers a
+  proper uninstaller - no manual ZIP extraction anymore.
+- **Desktop app shell:** the tool is now packaged as a native desktop application
+  ("K BNG M Hoster.exe") that runs the BeamMP server engine in the background.
+- **Server binary moved out of the repository:** `BeamMP-Server.exe` is no longer
+  tracked in the repo - it ships inside the installer.
+- **License change:** the proprietary EULA was replaced with the **MIT License** for the
+  source code in this repository (see LICENSE).
+- **Privacy fixes:** personal attributions, social links, and hard-coded repository
+  references were removed/replaced with placeholders in docs and code.
+- **Default map** changed to `/levels/gridmap_v2/info.json`.
+- **VPN detection improvements:** registry + start-menu detection was replaced with a
+  faster, cached registry-only check (no more start-menu scanning lag).
+- **VPN IP detection improvements:** network adapters are now enumerated through
+  .NET instead of cmdlets, fixing slow VPN IP lookups.
+- Bundled FRP client updated/simplified in the packaged build.
+
 ## v0.7.1.1 - Update 9: Validation & input fixes
 
 - **No more false-positive validation errors:** the server key check no longer rejects
@@ -14,7 +35,7 @@
   formats degrade to safe, valid TOML instead of blocking server execution, and a failed
   write keeps the previous config.
 
-## v0.7.1 - UI Overhaul & Performance (by @bomberrie)
+## v0.7.1 - UI Overhaul & Performance (community contribution)
 
 - Redesigned the dashboard and command center with a dark theme, sidebar navigation, and cleaner direct connect cards.
 - Optimized window rendering, scrolling, and page switching to reduce lag.
