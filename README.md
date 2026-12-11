@@ -2,69 +2,170 @@
 
 # K BNG M Hoster
 
-### *(K BNG BeamNG Multiplayer Hoster)* - **v0.8.0** *(Installer Edition)*
+**K BNG BeamNG Multiplayer Hoster** — *v0.8.0 (Installer Edition)*
 
-![Version](https://img.shields.io/badge/version-0.7.1.1-blue?style=flat-square)
-![Platform](https://img.shields.io/badge/platform-Windows-lightgrey?style=flat-square)
-![Status](https://img.shields.io/badge/status-active-brightgreen?style=flat-square)
+A one-click BeamMP server host for BeamNG.drive. No config files, no console commands, no port-forwarding headaches.
 
-> **Download the latest release:** [GitHub Releases](https://github.com/YOUR_GITHUB_USERNAME/K-BNG-M-Hoster/releases/latest)
+[![Version](https://img.shields.io/badge/version-0.8.0-blue?style=flat-square)](https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest)
+[![Platform](https://img.shields.io/badge/platform-Windows-lightgrey?style=flat-square)](#requirements)
+[![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+[![Status](https://img.shields.io/badge/status-active-brightgreen?style=flat-square)](#)
 
-> **Official download only:** Get K BNG M Hoster exclusively from the GitHub Releases page above. Please do **not** share, reupload, or forward this tool - everyone should download it from here so they always get the latest version.
+**[Download](https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest)** · **[Video Tutorial](https://youtu.be/lfS44IkpkBo)** · **[Discord](https://discord.gg/Ga5dpsMaqR)** · **[Report a Bug](https://github.com/Kinan0713/K-BNG-M-Hoster/issues)**
+
+> **Official download only.** Get K BNG M Hoster exclusively from the [GitHub Releases](https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest) page. Please do not share, reupload, or forward the installer — everyone should download it from here so they always get the latest version.
 
 </div>
 
 ---
 
-## Installation & Usage
+## Table of Contents
 
-1. Download `K BNG M Hoster Setup 0.8.0.exe` from the [latest GitHub Release](https://github.com/YOUR_GITHUB_USERNAME/K-BNG-M-Hoster/releases/latest).
-2. Run the installer. It installs K BNG M Hoster per-user (no administrator rights required) and creates Start Menu and Desktop shortcuts.
-3. Launch **K BNG M Hoster** from the desktop or Start Menu.
-4. On first launch, enter your free BeamMP server AuthKey from `https://keymaster.beammp.com` when prompted (stored privately on your PC, injected only while hosting).
-5. Press **Start** to host. The tool handles keys, ports, firewall, and VPN/tunnel networking for you. Friends join with one of the addresses shown on the Home/Dashboard page (LAN / VPN / FRP tunnel / public).
-6. To remove: use **Uninstall K BNG M Hoster** from the Start Menu (or the installed folder).
-
-**Unsupported/manual (optional):** the repository also still contains the legacy script edition
-(double-click `Start_Here.bat`, or `Server\Play_BeamMP.bat`). See `Server\README.txt`.
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Features](#features)
+- [How Friends Connect](#how-friends-connect)
+- [Community & Socials](#community--socials)
+- [Support the Project](#support-the-project)
+- [What's New in 0.8.0](#whats-new-in-080)
+- [License](#license)
+- [Credits](#credits)
 
 ---
 
-## What it does
+## Requirements
 
-- **Starts and runs your BeamMP server** with one click - no config files, no console commands.
-- **Dashboard (`Ctrl+H`)** with telemetry (server state, port & protocol, visibility, reachability), AuthKey readiness, recommended friend route, and a connection matrix with one-click copy buttons.
-- **Server Settings (`Ctrl+T`):** server name, max players, max cars, port, IP lock, server key, searchable map picker, Public/Private visibility, and saved Presets.
-- **Scan & Fix (`Ctrl+F`):** checks key, port, firewall, VPNs, maps, CGNAT, and external reachability - each with its own one-click Fix, plus **Fix All Possible**.
-- **Network & Tunnels (`Ctrl+V`):** Radmin VPN / Hamachi / ZeroTier / Tailscale / Playit.gg helpers and a bundled **FRP tunnel** (no router port forwarding, works behind CGNAT).
-- **Mod Manager (`Ctrl+M`):** drag & drop `.zip` mods, multi-select enable/disable, and scan mods for safety.
-- **Cloud Transfer (`Ctrl+U`):** export server mods into cloud-sized chunks, install downloaded client mods, selectively delete client mods.
-- **Built-in Guide (`Ctrl+G`):** step-by-step interactive walkthrough.
+| | |
+|---|---|
+| **Operating System** | Windows |
+| **Privileges** | Per-user install — **no administrator rights required** |
+| **BeamMP AuthKey (optional)** | **Only required for Public servers.** Private servers work fine without one. Free from [keymaster.beammp.com](https://keymaster.beammp.com). |
+| **Game** | BeamNG.drive on each machine that will play |
 
-## How friends connect
+---
 
-**The video tutorial shows you everything.** It goes through installing the app, setting up your server, choosing a VPN and making the network, and joining in BeamMP — from start to finish.
+## Installation
+
+1. Download **`K BNG M Hoster Setup 0.8.0.exe`** from the [latest GitHub Release](https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest).
+2. Run the installer. It installs per-user (no administrator rights required), creates Start Menu and Desktop shortcuts, and lets you **choose where the files are installed** instead of accepting the default folder — useful if you keep games and tools on a different drive.
+3. Launch **K BNG M Hoster** from the desktop or Start Menu.
+4. **(Public servers only)** If your server will be **Public**, enter your free BeamMP AuthKey from [keymaster.beammp.com](https://keymaster.beammp.com) when prompted. It's stored privately on your PC and injected only while hosting. Private servers can skip this step.
+5. Press **Start** to host. The tool handles keys, ports, firewall, and VPN/tunnel networking for you.
+6. To remove: use **Uninstall K BNG M Hoster** from the Start Menu (or the installed folder).
+
+> **The AuthKey is optional.** You only need one if your server is **Public** (listed in the BeamMP browser). If you keep your server **Private** — LAN, VPN, Tailscale, or FRP tunnel — it runs fine without an AuthKey.
+
+> **You only need to install once.** Starting with 0.8.0, the app **auto-updates itself** — it checks for new releases and installs them, so you don't have to re-download the installer every version.
+
+> **Hosting on a dedicated server or VPS?** Turn on **Force Mode** so the app starts the server with the minimum information it has, instead of waiting on input from someone sitting at the machine.
+
+> **Legacy script edition (optional, unsupported).** The repository still contains the original script-based edition — double-click `Start_Here.bat`, or run `Server\Play_BeamMP.bat`. See `Server\README.txt`. New users should use the installer.
+
+---
+
+## Features
+
+**Hosting**
+- **One-click server start** — launches and manages your BeamMP server with no config files or console commands.
+- **Dashboard** `Ctrl+H` — live telemetry (server state, port and protocol, visibility, reachability), AuthKey readiness, recommended friend route, and a connection matrix with one-click copy buttons.
+- **Server Settings** `Ctrl+T` — server name, max players, max cars, port, IP lock, server key, searchable map picker, Public/Private visibility, and saved presets. *Private servers don't require an AuthKey.*
+
+**Diagnostics**
+- **Scan & Fix** `Ctrl+F` — checks key, port, firewall, VPNs, maps, CGNAT, and external reachability. Each check has its own one-click **Fix**, plus **Fix All Possible**.
+
+**Networking**
+- **Network & Tunnels** `Ctrl+V` — helpers for Radmin VPN, Hamachi, ZeroTier, Tailscale, and Playit.gg, plus a bundled **FRP tunnel** (no router port forwarding, works behind CGNAT).
+
+**Content Management**
+- **Mod Manager** `Ctrl+M` — drag-and-drop `.zip` mods, multi-select enable/disable, and safety scanning.
+- **Cloud Transfer** `Ctrl+U` — export server mods into cloud-sized chunks, install downloaded client mods, and selectively delete client mods.
+- **Around 50% less disk used for mods** — mods are no longer duplicated into multiple folders around the install. One copy serves every place it's needed, so the mod footprint is roughly half what it used to be.
+
+**Deployment**
+- **Custom file locations** — you choose where files are located. Point the install folder, server files, and server mods folder wherever you like, so the app never collides with another BeamMP server, an existing BeamNG install, or a second copy of the tool.
+- **Force Mode** — forces the server to start with as little information as it has available. Built for server use: on a dedicated machine or VPS there's nobody at the keyboard to answer prompts, so Force Mode skips them and brings the server up with the minimum data it needs.
+
+**Interface**
+- **Redesigned UI** — a new look with animations and visual effects throughout the app.
+- **Simplified menus** — the layout has been reorganized so it's quicker to find what you need and easier for first-time users to work through.
+
+**Updates**
+- **Automatic updates** — the app checks for new releases and installs them on its own, so you stay on the latest version without re-downloading the installer each time.
+
+**Help**
+- **Built-in Guide** `Ctrl+G` — a step-by-step interactive walkthrough.
+
+---
+
+## How Friends Connect
+
+The [video tutorial](https://youtu.be/lfS44IkpkBo) covers the full flow from start to finish — installing the app, setting up the server, choosing a VPN, building the network, and joining in BeamMP.
 
 | Method | When to use it | What friends do |
 |---|---|---|
-| **FRP tunnel** | Anywhere, even CGNAT - needs a shared frps server | Direct Connect to the FRP server address shown on your Stats page |
+| **FRP tunnel** | Anywhere, even behind CGNAT — requires a shared frps server | Direct Connect to the FRP server address shown on your Stats page |
 | **Tailscale** | Easy, no router changes, private group | Join your Tailscale network, then Direct Connect to your Tailscale IP |
-| **Port forwarding** (Public) | You want anyone to find your server in the BeamMP list | Search your server name in the BeamMP browser, or Direct Connect to your public IP |
-| **P2P VPN** (Radmin / Hamachi / ZeroTier) | Your ISP blocks port forwarding (CGNAT) | Install the same VPN app, join your network, then Direct Connect to your VPN IP |
+| **Port forwarding** *(Public)* | You want anyone to find your server in the BeamMP list | Search your server name in the BeamMP browser, or Direct Connect to your public IP |
+| **P2P VPN** *(Radmin / Hamachi / ZeroTier)* | Your ISP blocks port forwarding (CGNAT) | Install the same VPN app, join your network, then Direct Connect to your VPN IP |
 
-## License
-
-MIT - see [LICENSE](LICENSE).
+> **AuthKey requirement.** Only the **Port forwarding (Public)** route needs a BeamMP AuthKey, because your server appears in the public BeamMP browser. The **Private** routes — FRP tunnel, Tailscale, and P2P VPN — don't need one.
 
 ---
 
-## What changed from v0.7.1.1 to v0.8.0
+## Community & Socials
 
-### Distribution & packaging
+Need help, want to find people to play with, or want to see new updates first? Join the Discord.
 
-| Area | v0.7.1.1 (last release) | v0.8.0 |
+<div align="center">
+
+### [💬 Join the Discord server](https://discord.gg/Ga5dpsMaqR)
+
+<br>
+
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/kinan_sx240)
+[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtube.com/@kinan_sx240)
+[![TikTok](https://img.shields.io/badge/TikTok-000000?style=flat-square&logo=tiktok&logoColor=white)](https://www.tiktok.com/@kinan_sx240)
+
+</div>
+
+Follow for clips, updates, and new releases:
+
+- **Instagram** — [@kinan_sx240](https://www.instagram.com/kinan_sx240)
+- **YouTube** — [@kinan_sx240](https://youtube.com/@kinan_sx240)
+- **TikTok** — [@kinan_sx240](https://www.tiktok.com/@kinan_sx240)
+
+---
+
+## Support the Project
+
+K BNG M Hoster is free and always will be. If it saves you time, supporting on Patreon helps keep it updated and improving.
+
+<div align="center">
+
+### [❤️ Support on Patreon](https://patreon.com/KBNGMHosterbykinan)
+
+*Every bit helps — thank you.*
+
+</div>
+
+Other ways to help, at no cost:
+
+- ⭐ **Star the repository** — helps other players find it.
+- 🐛 **Report bugs** — open an [issue](https://github.com/Kinan0713/K-BNG-M-Hoster/issues) with your log.
+- 📣 **Share the tutorial** — send the [video](https://youtu.be/lfS44IkpkBo) to friends who want to host.
+
+---
+
+## What's New in 0.8.0
+
+### Distribution & Packaging
+
+| Area | v0.7.1.1 | v0.8.0 |
 |---|---|---|
-| **Delivery** | ZIP archive extracted by hand | Single **Windows installer** (`K BNG M Hoster Setup 0.8.0.exe`) - per-user install (no admin needed), Start Menu + Desktop shortcuts, registered uninstaller |
+| **Delivery** | ZIP archive extracted by hand | Single **Windows installer** (`K BNG M Hoster Setup 0.8.0.exe`) — per-user install (no admin needed), Start Menu + Desktop shortcuts, registered uninstaller |
+| **Install location** | Wherever you unzipped it (fixed) | **You choose where files are located** during setup — install to any drive or folder |
+| **Updates** | Manual download of each new release | **Auto-update now works** — the app checks for and installs new versions on its own |
+| **Mod storage** | Mods duplicated across several folders | **Around 50% less disk used** — a single copy serves every place it's needed |
 | **App shell** | PowerShell/WinForms scripts launched from `Start_Here.bat` | Packaged desktop application (Chromium/Electron shell `K BNG M Hoster.exe`) running the same PowerShell engine in the background |
 | **BeamMP server binary** | `BeamMP-Server.exe` tracked inside the repository | No longer tracked in the repo; ships inside the installer |
 | **FRP client** | Bundled `frp_0.70.1` zip tracked in the repo | Bundled in the packaged build; repo copy removed |
@@ -73,27 +174,54 @@ MIT - see [LICENSE](LICENSE).
 
 ### Features
 
-- **Installer:** automatic per-user installation, shortcuts, uninstaller (new in this format).
-- **New app surface:** the desktop app hosts the server engine headlessly; all v0.7.1.1 features (dashboard, settings, scan & fix, network/VPN manager, mod manager, cloud transfer, guide) remain available.
-- **VPN detection rework:** install detection no longer scans Start-Menu shortcuts (slow); uses a cached registry-only lookup with a `-Force` refresh option.
-- **VPN IP detection rework:** network adapters are enumerated via .NET APIs instead of PowerShell cmdlets - faster and more reliable IP lookups for Radmin/Hamachi/ZeroTier/Tailscale.
+- **Installer** — automatic per-user installation, shortcuts, and uninstaller.
+- **New app surface** — the desktop app hosts the server engine headlessly; all v0.7.1.1 features (dashboard, settings, scan & fix, network/VPN manager, mod manager, cloud transfer, guide) remain available.
+- **VPN detection rework** — install detection no longer scans Start-Menu shortcuts (slow); it uses a cached registry-only lookup with a `-Force` refresh option.
+- **VPN IP detection rework** — network adapters are enumerated via .NET APIs instead of PowerShell cmdlets, giving faster and more reliable IP lookups for Radmin, Hamachi, ZeroTier, and Tailscale.
+- **Mod storage deduplicated** — the app no longer copies mods into every folder that needs them. A single stored copy is referenced from each location, cutting mod disk usage by roughly half and speeding up enable/disable on large mod collections.
 
-### Fixes & behavior changes
+### Requested by the Community
 
-- Command Centre UI/UX overhaul and rendering performance work from the v0.7.1 line is included (dark carbon/orange design system, cached fonts/brushes/pens, double-buffered paint, cached page trees, batched log rendering).
+- **Custom file locations** — you now choose where files are located. The app no longer assumes a single hard-coded path: the install folder, the server files, and the server mods folder can each live wherever you like. That means a second copy of the tool, an existing BeamMP server, or a shared BeamNG install no longer step on each other's files — no more "file already in use" or overwritten-config surprises when running more than one setup on the same machine.
+- **Force Mode** — forces the server to run with as little information as it has available. It's made for server use: on a dedicated machine, VPS, or spare always-on box there's nobody at the keyboard to answer prompts, so Force Mode starts the server with the minimum data it needs and keeps it running unattended and remote.
+- **Around 50% less space used for mods** — mods are no longer duplicated all around the place. Every folder that needs a mod now points at the same stored copy instead of keeping its own, so the same mod collection takes roughly half the disk it used to.
+- **User-selectable install path** in the setup wizard — the installation-side half of the custom-locations request.
+
+### Interface & Usability
+
+- **UI overhaul** — the whole app has been rebuilt with a new look, including animations and visual effects across the interface.
+- **Simplified menus** — navigation has been reorganized to be simpler and more direct, so users don't have a hard time finding their way around the app.
+- **Rendering performance** — cached fonts, brushes and pens, double-buffered paint, cached page trees, and batched log rendering keep the new visuals smooth.
+
+### Fixes & Behavior Changes
+
+- **Auto-update now works** — the app can check for and install new releases on its own, so you no longer have to re-download the installer for every update. (This relies on the update check pointing at the real repository URL — the placeholder URLs from the previous build are gone.)
+- **AuthKey is optional** — a BeamMP AuthKey is only needed for **Public** servers. **Private** servers run fine without one.
 - Cleaner changelog and window title (attribution simplified).
 - Startup license gate now shows the MIT notice instead of the proprietary EULA text.
 
-### Removals & breaking changes
+### Removals & Breaking Changes
 
-- **Repository no longer contains `BeamMP-Server.exe`:** ZIP-based distribution users must switch to the installer (or supply their own server binary).
+- **`BeamMP-Server.exe` is no longer in the repository** — ZIP-based distribution users must switch to the installer (or supply their own server binary).
 - **`Server/bin/frp_0.70.1_windows_amd64.zip` removed** from the repo (frpc is now packaged in the installer).
-- **Breaking:** `ServerConfig.toml` default map changed from `/levels/2k_sadamine/info.json` to `/levels/gridmap_v2/info.json`.
-- **Attribution & links:** author handles, social links, and hard-coded repository URLs were replaced with placeholders (`YOUR_GITHUB_USERNAME`, `YOUR_INVITE`, etc.) across docs, scripts, and the packaged app; set them to your own repository/community URLs where needed (update-check, issue-report, and license-version lookups use the placeholder repo URL).
-- **EULA gate relaxed:** acceptance tracking for the legacy script edition remains, but the enforced proprietary terms are gone (MIT applies).
+- **Breaking:** the `ServerConfig.toml` default map changed from `/levels/2k_sadamine/info.json` to `/levels/gridmap_v2/info.json`.
+- **Attribution & links** — author socials and community links are retained and point to the official channels: GitHub (`Kinan0713/K-BNG-M-Hoster`), Discord, Patreon, Instagram, YouTube, and TikTok (`@kinan_sx240`). Placeholder URLs were removed.
+- **EULA gate relaxed** — acceptance tracking for the legacy script edition remains, but the enforced proprietary terms are gone (MIT applies).
 
-### Configuration & metadata
+### Configuration & Metadata
 
-- `ServerConfig.toml`: default map changed to `gridmap_v2`; AuthKey stays empty by default (user-supplied).
-- `mods.json` (client mods manifest) reset/emptied in the packaged build.
-- `.gitignore` extended (Export/, Presets/, agent folders, OS temp files).
+- `ServerConfig.toml` — default map changed to `gridmap_v2`; AuthKey stays empty by default (user-supplied). Private servers can leave it empty permanently.
+- `mods.json` (client mods manifest) — reset/emptied in the packaged build.
+- `.gitignore` — extended (`Export/`, `Presets/`, agent folders, OS temp files).
+
+---
+
+## License
+
+Released under the **MIT License**. See [LICENSE](LICENSE) for details.
+
+---
+
+## Credits
+
+**Made by Kinan** — [github.com/Kinan0713](https://github.com/Kinan0713)
