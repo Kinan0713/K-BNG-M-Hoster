@@ -1,5 +1,5 @@
 # ========================================================================================
-# K BNG M Hoster v0.7.1.1 - Simplest Edition (GUI)
+# K BNG M Hoster v0.8.0 - Simplest Edition (GUI)
 # All logic lives in HosterCore.ps1 (single source of truth). This file is the window.
 # Start_Here.bat / Play_BeamMP.bat only launch this file.
 #
@@ -120,7 +120,7 @@ $script:State = @{
     Frp           = ''
     FrpError      = ''
 }
-$script:AppVersion = '0.7.1.1'
+$script:AppVersion = '0.8.0'
 $script:CorePath = Join-Path $PSScriptRoot 'HosterCore.ps1'
 $script:CoreText = "`$script:CorePath = '" + ($script:CorePath -replace "'", "''") + "'`r`n" + (Get-Content -LiteralPath $script:CorePath -Raw)
 $script:PendingAction = $null
@@ -1092,7 +1092,7 @@ function New-PageTop($Page, [string]$Title, [string]$Hint = '') {
 # ---------------------------------------------------------------------------------------
 $script:Form = New-Object System.Windows.Forms.Form
 Enable-DoubleBuffer $script:Form
-$script:Form.Text = 'K BNG M Hoster v0.7.1.1 - by Kinan (@kinan_sx240) & @bomberrie'
+$script:Form.Text = 'K BNG M Hoster v0.8.0'
 $script:Form.FormBorderStyle = 'None'
 $script:Form.Size = New-Object System.Drawing.Size(1100, 760)
 $script:Form.MinimumSize = New-Object System.Drawing.Size(980, 680)
@@ -1197,7 +1197,7 @@ $chipText.Location = New-Object System.Drawing.Point(0, 1)
 $chipText.Add_MouseDown($script:DragWindowHandler)
 $script:LblVersionChip.Controls.Add($chipText)
 
-$script:LblSubtitle = New-Lbl "BeamMP Server Command Center  $dot  FRP Tunnel + Playit.gg  $dot  by Kinan (@kinan_sx240)  $dot  UI by @bomberrie" $Theme.dim 8.5 20
+$script:LblSubtitle = New-Lbl "BeamMP Server Command Center  $dot  FRP Tunnel + Playit.gg  $dot  K BNG M Hoster Team" $Theme.dim 8.5 20
 $script:LblSubtitle.AutoSize = $false
 $script:LblSubtitle.AutoEllipsis = $true
 $script:LblSubtitle.TextAlign = [System.Drawing.ContentAlignment]::MiddleLeft
@@ -1406,7 +1406,7 @@ function Add-MenuItem([string]$Text, [string]$Tip, [scriptblock]$OnClick) {
 Add-MenuItem 'Guide & Walkthrough (Ctrl+G)' 'How everything works, step by step - the whole README inside the app.' { Show-GuidePage } | Out-Null
 Add-MenuItem 'Extra & Windows (Ctrl+E)' 'Open windows (restore them from here), and the one-click "Submit issue" button.' { Show-ExtraPage } | Out-Null
 Add-MenuItem 'Support (Discord)' 'Get help with K BNG M Hoster on Discord.' {
-    try { Start-Process "https://discord.gg/2Ckw5SgJvw" } catch { Add-Log '[INFO] Could not open Discord link. Please visit: https://discord.gg/2Ckw5SgJvw' }
+    try { Start-Process "https://discord.gg/YOUR_INVITE" } catch { Add-Log '[INFO] Could not open Discord link. Please visit: https://discord.gg/YOUR_INVITE' }
 } | Out-Null
 Add-MenuItem 'Open Hoster Folder' 'Open the K BNG M Hoster folder in Explorer.' { Start-Process explorer.exe -ArgumentList ('"' + $script:AppDir + '"') } | Out-Null
 $miClean = Add-MenuItem 'Clean Personal Info' 'Remove personal/runtime files (key, logs, webhook, IP files) so the folder is safe to zip and share.' { Run-CleanFlow }
@@ -4349,7 +4349,7 @@ function Submit-Issue {
         [System.Windows.Forms.Clipboard]::SetText($text)
         if ($script:IssueLog) { $script:IssueLog.Text = '[OK] Report copied to your clipboard.' }
         Add-Log '[OK] Problem report copied to the clipboard.'
-        Start-Process 'https://github.com/Kinan0713/K-BNG-M-Hoster/issues/new'
+        Start-Process 'https://github.com/YOUR_GITHUB_USERNAME/K-BNG-M-Hoster/issues/new'
         if ($script:IssueLog) { $script:IssueLog.Text += "  GitHub opened - paste it there (Ctrl+V)." }
         Add-Log '[INFO] GitHub issues page opened - paste the report there.'
     } catch {
@@ -4363,145 +4363,27 @@ function Submit-Issue {
 # DIALOGS
 # ---------------------------------------------------------------------------------------
 $LicenseFullText = @'
-PROPRIETARY LICENSE AGREEMENT (EULA)
-Product: K BNG M Hoster
-Licensor / Copyright Holder: Kinan (@kinan_sx240)
-Copyright (c) 2026 Kinan. All Rights Reserved.
+MIT License
 
-IMPORTANT --- READ CAREFULLY: BY DOWNLOADING, INSTALLING, ACCESSING, OR USING THE
-SOFTWARE, YOU ACCEPT AND AGREE TO THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
-DOWNLOAD, INSTALL, OR USE THE SOFTWARE.
+Copyright (c) 2026 K BNG M Hoster contributors
 
-1. DEFINITIONS
-1.1 "Software" means the K BNG M Hoster product and all components including
-    executables, packaged scripts, compiled files, configuration files, assets,
-    documentation, and all materials distributed by the Licensor.
-1.2 "Graphical User Interface (GUI)" means the complete, fully-automated
-    user-facing application that launches when executing start_here.bat. The
-    GUI is the sole and exclusive interface through which users interact with
-    and access all features, settings, customization options, mods, and server
-    management capabilities.
-1.3 "Licensor" means Kinan (@kinan_sx240), the copyright holder and creator.
-    "Licensee" means any person or entity that downloads, installs, accesses,
-    or uses the Software.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-2. LICENSE GRANT --- LIMITED USE
-2.1 Subject to strict compliance with this Agreement, the Licensor grants the
-    Licensee a limited, revocable, non-exclusive, non-transferable,
-    non-sublicensable license to:
-    (a) execute start_here.bat to launch the Software; and
-    (b) use the Software exclusively through the automatic Graphical User
-        Interface (GUI) for personal, non-commercial use only.
-2.2 All features, settings, customization options, mods, and server management
-    are fully accessible and completely automated within the GUI. The Licensee
-    may only interact with the Software through the GUI.
-2.3 All other rights remain reserved to the Licensor. Any use not expressly
-    permitted by Section 2.1 is strictly prohibited.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-3. PROHIBITED CONDUCT
-The Licensee shall not, directly or indirectly:
-3.1 Modify, patch, adapt, translate, reverse-engineer, or create derivative
-    works of the Software, including but not limited to the start_here.bat
-    file, the GUI, configuration files, scripts, libraries, or any other
-    components.
-3.2 Access, view, edit, or manipulate any files or the file system in any way
-    outside the GUI, including but not limited to configuration files, resource
-    directories, database files, or any internal data.
-3.3 Decompile, disassemble, obfuscate, or attempt to derive the source code,
-    algorithms, internal logic, or proprietary methods of the Software or the
-    GUI.
-3.4 Redistribute, reupload, repost, mirror, fork, publish, share, sell,
-    sublicense, lease, rent, lend, transfer, or otherwise make the Software or
-    any portion of it available to any third party by any means, except by
-    directing others to the official GitHub Releases page at
-    https://github.com/Kinan0713/K-BNG-M-Hoster/releases
-3.5 Use the Software as part of any paid hosting service, subscription service,
-    commercial product, or business offering without the Licensor's prior
-    written permission.
-3.6 Remove, alter, obscure, or bypass any attribution notice, copyright notice,
-    or license text that identifies the Licensor (including the name "Kinan"
-    and the handle @kinan_sx240).
-3.7 Attempt to circumvent, disable, or interfere with any security features,
-    copy protection, or access controls built into the Software or GUI.
-
-4. PERMITTED USER ACTIONS (CLARIFICATION)
-4.1 The Licensee may ONLY:
-    (a) execute start_here.bat to launch the Software; and
-    (b) interact exclusively with the automatic Graphical User Interface (GUI)
-        to access and use all available features.
-4.2 The GUI provides complete automation and all necessary functionality. No
-    manual configuration, file editing, or direct file system access is
-    required or permitted. Users accomplish all tasks through the GUI.
-4.3 Any interaction with the file system, configuration files, or components
-    outside the GUI is strictly prohibited and constitutes a breach of this
-    Agreement.
-
-5. INTELLECTUAL PROPERTY RIGHTS
-5.1 All intellectual property rights in the Software, including but not limited
-    to copyrights, patents, trademarks, trade secrets, and proprietary know-how,
-    belong exclusively to the Licensor.
-5.2 The Licensee acquires no ownership rights to the Software, only a limited
-    license to use it as expressly permitted by this Agreement.
-
-6. TERMINATION
-6.1 The Licensor may terminate this license immediately upon notice if the
-    Licensee breaches any term of this Agreement.
-6.2 Upon termination, the Licensee must immediately cease all use of the
-    Software and delete all copies of the Software from all devices.
-6.3 Sections 3, 5, 6.3, 7, 8, 9, and 10 survive termination of this Agreement.
-
-7. DISCLAIMER OF WARRANTY
-7.1 THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY
-    KIND, EXPRESS OR IMPLIED. THE LICENSOR DISCLAIMS ALL WARRANTIES, INCLUDING
-    BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
-    PURPOSE, AND NON-INFRINGEMENT.
-7.2 THE LICENSOR DOES NOT WARRANT THAT THE SOFTWARE WILL FUNCTION WITHOUT
-    INTERRUPTION OR ERROR, OR THAT ALL DEFECTS WILL BE CORRECTED.
-7.3 THE ENTIRE RISK ARISING OUT OF THE USE AND PERFORMANCE OF THE SOFTWARE
-    REMAINS WITH THE LICENSEE.
-
-8. LIMITATION OF LIABILITY
-8.1 TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSOR SHALL NOT
-    BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, PUNITIVE,
-    OR EXEMPLARY DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, DATA, OR
-    GOODWILL, ARISING OUT OF OR RELATED TO THE USE OF OR INABILITY TO USE THE
-    SOFTWARE, EVEN IF THE LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH
-    DAMAGES.
-8.2 THE LICENSOR'S TOTAL LIABILITY UNDER THIS AGREEMENT SHALL NOT EXCEED THE
-    AMOUNT PAID BY THE LICENSEE FOR THE SOFTWARE, IF ANY.
-
-9. ENFORCEMENT AND GOVERNING LAW
-9.1 This Agreement is governed by and construed in accordance with the laws of
-    Sweden, without regard to its conflict-of-law principles.
-9.2 The Licensor may seek to enforce this Agreement, including through injunctive
-    relief and damages, in any court of competent jurisdiction where the
-    Licensee resides, where the Software is used, where a breach has occurred,
-    or in any other jurisdiction where enforcement is possible.
-9.3 If any provision of this Agreement is found to be unenforceable, such
-    provision shall be modified to the minimum extent necessary to make it
-    enforceable, and the remaining provisions shall remain in full force.
-
-10. CONTACT AND DISPUTE RESOLUTION
-10.1 For legal inquiries, permissions requests, licensing questions, and DMCA
-     notices, please submit through the GitHub Issues page of the official
-     repository: https://github.com/Kinan0713/K-BNG-M-Hoster/issues
-10.2 The Licensor reserves the right to take legal action against any party
-     that violates this Agreement, including seeking damages, injunctive relief,
-     and recovery of attorney fees and costs.
-
-11. GENERAL PROVISIONS
-11.1 This Agreement constitutes the entire and exclusive agreement between the
-     parties regarding the Software and supersedes all prior agreements,
-     understandings, negotiations, and discussions, whether written or oral.
-11.2 The Licensee may not assign or transfer this license to any third party
-     without the Licensor's written consent.
-11.3 The Licensor may modify this Agreement at any time. Continued use of the
-     Software after modifications constitute acceptance of the modified terms.
-11.4 The failure of the Licensor to enforce any provision of this Agreement does
-     not constitute a waiver of that provision or any other provision.
-
-END OF AGREEMENT
-
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 '@
 
 function Show-EulaDialog {
@@ -4660,7 +4542,7 @@ function Test-LicenseNeedsAccept([string]$Local, [string]$Remote) {
 function Start-LicenseRemoteCheck {
     $body = @'
 try {
-    $r = Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/Kinan0713/K-BNG-M-Hoster/main/license_version.txt' -TimeoutSec 2 -ErrorAction Stop
+    $r = Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/K-BNG-M-Hoster/main/license_version.txt' -TimeoutSec 2 -ErrorAction Stop
     $v = ($r.Content -split "\r?\n" | Select-Object -First 1).Trim()
     if (-not $v) { return '' }
     return [string]$v
