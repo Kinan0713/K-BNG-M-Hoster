@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>K BNG M Hoster — Host BeamMP servers in one click.</title>
+<meta name="description" content="A beautifully simple BeamMP server host for BeamNG.drive. Stealth mode hides your IP for streamers. Free, open source, and made by Kinan (@Kinan0713)." />
+<meta name="theme-color" content="#050403" />
+<meta name="color-scheme" content="dark" />
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' rx='88' fill='%23DF8E2B'/%3E%3Cpath d='M186 114 L172 76 M192 110 L190 66 M203 112 L209 78' fill='none' stroke='%230B0B0B' stroke-width='10' stroke-linecap='round'/%3E%3Cpath d='M124 34 L140 150 L182 114 Z' fill='%23CE564B' stroke='%230B0B0B' stroke-width='18' stroke-linejoin='round'/%3E%3Cpath d='M168 252 L222 252 L256 342 L136 342 Z' fill='%23CE564B' stroke='%230B0B0B' stroke-width='18' stroke-linejoin='round'/%3E%3Cellipse cx='196' cy='180' rx='82' ry='85' fill='%23fff' stroke='%230B0B0B' stroke-width='18'/%3E%3Cellipse cx='164' cy='182' rx='26' ry='36' fill='%23fff' stroke='%230B0B0B' stroke-width='15'/%3E%3Cellipse cx='228' cy='182' rx='26' ry='36' fill='%23fff' stroke='%230B0B0B' stroke-width='15'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #050403;
+    --bg-2: #0a0705;
+    --surface: rgba(255, 255, 255, 0.045);
+    --surface-2: rgba(255, 255, 255, 0.075);
+    --surface-3: rgba(255, 255, 255, 0.11);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.17);
+    --text: #fbf7f1;
+    --text-2: #cfc3b5;
+    --muted: #958573;
+    --accent: #ff7a00;
+    --accent-2: #ff9e2c;
+    --accent-light: #ffb35c;
+    --success: #3ddc97;
+    --warn: #fbbf24;
+    --discord: #5865F2;
+    --discord-light: #a7adff;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --max: 1120px;
+    --gutter: clamp(18px, 4vw, 28px);
+    --nav-h: 56px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--nav-h) + 22px);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  /* Apple-like soft ambient light */
+  .ambient {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  }
+  .ambient::before {
+    content: "";
+    position: absolute; width: 1100px; height: 760px;
+    left: 50%; top: -420px; transform: translateX(-50%);
+    background: radial-gradient(ellipse, rgba(255, 122, 0, 0.22), rgba(255, 122, 0, 0.05) 45%, transparent 70%);
+    filter: blur(10px);
+  }
+  .ambient::after {
+    content: "";
+    position: absolute; width: 900px; height: 700px;
+    right: -380px; top: 38%;
+    background: radial-gradient(ellipse, rgba(206, 86, 75, 0.12), transparent 68%);
+    filter: blur(30px);
+  }
+
+  main, header, footer { position: relative; z-index: 2; }
+
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding-inline: max(var(--gutter), env(safe-area-inset-left));
+  }
+
+  ::selection { background: var(--accent); color: #140b02; }
+  a { color: var(--accent-light); text-decoration: none; transition: color .2s var(--ease); }
+  a:hover { color: #fff; }
+  button { font-family: inherit; cursor: pointer; }
+  svg { display: block; }
+  :focus-visible { outline: 2px solid var(--accent-light); outline-offset: 3px; border-radius: 6px; }
+
+  .skip-link {
+    position: fixed; top: -100px; left: 16px; z-index: 900;
+    background: var(--accent); color: #1a0d02;
+    padding: 10px 16px; border-radius: 999px; font-weight: 700;
+    transition: top .2s var(--ease);
+  }
+  .skip-link:focus { top: 12px; }
+
+  /* ---------- NAV (Apple-style translucent bar) ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 500;
+    padding-top: env(safe-area-inset-top);
+    background: rgba(5, 4, 3, 0.62);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid transparent;
+    transition: background .25s var(--ease), border-color .25s var(--ease);
+  }
+  .site-header.scrolled {
+    background: rgba(5, 4, 3, 0.84);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: var(--nav-h); gap: 14px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 9px;
+    font-weight: 700; font-size: 14.5px; letter-spacing: -0.015em;
+    color: var(--text); min-width: 0; white-space: nowrap;
+  }
+  .brand:hover { color: var(--text); }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: 8px; overflow: hidden;
+    background: #DF8E2B; border: 1.5px solid #0b0b0b; flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(255, 122, 0, 0.28);
+  }
+  .brand-mark svg { width: 100%; height: 100%; }
+  .brand-text { overflow: hidden; text-overflow: ellipsis; }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 2px;
+    font-size: 12.5px; font-weight: 500;
+  }
+  .nav-links a {
+    color: rgba(251, 247, 241, 0.74);
+    padding: 7px 11px; border-radius: 999px;
+    transition: color .2s var(--ease), background .2s var(--ease);
+  }
+  .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+  .nav-links a.active { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+
+  .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .live-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 600;
+    color: rgba(251, 247, 241, 0.72);
+    padding: 5px 9px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    white-space: nowrap;
+  }
+  .live-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--success); flex-shrink: 0;
+    box-shadow: 0 0 0 3px rgba(61, 220, 151, 0.18);
+    animation: pulseDot 2.4s infinite;
+  }
+  .live-pill.checking .live-dot { background: var(--warn); box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.16); }
+  .live-pill.offline .live-dot { background: var(--muted); box-shadow: none; animation: none; }
+  @keyframes pulseDot {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(61, 220, 151, 0.18); }
+    50% { box-shadow: 0 0 0 6px rgba(61, 220, 151, 0.03); }
+  }
+
+  .nav-discord {
+    width: 34px; height: 34px; border-radius: 999px;
+    display: grid; place-items: center;
+    background: rgba(88, 101, 242, 0.14);
+    border: 1px solid rgba(88, 101, 242, 0.32);
+    color: #c7ccff !important;
+    transition: background .2s, border-color .2s;
+  }
+  .nav-discord:hover { background: rgba(88, 101, 242, 0.26); border-color: var(--discord-light); }
+  .nav-discord svg { width: 15px; height: 15px; }
+
+  .nav-cta {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 34px; padding: 0 15px; border-radius: 999px;
+    background: var(--accent);
+    color: #170b02 !important;
+    font-weight: 700; font-size: 12.5px; line-height: 1;
+    box-shadow: 0 4px 16px rgba(255, 122, 0, 0.32);
+    white-space: nowrap;
+    transition: background .2s, transform .18s var(--ease);
+  }
+  .nav-cta:hover { background: var(--accent-2); transform: translateY(-1px); }
+
+  .menu-btn {
+    display: none; width: 34px; height: 34px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text); font-size: 15px;
+    align-items: center; justify-content: center;
+  }
+
+  @media (max-width: 960px) {
+    .nav-links {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background: rgba(9, 7, 5, 0.96);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 10px var(--gutter) 16px;
+      flex-direction: column; align-items: stretch; gap: 2px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 12px 14px; font-size: 14px; border-radius: 12px; }
+    .menu-btn { display: inline-flex; }
+    .live-pill { display: none; }
+  }
+  @media (max-width: 430px) {
+    .brand { font-size: 13.5px; }
+    .brand-mark { width: 26px; height: 26px; }
+    .nav-discord { display: none; }
+    .nav-cta { height: 32px; padding: 0 12px; font-size: 12px; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: clamp(72px, 11vw, 132px) 0 clamp(54px, 7vw, 88px);
+    text-align: center;
+    position: relative;
+  }
+  .hero-copy { max-width: 900px; margin: 0 auto; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
+    color: var(--accent-light);
+    padding: 6px 13px; border-radius: 999px;
+    background: rgba(255, 122, 0, 0.09);
+    border: 1px solid rgba(255, 122, 0, 0.22);
+    margin-bottom: 26px;
+  }
+  .hero-eyebrow .sep { opacity: .35; }
+
+  h1 {
+    font-weight: 800;
+    font-size: clamp(2.9rem, 7.6vw, 6.1rem);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+    margin-bottom: 24px;
+  }
+  h1 .grad {
+    background: linear-gradient(105deg, #ffe1b8 0%, #ffb35c 32%, #ff7a00 68%, #ce564b 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  .hero-lead {
+    font-size: clamp(1.08rem, 1.9vw, 1.35rem);
+    line-height: 1.45;
+    color: var(--text-2);
+    max-width: 620px;
+    margin: 0 auto 26px;
+    font-weight: 400;
+  }
+
+  .stealth-line {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: rgba(61, 220, 151, 0.08);
+    border: 1px solid rgba(61, 220, 151, 0.26);
+    color: #c8f7e3;
+    font-size: 13px; font-weight: 500;
+    margin-bottom: 32px;
+    max-width: 100%;
+    text-align: left;
+  }
+  .stealth-line strong { color: #7ff0c0; font-weight: 700; }
+  .stealth-line svg { width: 16px; height: 16px; color: var(--success); flex-shrink: 0; }
+
+  .cta-row {
+    display: flex; gap: 12px; justify-content: center;
+    flex-wrap: wrap; margin-bottom: 18px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 48px; padding: 0 24px; border-radius: 999px;
+    font-weight: 700; font-size: 15px; line-height: 1;
+    border: 1px solid transparent; white-space: nowrap;
+    transition: transform .18s var(--ease), background .2s, border-color .2s, box-shadow .2s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #180c02;
+    box-shadow: 0 8px 28px rgba(255, 122, 0, 0.34);
+  }
+  .btn-primary:hover {
+    background: var(--accent-2);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 34px rgba(255, 122, 0, 0.46);
+    color: #180c02;
+  }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.055);
+    color: var(--text);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.26);
+    color: var(--text);
+    transform: translateY(-2px);
+  }
+  .btn-discord {
+    background: #5865F2;
+    color: #fff;
+    box-shadow: 0 8px 26px rgba(88, 101, 242, 0.34);
+  }
+  .btn-discord:hover { background: #6b77f5; color: #fff; transform: translateY(-2px); }
+  .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .hero-meta {
+    display: flex; justify-content: center; flex-wrap: wrap;
+    gap: 6px 18px; font-size: 12px; color: var(--muted);
+  }
+  .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .hero-meta a { color: inherit; }
+  .hero-meta a:hover { color: var(--accent-light); }
+  .hero-meta svg { width: 13px; height: 13px; color: var(--accent); }
+
+  /* ---------- PRODUCT SHOT ---------- */
+  .product {
+    padding: 0 0 clamp(72px, 9vw, 120px);
+    position: relative;
+  }
+  .product-stage {
+    position: relative;
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+  .product-glow {
+    position: absolute; inset: 10% 4% -8%;
+    background: radial-gradient(ellipse at 50% 30%, rgba(255, 122, 0, 0.18), transparent 64%);
+    filter: blur(40px); pointer-events: none;
+  }
+
+  .shot-frame {
+    position: relative;
+    border-radius: 24px;
+    padding: 10px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035));
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow:
+      0 60px 140px rgba(0, 0, 0, 0.75),
+      0 0 0 1px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition: transform .5s var(--ease), border-color .3s;
+  }
+  .shot-frame:hover { border-color: rgba(255, 255, 255, 0.22); transform: translateY(-3px); }
+
+  .shot-topbar {
+    display: flex; align-items: center; gap: 9px;
+    padding: 4px 8px 11px;
+  }
+  .shot-dots { display: flex; gap: 6px; }
+  .shot-dots span { width: 9px; height: 9px; border-radius: 50%; background: #38322b; }
+  .shot-dots span:nth-child(1) { background: #ff5f57; }
+  .shot-dots span:nth-child(2) { background: #febc2e; }
+  .shot-dots span:nth-child(3) { background: #28c840; }
+  .shot-title {
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+    color: rgba(251, 247, 241, 0.55);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .shot-badge {
+    margin-left: auto; font-family: var(--font-mono);
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent-light);
+    white-space: nowrap;
+  }
+
+  .shot-viewport {
+    position: relative;
+    aspect-ratio: 1324 / 864;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #141518;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: zoom-in;
+  }
+  .shot-viewport img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+    display: block;
+    transition: transform .6s var(--ease);
+  }
+  .shot-viewport:hover img { transform: scale(1.012); }
+
+  .shot-zoom {
+    position: absolute; right: 14px; bottom: 14px; z-index: 3;
+    padding: 6px 11px; border-radius: 999px;
+    background: rgba(5, 4, 3, 0.76);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(251, 247, 241, 0.8);
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: 600;
+    backdrop-filter: blur(10px);
+    pointer-events: none;
+  }
+
+  /* Floating character chip on product shot */
+  .mascot-chip {
+    position: absolute; left: 22px; bottom: 22px; z-index: 5;
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 14px 8px 8px;
+    border-radius: 999px;
+    background: rgba(13, 10, 8, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    max-width: min(360px, calc(100% - 44px));
+  }
+  .mascot-chip:hover { border-color: rgba(255, 122, 0, 0.42); }
+
+  .char-frame {
+    position: relative; width: 44px; height: 44px;
+    flex-shrink: 0; user-select: none;
+  }
+  .char-clip {
+    width: 100%; height: 100%; border-radius: 999px;
+    border: 2px solid #0b0b0b; overflow: hidden; background: #DF8E2B;
+    box-shadow: 0 4px 14px rgba(255, 122, 0, 0.28);
+  }
+  .char-clip svg { width: 100%; height: 100%; }
+  .char-ring {
+    position: absolute; inset: -3px; border-radius: 999px;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    opacity: 0; pointer-events: none;
+  }
+  .char-frame.burst .char-ring { animation: ringBurst .6s ease-out; }
+  @keyframes ringBurst {
+    0% { opacity: .9; transform: scale(.86); }
+    100% { opacity: 0; transform: scale(1.3); }
+  }
+  .char-particles { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 5; }
+  .spark {
+    position: absolute; left: 50%; top: 50%;
+    width: 7px; height: 7px; border-radius: 50%; pointer-events: none;
+    animation: sparkOut .65s cubic-bezier(.16, 1, .3, 1) forwards;
+  }
+  @keyframes sparkOut {
+    0% { opacity: 1; transform: translate(0, 0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(.15); }
+  }
+
+  .char-root { transform-box: fill-box; transform-origin: 50% 100%; animation: charIdle 4.4s ease-in-out infinite; }
+  @keyframes charIdle { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-3px) rotate(.6deg); } }
+  .char-horn { transform-box: fill-box; transform-origin: 60% 90%; animation: hornWiggle 5.8s ease-in-out infinite; }
+  @keyframes hornWiggle { 0%,82%,100% { transform: rotate(0deg); } 87% { transform: rotate(-5deg); } 91% { transform: rotate(3deg); } 95% { transform: rotate(-1.2deg); } }
+  .char-spikes { transform-box: fill-box; transform-origin: 50% 100%; animation: spikesWiggle 3.8s ease-in-out infinite; }
+  @keyframes spikesWiggle { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(2.4deg); } }
+  .char-eyes { transform-box: fill-box; transform-origin: center; animation: charBlink 4.6s infinite; }
+  @keyframes charBlink { 0%,91%,100% { transform: scaleY(1); } 94% { transform: scaleY(.08); } 97% { transform: scaleY(1); } }
+  .char-look { transition: transform .32s var(--ease); }
+
+  .char-frame.hopping .char-root { animation: charHop .62s cubic-bezier(.34, 1.56, .64, 1); }
+  @keyframes charHop {
+    0% { transform: translateY(0) scale(1,1) rotate(0deg); }
+    25% { transform: translateY(-20px) scale(.95,1.07) rotate(-4deg); }
+    55% { transform: translateY(-4px) scale(1.06,.93) rotate(3deg); }
+    80% { transform: translateY(-7px) scale(.98,1.02) rotate(-1.5deg); }
+    100% { transform: translateY(0) scale(1,1) rotate(0deg); }
+  }
+
+  .mascot-chip-copy { min-width: 0; text-align: left; }
+  .mascot-chip-title {
+    font-size: 11.5px; font-weight: 700; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .mascot-chip-sub {
+    font-size: 10.5px; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  @media (max-width: 720px) {
+    .mascot-chip { position: relative; left: auto; bottom: auto; margin: 10px auto 0; }
+  }
+
+  /* Stats row under product */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    max-width: 1040px; margin: 46px auto 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .stat {
+    padding: 24px 12px; text-align: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+    font-weight: 700; letter-spacing: -0.04em; line-height: 1;
+    color: var(--text);
+  }
+  .stat-num .accent { color: var(--accent-light); }
+  .stat-label {
+    font-size: 12px; color: var(--muted); margin-top: 8px; font-weight: 500;
+  }
+  @media (max-width: 700px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: none; }
+    .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid rgba(255,255,255,0.07); }
+  }
+
+  /* ---------- SECTIONS ---------- */
+  .section { padding: clamp(84px, 11vw, 148px) 0; position: relative; }
+  .section-head { max-width: 720px; margin: 0 auto clamp(42px, 6vw, 72px); text-align: center; }
+  .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent-light);
+    margin-bottom: 14px;
+  }
+  .section-head h2 {
+    font-size: clamp(2rem, 4.6vw, 3.5rem);
+    font-weight: 800; letter-spacing: -0.045em;
+    line-height: 1.03; margin-bottom: 16px;
+  }
+  .section-head p {
+    font-size: clamp(1rem, 1.6vw, 1.16rem);
+    color: var(--text-2); max-width: 580px; margin: 0 auto;
+  }
+
+  /* ---------- STEALTH SPOTLIGHT ---------- */
+  .stealth-spotlight {
+    border-radius: 30px;
+    border: 1px solid rgba(61, 220, 151, 0.22);
+    background:
+      radial-gradient(700px circle at 85% 20%, rgba(61, 220, 151, 0.14), transparent 60%),
+      radial-gradient(500px circle at 10% 90%, rgba(255, 122, 0, 0.1), transparent 60%),
+      rgba(255, 255, 255, 0.035);
+    padding: clamp(30px, 5vw, 58px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .stealth-spotlight .eyebrow { color: #66e8b1; }
+  .stealth-spotlight h2 {
+    font-size: clamp(2rem, 4.4vw, 3.3rem);
+    font-weight: 800; letter-spacing: -0.045em;
+    line-height: 1.04; margin-bottom: 14px;
+  }
+  .stealth-spotlight p {
+    font-size: clamp(1rem, 1.5vw, 1.14rem);
+    color: var(--text-2); max-width: 540px;
+  }
+  .stealth-points {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px;
+  }
+  .stealth-point {
+    font-size: 12px; font-weight: 600; color: #bff5dc;
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(61, 220, 151, 0.1);
+    border: 1px solid rgba(61, 220, 151, 0.24);
+  }
+
+  .stealth-visual {
+    display: grid; place-items: center;
+  }
+  .stealth-card {
+    width: 100%; max-width: 280px;
+    background: rgba(8, 12, 10, 0.7);
+    border: 1px solid rgba(61, 220, 151, 0.28);
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(18px);
+  }
+  .stealth-card-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 12.5px;
+  }
+  .stealth-card-row:last-child { border-bottom: none; }
+  .stealth-card-row span:first-child { color: var(--muted); }
+  .stealth-card-row span:last-child { color: var(--text); font-weight: 600; font-family: var(--font-mono); font-size: 11.5px; }
+  .stealth-on {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: #5ee7ae; font-weight: 700; font-family: var(--font-sans); font-size: 12px;
+  }
+  .stealth-on i {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--success); display: inline-block;
+    box-shadow: 0 0 0 4px rgba(61, 220, 151, 0.14);
+  }
+  @media (max-width: 820px) {
+    .stealth-spotlight { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- FEATURES ---------- */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .feature {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+    padding: clamp(22px, 3vw, 30px);
+    transition: transform .3s var(--ease), border-color .3s, background .3s;
+  }
+  .feature:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.055);
+  }
+  .feature-icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: rgba(255, 122, 0, 0.13);
+    border: 1px solid rgba(255, 122, 0, 0.22);
+    color: var(--accent-light);
+    margin-bottom: 18px;
+  }
+  .feature-icon svg { width: 20px; height: 20px; }
+  .feature h3 {
+    font-size: 1.12rem; font-weight: 700; letter-spacing: -0.015em;
+    margin-bottom: 8px;
+  }
+  .feature p {
+    font-size: 14px; color: var(--text-2); line-height: 1.55;
+  }
+  .feature.stealth-feature {
+    border-color: rgba(61, 220, 151, 0.26);
+    background: linear-gradient(180deg, rgba(17, 23, 19, 0.9), rgba(11, 14, 12, 0.9));
+  }
+  .feature.stealth-feature .feature-icon {
+    background: rgba(61, 220, 151, 0.12);
+    border-color: rgba(61, 220, 151, 0.28);
+    color: #5ee7ae;
+  }
+  .feature-tag {
+    display: inline-block;
+    font-family: var(--font-mono); font-size: 9px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #5ee7ae;
+    background: rgba(61, 220, 151, 0.1);
+    border: 1px solid rgba(61, 220, 151, 0.24);
+    padding: 3px 8px; border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .feature.wide { grid-column: span 2; }
+  .feature-note {
+    font-size: 12px; color: var(--muted);
+    text-align: center; margin-top: 20px;
+  }
+  @media (max-width: 900px) {
+    .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .feature.wide { grid-column: auto; }
+  }
+  @media (max-width: 560px) {
+    .feature-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- NETWORKING ---------- */
+  .network-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: clamp(22px, 4vw, 40px);
+    align-items: center;
+  }
+  .route-list { display: grid; gap: 10px; }
+  .route {
+    display: flex; align-items: center; gap: 13px;
+    padding: 15px 17px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    transition: border-color .2s, background .2s, transform .2s;
+  }
+  .route:hover {
+    border-color: rgba(255, 255, 255, 0.17);
+    background: rgba(255, 255, 255, 0.055);
+    transform: translateX(4px);
+  }
+  .route-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: grid; place-items: center; flex-shrink: 0;
+    background: rgba(255, 122, 0, 0.12); color: var(--accent-light);
+  }
+  .route-icon svg { width: 17px; height: 17px; }
+  .route-body { flex: 1; min-width: 0; }
+  .route-name { font-size: 14.2px; font-weight: 600; }
+  .route-desc { font-size: 12.2px; color: var(--muted); }
+  .route-tag {
+    font-family: var(--font-mono); font-size: 9px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--success);
+    background: rgba(61, 220, 151, 0.1);
+    border: 1px solid rgba(61, 220, 151, 0.22);
+    padding: 4px 8px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .network-callout {
+    border-radius: 22px;
+    padding: clamp(24px, 3.4vw, 34px);
+    background: linear-gradient(145deg, rgba(255, 122, 0, 0.1), rgba(206, 86, 75, 0.08));
+    border: 1px solid rgba(255, 122, 0, 0.22);
+  }
+  .network-callout h3 {
+    font-size: 1.22rem; font-weight: 700; letter-spacing: -0.02em;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .network-callout h3 svg { width: 19px; height: 19px; color: var(--accent-light); flex-shrink: 0; }
+  .network-callout p { font-size: 14.2px; color: var(--text-2); line-height: 1.6; }
+  .network-callout p + p { margin-top: 10px; }
+  @media (max-width: 820px) {
+    .network-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- COMMUNITY ---------- */
+  .discord-banner {
+    border-radius: 30px;
+    padding: clamp(32px, 5vw, 58px);
+    border: 1px solid rgba(88, 101, 242, 0.32);
+    background:
+      radial-gradient(600px circle at 85% 10%, rgba(88, 101, 242, 0.26), transparent 60%),
+      radial-gradient(450px circle at 5% 90%, rgba(255, 122, 0, 0.12), transparent 60%),
+      rgba(255, 255, 255, 0.035);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 28px;
+    align-items: center;
+  }
+  .discord-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .discord-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: rgba(88, 101, 242, 0.2);
+    border: 1px solid rgba(88, 101, 242, 0.42);
+    color: #c7ccff;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .discord-icon svg { width: 23px; height: 23px; }
+  .discord-kicker {
+    font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #aeb6ff; margin-bottom: 2px;
+  }
+  .discord-banner h2 {
+    font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+    font-weight: 800; letter-spacing: -0.035em; line-height: 1.05;
+  }
+  .discord-banner p {
+    font-size: clamp(0.98rem, 1.4vw, 1.08rem);
+    color: var(--text-2); max-width: 520px;
+  }
+  .discord-actions {
+    display: flex; flex-direction: column; gap: 10px; min-width: 200px;
+  }
+  .discord-actions .btn { width: 100%; }
+  @media (max-width: 760px) {
+    .discord-banner { grid-template-columns: 1fr; }
+    .discord-actions { flex-direction: row; flex-wrap: wrap; }
+    .discord-actions .btn { flex: 1 1 170px; width: auto; }
+  }
+
+  /* ---------- CHANGELOG ---------- */
+  .release-list { display: grid; gap: 12px; max-width: 880px; margin: 0 auto; }
+  .release {
+    display: grid; grid-template-columns: 150px minmax(0, 1fr);
+    gap: 22px;
+    padding: clamp(20px, 3vw, 28px);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .release-ver {
+    font-family: var(--font-mono); font-size: 15px; font-weight: 700;
+    color: var(--accent-light); display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .latest-badge {
+    font-family: var(--font-sans); font-size: 9px; font-weight: 800;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    background: var(--accent); color: #140b02;
+    padding: 2px 7px; border-radius: 999px;
+  }
+  .release-date { font-size: 12px; color: var(--muted); margin-top: 5px; }
+  .release h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 10px; }
+  .release ul { list-style: none; display: grid; gap: 7px; }
+  .release li {
+    font-size: 13.8px; color: var(--text-2);
+    padding-left: 16px; position: relative;
+  }
+  .release li::before {
+    content: ""; position: absolute; left: 2px; top: 8px;
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--accent);
+  }
+  .release-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 14px; font-size: 13px; font-weight: 600;
+    color: var(--accent-light);
+  }
+  @media (max-width: 620px) {
+    .release { grid-template-columns: 1fr; gap: 10px; }
+  }
+
+  /* ---------- CREATOR ---------- */
+  .creator-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .creator-stage {
+    position: relative; display: grid; place-items: center;
+  }
+  .creator-ring {
+    position: absolute;
+    width: clamp(230px, 26vw, 300px);
+    height: clamp(230px, 26vw, 300px);
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 122, 0, 0.28);
+    animation: spin 44s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .creator-frame.char-frame {
+    width: clamp(190px, 22vw, 250px);
+    height: clamp(190px, 22vw, 250px);
+    z-index: 1;
+  }
+  .creator-frame .char-clip {
+    border-radius: 34px;
+    border-width: 3px;
+    box-shadow: 0 30px 80px rgba(255, 122, 0, 0.25);
+  }
+  .creator-caption {
+    margin-top: 18px; font-size: 12px; color: var(--muted);
+    text-align: center; min-height: 18px; padding-inline: 12px;
+  }
+
+  .creator-copy h3 {
+    font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+    font-weight: 800; letter-spacing: -0.04em; margin-bottom: 4px;
+  }
+  .creator-handle {
+    font-family: var(--font-mono); font-size: 13px; font-weight: 600;
+    color: var(--accent); margin-bottom: 18px;
+  }
+  .creator-handle a { color: var(--accent); }
+  .creator-handle a:hover { color: var(--accent-light); }
+  .creator-copy p {
+    font-size: clamp(0.98rem, 1.4vw, 1.08rem);
+    color: var(--text-2); line-height: 1.68; margin-bottom: 14px;
+  }
+
+  .socials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: 9px;
+    margin-top: 24px;
+  }
+  .social {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    transition: border-color .2s, background .2s, transform .2s;
+  }
+  .social:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateY(-2px);
+    color: var(--text);
+  }
+  .social-icon {
+    width: 30px; height: 30px; border-radius: 8px;
+    display: grid; place-items: center; flex-shrink: 0;
+    background: rgba(255, 122, 0, 0.12); color: var(--accent-light);
+  }
+  .social.discord-social .social-icon {
+    background: rgba(88, 101, 242, 0.18); color: #c7ccff;
+  }
+  .social-icon svg { width: 15px; height: 15px; }
+  .social-name { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.2; }
+  .social-handle { display: block; font-size: 10.8px; color: var(--muted); font-family: var(--font-mono); }
+  @media (max-width: 820px) {
+    .creator-grid { grid-template-columns: 1fr; gap: 34px; }
+    .creator-stage { order: -1; }
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq-list { max-width: 760px; margin: 0 auto; display: grid; gap: 8px; }
+  .faq-item {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color .2s, background .2s;
+  }
+  .faq-item[open] {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .faq-item summary {
+    list-style: none;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; padding: 17px 20px;
+    cursor: pointer;
+    font-size: 14.5px; font-weight: 600; color: var(--text);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-plus {
+    width: 24px; height: 24px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    display: grid; place-items: center; flex-shrink: 0;
+    font-size: 14px; line-height: 1; color: var(--accent-light);
+    transition: transform .2s, background .2s;
+  }
+  .faq-item[open] .faq-plus { transform: rotate(45deg); background: rgba(255, 122, 0, 0.14); }
+  .faq-a {
+    padding: 0 20px 18px;
+    font-size: 14px; line-height: 1.65; color: var(--text-2);
+    max-width: 64ch;
+  }
+  .faq-a a { text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta {
+    text-align: center;
+    padding: clamp(70px, 10vw, 130px) 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    background:
+      radial-gradient(700px circle at 50% 0%, rgba(255, 122, 0, 0.16), transparent 62%),
+      radial-gradient(500px circle at 50% 100%, rgba(88, 101, 242, 0.09), transparent 62%);
+  }
+  .final-cta h2 {
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 800; letter-spacing: -0.05em;
+    line-height: 1.03; margin-bottom: 14px;
+  }
+  .final-cta p {
+    font-size: clamp(1rem, 1.6vw, 1.16rem);
+    color: var(--text-2);
+    max-width: 520px; margin: 0 auto 28px;
+  }
+  .final-cta .cta-row { margin-bottom: 0; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    padding: 36px 0 34px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.1fr;
+    gap: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .footer-brand {
+    display: flex; align-items: center; gap: 9px;
+    font-weight: 700; color: var(--text); font-size: 14px; margin-bottom: 10px;
+  }
+  .footer-brand .brand-mark { width: 26px; height: 26px; border-radius: 7px; }
+  .footer-col h4 {
+    font-size: 10.5px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(251, 247, 241, 0.72); margin-bottom: 12px;
+  }
+  .footer-col a {
+    display: block; color: var(--muted);
+    padding: 4px 0; font-size: 12.8px;
+  }
+  .footer-col a:hover { color: var(--accent-light); }
+  .footer-bottom {
+    padding-top: 22px;
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    font-size: 11.8px;
+  }
+  @media (max-width: 760px) {
+    .footer-top { grid-template-columns: repeat(2, 1fr); }
+    .footer-top > div:first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 440px) {
+    .footer-top { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- BACK TO TOP ---------- */
+  .to-top {
+    position: fixed;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    z-index: 400;
+    width: 42px; height: 42px; border-radius: 999px;
+    background: rgba(20, 16, 13, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--accent-light);
+    font-size: 16px;
+    display: grid; place-items: center;
+    backdrop-filter: blur(14px);
+    opacity: 0; pointer-events: none; transform: translateY(10px);
+    transition: opacity .25s, transform .25s, border-color .2s;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+  }
+  .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+  .to-top:hover { border-color: rgba(255, 122, 0, 0.5); }
+
+  /* ---------- REVEAL ---------- */
+  .reveal {
+    opacity: 0; translate: 0 22px;
+    transition: opacity .8s var(--ease), translate .8s var(--ease);
+  }
+  .reveal.in { opacity: 1; translate: 0 0; }
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 800;
+    background: rgba(3, 2, 2, 0.9);
+    backdrop-filter: blur(18px);
+    display: grid; place-items: center;
+    padding: clamp(14px, 3vw, 34px);
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s var(--ease);
+  }
+  .lightbox.open { opacity: 1; pointer-events: auto; }
+  .lightbox-inner {
+    width: min(1324px, 100%);
+    background: #0c0907;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 50px 120px rgba(0, 0, 0, 0.85);
+  }
+  .lightbox-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.035);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .lightbox-bar strong { font-size: 13px; font-weight: 600; color: var(--text); }
+  .lb-close {
+    width: 32px; height: 32px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text); font-size: 15px;
+    display: grid; place-items: center;
+  }
+  .lb-close:hover { border-color: rgba(255, 122, 0, 0.5); }
+  .lightbox-media {
+    background: #070504;
+    max-height: 82vh;
+    overflow: auto;
+    display: grid; place-items: center;
+  }
+  .lightbox-media img { width: 100%; height: auto; display: block; }
+
+  /* ---------- REDUCED MOTION ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+    .reveal { opacity: 1; translate: none; }
+    .char-root, .char-horn, .char-spikes, .char-eyes, .creator-ring { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="ambient" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="K BNG M Hoster home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="400" fill="#DF8E2B"/>
+          <path d="M186 114 L172 76 M192 110 L190 66 M203 112 L209 78" fill="none" stroke="#0B0B0B" stroke-width="10" stroke-linecap="round"/>
+          <path d="M124 34 L140 150 L182 114 Z" fill="#CE564B" stroke="#0B0B0B" stroke-width="18" stroke-linejoin="round"/>
+          <path d="M168 252 L222 252 L256 342 L136 342 Z" fill="#CE564B" stroke="#0B0B0B" stroke-width="18" stroke-linejoin="round"/>
+          <ellipse cx="196" cy="180" rx="82" ry="85" fill="#fff" stroke="#0B0B0B" stroke-width="18"/>
+          <ellipse cx="164" cy="182" rx="26" ry="36" fill="#fff" stroke="#0B0B0B" stroke-width="15"/>
+          <ellipse cx="228" cy="182" rx="26" ry="36" fill="#fff" stroke="#0B0B0B" stroke-width="15"/>
+        </svg>
+      </span>
+      <span class="brand-text">K BNG M Hoster</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#stealth">Stealth</a>
+      <a href="#features">Features</a>
+      <a href="#networking">Networking</a>
+      <a href="#community">Community</a>
+      <a href="#changelog">Changelog</a>
+      <a href="#creator">Creator</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="nav-actions">
+      <span class="live-pill checking" id="livePill" role="status" aria-live="polite">
+        <span class="live-dot"></span>
+        <span id="pillText">Checking…</span>
+      </span>
+      <a class="nav-discord" data-discord-link href="https://github.com/Kinan0713/K-BNG-M-Hoster" target="_blank" rel="noopener" aria-label="Join the Innocent Discord server">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+      </a>
+      <a class="nav-cta" data-release-link href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener">
+        Download
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">
+        <span class="live-dot"></span>
+        Free · Open source · MIT
+        <span class="sep">·</span>
+        <span data-release-version>v0.8.0</span>
+      </div>
+
+      <h1>
+        Host BeamMP servers.<br>
+        <span class="grad">In one click.</span>
+      </h1>
+
+      <p class="hero-lead">
+        A clean desktop Command Center for BeamNG multiplayer. No manual TOML files,
+        no console flags, no firewall panic — install, hit Start, and drive.
+      </p>
+
+      <div class="stealth-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>
+        <span><strong>Stealth mode hides your IP from being seen.</strong> Built for streamers who don’t want their IP exposed mid-stream if the game crashes.</span>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" data-release-link href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download <span data-release-version>v0.8.0</span>
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/Kinan0713/K-BNG-M-Hoster" target="_blank" rel="noopener">
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="hero-meta">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          Windows 10 / 11
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          by <a href="#creator">Kinan (@Kinan0713)</a>
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Auto-updates
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCT SHOT ============ -->
+<section class="product">
+  <div class="wrap">
+    <div class="product-stage reveal">
+      <div class="product-glow" aria-hidden="true"></div>
+
+      <div class="shot-frame">
+        <div class="shot-topbar">
+          <div class="shot-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span class="shot-title">K BNG M Hoster — Command Center</span>
+          <span class="shot-badge">Real UI</span>
+        </div>
+
+        <div class="shot-viewport" id="shotViewport" role="button" tabindex="0" aria-label="Enlarge Command Center screenshot">
+          <img id="uiShot" alt="K BNG M Hoster v0.8.0 Command Center Dashboard showing Server stopped, join addresses, this session, diagnosis, and server log" />
+          <span class="shot-zoom">Click to enlarge</span>
+        </div>
+      </div>
+
+      <!-- Floating character chip -->
+      <div class="mascot-chip" id="heroChar" role="button" tabindex="0" aria-label="Click Kinan's character">
+        <div class="char-frame" id="heroCharFrame">
+          <div class="char-clip">
+            <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kinan's character">
+              <rect width="400" height="400" fill="#DF8E2B"/>
+              <g class="char-root">
+                <g class="char-spikes">
+                  <path d="M186 114 L172 76 M192 110 L190 66 M203 112 L209 78" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+                </g>
+                <g class="char-horn">
+                  <path d="M124 34 L140 150 L182 114 Z" fill="#CE564B" stroke="#0B0B0B" stroke-width="16" stroke-linejoin="round"/>
+                </g>
+                <path d="M168 252 L222 252 L256 342 L136 342 Z" fill="#CE564B" stroke="#0B0B0B" stroke-width="16" stroke-linejoin="round"/>
+                <ellipse cx="196" cy="180" rx="82" ry="85" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="16"/>
+                <g class="char-look">
+                  <g class="char-eyes">
+                    <ellipse cx="164" cy="182" rx="26" ry="36" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="14"/>
+                    <ellipse cx="228" cy="182" rx="26" ry="36" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="14"/>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <span class="char-ring" aria-hidden="true"></span>
+          <div class="char-particles" aria-hidden="true"></div>
+        </div>
+        <div class="mascot-chip-copy">
+          <div class="mascot-chip-title" id="chipTitle">“No TOML files. Just hit Start.”</div>
+          <div class="mascot-chip-sub">Kinan’s character — click him</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><div class="stat-num" data-count="4">0</div><div class="stat-label">Private VPN &amp; LAN routes</div></div>
+      <div class="stat"><div class="stat-num"><span data-count="50">0</span><span class="accent">%</span></div><div class="stat-label">Less mod disk usage*</div></div>
+      <div class="stat"><div class="stat-num" data-count="1">0</div><div class="stat-label">Click to host</div></div>
+      <div class="stat"><div class="stat-num"><span class="accent">$</span><span data-count="0">0</span></div><div class="stat-label">Free forever</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEALTH SPOTLIGHT ============ -->
+<section class="section" id="stealth">
+  <div class="wrap">
+    <div class="stealth-spotlight reveal">
+      <div>
+        <div class="eyebrow">Stealth mode</div>
+        <h2>Your IP stays yours.</h2>
+        <p>
+          Stealth mode hides your IP from being seen. It’s built for streamers who don’t want their IP exposed
+          mid-stream if the game crashes — toggle it right from the Command Center title bar.
+        </p>
+        <div class="stealth-points">
+          <span class="stealth-point">Hides your IP</span>
+          <span class="stealth-point">Stream-safe</span>
+          <span class="stealth-point">One-click toggle</span>
+          <span class="stealth-point">No extra setup</span>
+        </div>
+      </div>
+
+      <div class="stealth-visual" aria-hidden="true">
+        <div class="stealth-card">
+          <div class="stealth-card-row">
+            <span>Stealth mode</span>
+            <span class="stealth-on"><i></i> On</span>
+          </div>
+          <div class="stealth-card-row">
+            <span>Public IP</span>
+            <span>Hidden</span>
+          </div>
+          <div class="stealth-card-row">
+            <span>Stream crash risk</span>
+            <span>Protected</span>
+          </div>
+          <div class="stealth-card-row">
+            <span>Lobby</span>
+            <span>Private</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="section" id="features" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Features</div>
+      <h2>Everything hosting should have been.</h2>
+      <p>One window for server setup, stealth, mods, networking, and diagnostics.</p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature wide reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3>One-click server start</h3>
+        <p>
+          Launch and manage a BeamMP server without touching config files or a console.
+          The app handles AuthKey, port, firewall, and protocol automatically.
+        </p>
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        </div>
+        <h3>Dashboard &amp; session view</h3>
+        <p>Server status, port, firewall rule, launcher detection, visibility, and copyable join addresses in one place.</p>
+      </div>
+
+      <div class="feature stealth-feature reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>
+        </div>
+        <div class="feature-tag">For streamers</div>
+        <h3>Stealth mode</h3>
+        <p><strong>Hides your IP from being seen.</strong> Made for streamers who don’t want their IP showing mid-stream if the game crashes.</p>
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <h3>Mod manager</h3>
+        <p>Enable BeamNG repository mods without copying files — about <strong>50% less disk usage</strong> compared to manual BeamNG/BeamMP hosting, where mods have to be duplicated between folders.</p>
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+        </div>
+        <h3>Cloud transfer</h3>
+        <p>Export BeamMP mods in 5–25 GB chunks and install downloaded client zips cleanly.</p>
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h3>Network &amp; VPN tools</h3>
+        <p>Copy VPN/LAN addresses and start or stop Radmin VPN, Hamachi, ZeroTier, or Tailscale.</p>
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3>Scan &amp; fix</h3>
+        <p>Checks BeamMP server files, key, launcher, BeamNG.drive path, port 30814, firewall, and mods — with one-click repair.</p>
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </div>
+        <h3>Presets, folders &amp; privacy</h3>
+        <p>Save server + mod setups as presets, open logs/config folders quickly, and clean local files before sharing.</p>
+      </div>
+    </div>
+    <p class="feature-note">*Compared to manual BeamNG/BeamMP hosting where mods are duplicated across server and client folders.</p>
+  </div>
+</section>
+
+<!-- ============ NETWORKING ============ -->
+<section class="section" id="networking" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Networking</div>
+      <h2>Play together over a private VPN or LAN.</h2>
+      <p>Clean routes for friends on different networks — no experimental tunnels or router surgery.</p>
+    </div>
+
+    <div class="network-grid">
+      <div class="route-list reveal">
+        <div class="route">
+          <div class="route-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          </div>
+          <div class="route-body">
+            <div class="route-name">Tailscale</div>
+            <div class="route-desc">Private mesh VPN</div>
+          </div>
+          <span class="route-tag">Private</span>
+        </div>
+
+        <div class="route">
+          <div class="route-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="route-body">
+            <div class="route-name">ZeroTier</div>
+            <div class="route-desc">Virtual LAN for your friend group</div>
+          </div>
+          <span class="route-tag">Private</span>
+        </div>
+
+        <div class="route">
+          <div class="route-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div class="route-body">
+            <div class="route-name">Radmin VPN · Hamachi</div>
+            <div class="route-desc">Classic P2P LAN routes with auto-detection</div>
+          </div>
+          <span class="route-tag">Private</span>
+        </div>
+
+        <div class="route">
+          <div class="route-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="m12 4 8 8-8 8"/></svg>
+          </div>
+          <div class="route-body">
+            <div class="route-name">Local LAN</div>
+            <div class="route-desc">Same network / same house — zero setup</div>
+          </div>
+          <span class="route-tag">Private</span>
+        </div>
+      </div>
+
+      <div class="network-callout reveal">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Private lobbies don’t need an AuthKey
+        </h3>
+        <p>
+          A BeamMP AuthKey is only needed if you want the server listed in the public BeamMP browser.
+          Private VPN and LAN lobbies run without one.
+        </p>
+        <p>
+          If you do go public, the key stays stored locally on your PC and is injected only while hosting.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY ============ -->
+<section class="section" id="community" style="padding-top:0;">
+  <div class="wrap">
+    <div class="discord-banner reveal">
+      <div>
+        <div class="discord-head">
+          <span class="discord-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          </span>
+          <div>
+            <div class="discord-kicker">Official community server</div>
+            <h2>Join the Innocent Discord</h2>
+          </div>
+        </div>
+        <p>
+          One place for setup help, mod sharing, bug reports, release news, and game nights.
+          The invite is kept in Kinan’s GitHub repo/profile so it always stays current.
+        </p>
+      </div>
+
+      <div class="discord-actions">
+        <a class="btn btn-discord" data-discord-link href="https://github.com/Kinan0713/K-BNG-M-Hoster" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          Join Innocent
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/Kinan0713" target="_blank" rel="noopener">
+          Find link on GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHANGELOG ============ -->
+<section class="section" id="changelog" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Changelog</div>
+      <h2>Actively maintained.</h2>
+      <p>The latest card syncs version, date, and notes directly from GitHub Releases.</p>
+    </div>
+
+    <div class="release-list">
+      <div class="release reveal">
+        <div>
+          <div class="release-ver">
+            <span data-release-version>v0.8.0</span>
+            <span class="latest-badge">Latest</span>
+          </div>
+          <div class="release-date" data-release-date>Syncing from GitHub…</div>
+        </div>
+        <div>
+          <h3 data-release-title>Command Center v0.8.0</h3>
+          <ul data-release-notes>
+            <li>New v0.8.0 Server Command Center interface</li>
+            <li>Stealth mode toggle in the title bar to hide your IP</li>
+            <li>Cloud Transfer with chunked mod export &amp; install</li>
+            <li>Scan &amp; Fix diagnostics with one-click repair</li>
+            <li>Mod Manager with repository detection and dedupe</li>
+          </ul>
+          <a class="release-link" data-release-link href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener">
+            View full release on GitHub →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREATOR ============ -->
+<section class="section" id="creator" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Creator</div>
+      <h2>Meet Kinan.</h2>
+      <p>Solo developer behind K BNG M Hoster — and the character you see around the site.</p>
+    </div>
+
+    <div class="creator-grid">
+      <div class="creator-stage reveal">
+        <div class="creator-ring" aria-hidden="true"></div>
+        <div class="char-frame creator-frame" id="creatorChar" role="button" tabindex="0" aria-label="Click Kinan's character">
+          <div class="char-clip">
+            <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kinan's character">
+              <rect width="400" height="400" fill="#DF8E2B"/>
+              <g class="char-root">
+                <g class="char-spikes">
+                  <path d="M186 114 L172 76 M192 110 L190 66 M203 112 L209 78" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+                </g>
+                <g class="char-horn">
+                  <path d="M124 34 L140 150 L182 114 Z" fill="#CE564B" stroke="#0B0B0B" stroke-width="16" stroke-linejoin="round"/>
+                </g>
+                <path d="M168 252 L222 252 L256 342 L136 342 Z" fill="#CE564B" stroke="#0B0B0B" stroke-width="16" stroke-linejoin="round"/>
+                <ellipse cx="196" cy="180" rx="82" ry="85" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="16"/>
+                <g class="char-look">
+                  <g class="char-eyes" style="animation-delay:-1.4s">
+                    <ellipse cx="164" cy="182" rx="26" ry="36" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="14"/>
+                    <ellipse cx="228" cy="182" rx="26" ry="36" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="14"/>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <span class="char-ring" aria-hidden="true"></span>
+          <div class="char-particles" aria-hidden="true"></div>
+        </div>
+        <div class="creator-caption" id="creatorCaption">That’s me. Click to say hi.</div>
+      </div>
+
+      <div class="creator-copy reveal">
+        <h3>Kinan</h3>
+        <div class="creator-handle">
+          <a href="https://github.com/Kinan0713" target="_blank" rel="noopener">@Kinan0713</a> · GitHub · Solo Developer
+        </div>
+        <p>
+          Kinan built K BNG M Hoster to fix how fiddly BeamMP hosting felt for game nights with friends.
+          The tool stays free, open source (MIT), and updates often.
+        </p>
+        <div class="socials" id="creatorSocials"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">FAQ</div>
+      <h2>Questions, answered.</h2>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item reveal" open>
+        <summary><span>Is K BNG M Hoster free?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">Yes — free and open source under the MIT license, with an optional Patreon.</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary><span>What does Stealth mode do?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">Stealth mode hides your IP from being seen. It’s mainly for streamers who don’t want their IP showing mid-stream if the game crashes.</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary><span>Do I need a BeamMP AuthKey?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">Only for a public listing in the BeamMP browser. Private VPN and LAN lobbies don’t need one.</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary><span>Which connection method is easiest?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">Tailscale for friends on different networks, or Local LAN for the same house. ZeroTier, Radmin VPN, and Hamachi also work.</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary><span>Does it support mods?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">Yes — enable repository mods without copying files, run safety scans, and export packs in cloud-sized chunks.</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary><span>Why does Windows warn about the installer?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">It’s an unsigned indie installer, so SmartScreen can flag it as a false positive. Grab it only from the official <a href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> page.</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary><span>Is it affiliated with BeamNG or BeamMP?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">No — it’s an independent community tool by Kinan.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta">
+  <div class="wrap">
+    <h2>Ready to host?</h2>
+    <p>Download the latest release and get your friends into a BeamNG session in under a minute.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" data-release-link href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener">
+        Download <span data-release-version>v0.8.0</span>
+      </a>
+      <a class="btn btn-ghost" href="https://youtu.be/lfS44IkpkBo" target="_blank" rel="noopener">
+        Watch tutorial
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="400" fill="#DF8E2B"/>
+              <path d="M186 114 L172 76 M192 110 L190 66 M203 112 L209 78" fill="none" stroke="#0B0B0B" stroke-width="10" stroke-linecap="round"/>
+              <path d="M124 34 L140 150 L182 114 Z" fill="#CE564B" stroke="#0B0B0B" stroke-width="18" stroke-linejoin="round"/>
+              <path d="M168 252 L222 252 L256 342 L136 342 Z" fill="#CE564B" stroke="#0B0B0B" stroke-width="18" stroke-linejoin="round"/>
+              <ellipse cx="196" cy="180" rx="82" ry="85" fill="#fff" stroke="#0B0B0B" stroke-width="18"/>
+              <ellipse cx="164" cy="182" rx="26" ry="36" fill="#fff" stroke="#0B0B0B" stroke-width="15"/>
+              <ellipse cx="228" cy="182" rx="26" ry="36" fill="#fff" stroke="#0B0B0B" stroke-width="15"/>
+            </svg>
+          </span>
+          K BNG M Hoster
+        </div>
+        <p style="font-size:12.5px; color:var(--muted); max-width:310px; line-height:1.6;">
+          Free, open-source BeamMP server host for BeamNG.drive by Kinan (@Kinan0713).
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a data-release-link href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/Kinan0713/K-BNG-M-Hoster" target="_blank" rel="noopener">Source code</a>
+        <a href="https://github.com/Kinan0713/K-BNG-M-Hoster/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="https://www.patreon.com/cw/KBNGMHosterbykinan" target="_blank" rel="noopener">Patreon</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Community</h4>
+        <a data-discord-link href="https://github.com/Kinan0713/K-BNG-M-Hoster" target="_blank" rel="noopener">Innocent Discord</a>
+        <a href="https://youtu.be/lfS44IkpkBo" target="_blank" rel="noopener">YouTube tutorial</a>
+        <a href="https://github.com/Kinan0713" target="_blank" rel="noopener">Kinan on GitHub</a>
+      </div>
+
+      <div class="footer-col" id="footerSocials">
+        <h4>Kinan’s socials</h4>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> K BNG M Hoster · MIT License · Kinan (@Kinan0713) · <span data-release-version>v0.8.0</span></span>
+      <span>Not affiliated with BeamNG GmbH or BeamMP.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <div class="lightbox-inner">
+    <div class="lightbox-bar">
+      <strong>K BNG M Hoster — Command Center</strong>
+      <button class="lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="lightbox-media">
+      <img id="lbImg" src="" alt="K BNG M Hoster Command Center screenshot" />
+    </div>
+  </div>
+</div>
+
+<script>
+/* ==========================================================================
+   EMBEDDED REAL DASHBOARD SCREENSHOT (fixed public image)
+   ========================================================================== */
+const EMBEDDED_UI_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1324" height="864" viewBox="0 0 1324 864">
+  <defs>
+    <style>
+      .t { font-family: 'Segoe UI', Inter, system-ui, sans-serif; fill: #e6e7ea; }
+      .ts { font-family: 'Segoe UI', Inter, system-ui, sans-serif; fill: #8e9098; }
+      .tb { font-family: 'Segoe UI', Inter, system-ui, sans-serif; fill: #e6e7ea; font-weight: 700; }
+      .th { font-family: 'Segoe UI', Inter, system-ui, sans-serif; fill: #f0f1f3; font-weight: 700; }
+      .m { font-family: 'Consolas', 'JetBrains Mono', monospace; }
+    </style>
+  </defs>
+
+  <rect width="1324" height="864" fill="#17181c"/>
+  <rect x="0" y="0" width="1324" height="2" fill="#c86b1f"/>
+
+  <rect x="0" y="2" width="1324" height="42" fill="#18191d"/>
+  <line x1="0" y1="44" x2="1324" y2="44" stroke="#282a30" stroke-width="1"/>
+
+  <rect x="14" y="13" width="18" height="18" rx="3" fill="#df8e2b"/>
+  <text x="23" y="26" text-anchor="middle" class="tb" font-size="11" fill="#17130e">K</text>
+  <text x="40" y="27" class="tb" font-size="11" letter-spacing="0.4">K BNG M HOSTER</text>
+
+  <rect x="150" y="14" width="38" height="16" rx="3" fill="#2a1c12" stroke="#874d1d" stroke-width="1"/>
+  <text x="169" y="25.5" text-anchor="middle" class="m" font-size="9" fill="#f09a45">v0.8.0</text>
+
+  <text x="198" y="26.5" class="ts" font-size="10.5">Server Command Center  •  by K BNG M Hoster Team (@YOUR_GITHUB_USERNAME)</text>
+
+  <rect x="646" y="13" width="62" height="18" rx="4" fill="#132c23" stroke="#275f4c" stroke-width="1"/>
+  <circle cx="656" cy="22" r="2.5" fill="#3ddc97"/>
+  <text x="663" y="25" class="tb" font-size="9" fill="#4cd49c">Stealth</text>
+
+  <g transform="translate(722, 16)" fill="none" stroke="#8e9098" stroke-width="1.3">
+    <rect x="0" y="0" width="12" height="12" rx="3"/>
+    <circle cx="6" cy="6" r="2.5"/>
+  </g>
+  <g transform="translate(746, 16)" fill="#8e9098">
+    <path d="M6 0C2.7 0 0 2.7 0 6c0 2.65 1.7 4.9 4.1 5.7.3.05.4-.13.4-.28v-1c-1.5.3-1.9-.4-1.9-.4-.2-.6-.6-.9-.6-.9-.5-.3 0-.3 0-.3.55.04.85.57.85.57.5.85 1.3.6 1.65.45.05-.4.2-.65.35-.8-1.35-.15-2.75-.67-2.75-3 0-.65.24-1.2.62-1.62-.06-.15-.27-.76.06-1.58 0 0 .5-.16 1.65.62.48-.13 1-.2 1.5-.2s1.02.07 1.5.2c1.15-.78 1.65-.62 1.65-.62.33.82.12 1.43.06 1.58.38.42.62.97.62 1.62 0 2.34-1.42 2.85-2.77 3 .22.2.42.56.42 1.13v1.67c0 .15.1.33.4.28A6 6 0 0 0 12 6c0-3.3-2.7-6-6-6z"/>
+  </g>
+  <circle cx="782" cy="22" r="5" fill="#8e9098"/>
+
+  <g stroke="#8e9098" stroke-width="1.2">
+    <line x1="1214" y1="22" x2="1224" y2="22"/>
+    <rect x="1244" y="17" width="10" height="10" fill="none"/>
+    <path d="M1274 17 L1284 27 M1284 17 L1274 27"/>
+  </g>
+
+  <!-- Sidebar -->
+  <rect x="0" y="45" width="226" height="819" fill="#141519"/>
+  <line x1="226" y1="45" x2="226" y2="864" stroke="#25272d" stroke-width="1"/>
+
+  <text x="14" y="72" class="m" font-size="8.5" fill="#7c7e86" letter-spacing="1">BEAMMP SERVER</text>
+
+  <rect x="8" y="80" width="206" height="32" rx="5" fill="#251b14" stroke="#c96d21" stroke-width="1.2"/>
+  <rect x="12" y="88" width="3" height="16" rx="1.5" fill="#f08a32"/>
+  <g transform="translate(24, 91)" stroke="#f09a45" stroke-width="1.3" fill="none">
+    <rect x="0" y="0" width="5" height="5"/>
+    <rect x="7" y="0" width="5" height="5"/>
+    <rect x="0" y="7" width="5" height="5"/>
+    <rect x="7" y="7" width="5" height="5"/>
+  </g>
+  <text x="44" y="100" class="tb" font-size="11.5" fill="#f3e8dc">Dashboard</text>
+  <rect x="192" y="88" width="18" height="15" rx="3" fill="#2a1e15" stroke="#6e431e"/>
+  <text x="201" y="99" text-anchor="middle" class="m" font-size="8" fill="#d88d4a">H</text>
+
+  <text x="14" y="140" class="m" font-size="8.5" fill="#7c7e86" letter-spacing="1">CONFIGURATION</text>
+
+  <text x="26" y="166" class="ts" font-size="11">⇄</text>
+  <text x="44" y="168" class="t" font-size="11.5">Server Settings</text>
+  <rect x="192" y="156" width="18" height="15" rx="3" fill="#1d1f24" stroke="#2e3138"/>
+  <text x="201" y="167" text-anchor="middle" class="m" font-size="8" fill="#8e9098">T</text>
+
+  <text x="26" y="200" class="ts" font-size="11">▣</text>
+  <text x="44" y="202" class="t" font-size="11.5">Mod Manager</text>
+  <rect x="192" y="190" width="18" height="15" rx="3" fill="#1d1f24" stroke="#2e3138"/>
+  <text x="201" y="201" text-anchor="middle" class="m" font-size="8" fill="#8e9098">M</text>
+
+  <text x="26" y="234" class="ts" font-size="11">◎</text>
+  <text x="44" y="236" class="t" font-size="11.5">Network &amp; Tunnels</text>
+  <rect x="192" y="224" width="18" height="15" rx="3" fill="#1d1f24" stroke="#2e3138"/>
+  <text x="201" y="235" text-anchor="middle" class="m" font-size="8" fill="#8e9098">N</text>
+
+  <text x="26" y="268" class="ts" font-size="11">☁</text>
+  <text x="44" y="270" class="t" font-size="11.5">Cloud Transfer</text>
+  <rect x="192" y="258" width="18" height="15" rx="3" fill="#1d1f24" stroke="#2e3138"/>
+  <text x="201" y="269" text-anchor="middle" class="m" font-size="8" fill="#8e9098">U</text>
+
+  <text x="14" y="312" class="m" font-size="8.5" fill="#7c7e86" letter-spacing="1">DIAGNOSTICS</text>
+
+  <text x="26" y="338" class="ts" font-size="11">✓</text>
+  <text x="44" y="340" class="t" font-size="11.5">Scan &amp; Fix</text>
+  <rect x="192" y="328" width="18" height="15" rx="3" fill="#1d1f24" stroke="#2e3138"/>
+  <text x="201" y="339" text-anchor="middle" class="m" font-size="8" fill="#8e9098">F</text>
+
+  <text x="14" y="382" class="m" font-size="8.5" fill="#7c7e86" letter-spacing="1">APP</text>
+
+  <text x="26" y="408" class="ts" font-size="11">•••</text>
+  <text x="44" y="410" class="t" font-size="11.5">More Tools</text>
+
+  <line x1="10" y1="756" x2="216" y2="756" stroke="#25272d" stroke-width="1"/>
+  <circle cx="16" cy="778" r="3.5" fill="#6b6e76"/>
+  <text x="26" y="782" class="ts" font-size="10.5">Server stopped</text>
+
+  <rect x="10" y="794" width="206" height="30" rx="5" fill="#1b6b4d" stroke="#28946c" stroke-width="1"/>
+  <text x="113" y="813" text-anchor="middle" class="tb" font-size="11.5" fill="#eafff5">Start Server</text>
+
+  <rect x="10" y="830" width="206" height="26" rx="5" fill="#3b2326" stroke="#543034" stroke-width="1"/>
+  <text x="113" y="847" text-anchor="middle" class="tb" font-size="11" fill="#b37c82">Stop Server</text>
+
+  <!-- Main area -->
+  <rect x="227" y="45" width="1097" height="819" fill="#1a1b1f"/>
+
+  <text x="252" y="78" class="th" font-size="18">Dashboard</text>
+  <text x="252" y="96" class="ts" font-size="10.5">Server status and the addresses your friends use to join.</text>
+
+  <rect x="252" y="114" width="1046" height="90" rx="6" fill="#202226" stroke="#2e3037" stroke-width="1"/>
+  <rect x="252" y="114" width="1046" height="2" fill="#d47a2c"/>
+
+  <circle cx="280" cy="154" r="4.5" fill="#7e8189"/>
+  <text x="304" y="153" class="th" font-size="20">Server stopped</text>
+  <text x="304" y="174" class="ts" font-size="10.5">Start the server when your key and map are ready.</text>
+
+  <rect x="988" y="140" width="72" height="22" rx="11" fill="#23252b" stroke="#353840"/>
+  <text x="1024" y="154.5" text-anchor="middle" class="t" font-size="9.5">Gridmap v2</text>
+
+  <rect x="1068" y="140" width="50" height="22" rx="11" fill="#382d12" stroke="#7a5d1d"/>
+  <text x="1093" y="154.5" text-anchor="middle" class="tb" font-size="9.5" fill="#e5b53a">Private</text>
+
+  <rect x="1126" y="140" width="66" height="22" rx="11" fill="#142e25" stroke="#26614d"/>
+  <text x="1159" y="154.5" text-anchor="middle" class="tb" font-size="9.5" fill="#46d49b">Key ready</text>
+
+  <rect x="1200" y="140" width="76" height="22" rx="11" fill="#23252b" stroke="#353840"/>
+  <text x="1238" y="154.5" text-anchor="middle" class="t" font-size="9.5">0 player(s)</text>
+
+  <!-- Join addresses -->
+  <rect x="252" y="216" width="508" height="316" rx="6" fill="#202226" stroke="#2e3037"/>
+  <text x="268" y="240" class="th" font-size="12.5">Join addresses</text>
+  <rect x="684" y="226" width="60" height="22" rx="4" fill="#25272d" stroke="#373a42"/>
+  <text x="714" y="240.5" text-anchor="middle" class="t" font-size="9.5">Refresh</text>
+
+  <rect x="266" y="262" width="480" height="44" rx="5" fill="#181a1e" stroke="#2a2c33"/>
+  <text x="280" y="288" class="ts" font-size="10">VPN</text>
+  <text x="322" y="288" class="m" font-size="11" fill="#e49a47">•••:30814</text>
+  <text x="612" y="288" class="ts" font-size="10">Radmin VPN</text>
+  <rect x="690" y="272" width="46" height="24" rx="4" fill="#23252b" stroke="#363941"/>
+  <text x="713" y="288" text-anchor="middle" class="t" font-size="9.5">Copy</text>
+
+  <rect x="266" y="314" width="480" height="44" rx="5" fill="#181a1e" stroke="#2a2c33"/>
+  <text x="280" y="340" class="ts" font-size="10">LAN</text>
+  <text x="322" y="340" class="m" font-size="11" fill="#e49a47">•••:30814</text>
+  <text x="628" y="340" class="ts" font-size="10">Ethernet</text>
+  <rect x="690" y="324" width="46" height="24" rx="4" fill="#23252b" stroke="#363941"/>
+  <text x="713" y="340" text-anchor="middle" class="t" font-size="9.5">Copy</text>
+
+  <rect x="266" y="366" width="480" height="44" rx="5" fill="#181a1e" stroke="#2a2c33"/>
+  <text x="280" y="392" class="ts" font-size="10">LAN</text>
+  <text x="322" y="392" class="m" font-size="11" fill="#e49a47">•••:30814</text>
+  <text x="618" y="392" class="ts" font-size="10">Ethernet 2</text>
+  <rect x="690" y="376" width="46" height="24" rx="4" fill="#23252b" stroke="#363941"/>
+  <text x="713" y="392" text-anchor="middle" class="t" font-size="9.5">Copy</text>
+
+  <text x="266" y="438" class="ts" font-size="10">Friends paste one of these into BeamMP → Direct Connect, together with the port.</text>
+
+  <!-- This session -->
+  <rect x="776" y="216" width="522" height="316" rx="6" fill="#202226" stroke="#2e3037"/>
+  <text x="792" y="240" class="th" font-size="12.5">This session</text>
+
+  <rect x="790" y="256" width="494" height="52" rx="5" fill="#181a1e" stroke="#2a2c33"/>
+  <text x="804" y="276" class="tb" font-size="10.5">Server name</text>
+  <text x="804" y="294" class="ts" font-size="9.5">K BNG M Server</text>
+
+  <rect x="790" y="316" width="494" height="52" rx="5" fill="#181a1e" stroke="#2a2c33"/>
+  <text x="804" y="336" class="tb" font-size="10.5">Port</text>
+  <text x="804" y="354" class="ts" font-size="9.5">30814 (TCP + UDP)</text>
+
+  <rect x="790" y="376" width="494" height="52" rx="5" fill="#181a1e" stroke="#2a2c33"/>
+  <text x="804" y="396" class="tb" font-size="10.5">Windows Firewall</text>
+  <text x="804" y="414" class="ts" font-size="9.5">Windows Firewall allows inbound port 30814 (K BNG M Hoster TCP 30814).</text>
+  <rect x="1218" y="390" width="50" height="20" rx="10" fill="#142e25" stroke="#26614d"/>
+  <text x="1243" y="403.5" text-anchor="middle" class="tb" font-size="9" fill="#46d49b">Open</text>
+
+  <rect x="790" y="436" width="494" height="48" rx="5" fill="#181a1e" stroke="#2a2c33"/>
+  <text x="804" y="455" class="tb" font-size="10.5">BeamMP Launcher</text>
+  <text x="804" y="471" class="ts" font-size="9.5">Detected</text>
+  <rect x="1230" y="448" width="36" height="20" rx="10" fill="#142e25" stroke="#26614d"/>
+  <text x="1248" y="461.5" text-anchor="middle" class="tb" font-size="9" fill="#46d49b">OK</text>
+
+  <rect x="790" y="492" width="494" height="30" rx="5" fill="#181a1e" stroke="#2a2c33"/>
+  <text x="804" y="505" class="tb" font-size="10.5">Visibility</text>
+  <text x="804" y="517" class="ts" font-size="9.5">Hidden from the server list</text>
+
+  <!-- Diagnosis -->
+  <rect x="252" y="544" width="1046" height="94" rx="6" fill="#202226" stroke="#2e3037"/>
+  <text x="268" y="568" class="th" font-size="12.5">Diagnosis</text>
+  <rect x="1182" y="554" width="100" height="22" rx="4" fill="#25272d" stroke="#373a42"/>
+  <text x="1232" y="568.5" text-anchor="middle" class="t" font-size="9.5">Run diagnosis</text>
+  <rect x="266" y="582" width="1018" height="42" rx="4" fill="#1b1c20" stroke="#2c2e35" stroke-dasharray="3 3"/>
+  <text x="775" y="607" text-anchor="middle" class="ts" font-size="10.5">Run a diagnosis for the server log, loopback, public IP and CGNAT state.</text>
+
+  <!-- Server log -->
+  <rect x="252" y="652" width="1046" height="188" rx="6" fill="#202226" stroke="#2e3037"/>
+  <text x="268" y="676" class="th" font-size="12.5">Server log</text>
+  <rect x="1216" y="662" width="66" height="22" rx="4" fill="#25272d" stroke="#373a42"/>
+  <text x="1249" y="676.5" text-anchor="middle" class="t" font-size="9.5">Refresh</text>
+  <rect x="266" y="692" width="1018" height="132" rx="4" fill="#17181c" stroke="#2a2c33"/>
+  <text x="282" y="714" class="m" font-size="10.5" fill="#8e9098">No log output yet.</text>
+</svg>`;
+
+/* ==========================================================================
+   SITE CONFIG — EDIT HERE
+   ========================================================================== */
+const SITE_CONFIG = {
+  repo: 'Kinan0713/K-BNG-M-Hoster',
+  creator: { name: 'Kinan', github: '@Kinan0713' },
+  discord: {
+    name: 'Innocent',
+    invite: 'https://github.com/Kinan0713/K-BNG-M-Hoster'
+  },
+  socials: [
+    { name: 'Discord',   handle: 'Innocent',       url: 'https://github.com/Kinan0713/K-BNG-M-Hoster',     icon: 'discord', discord: true },
+    { name: 'GitHub',    handle: '@Kinan0713',     url: 'https://github.com/Kinan0713',                   icon: 'github' },
+    { name: 'YouTube',   handle: 'Watch tutorial', url: 'https://youtu.be/lfS44IkpkBo',                  icon: 'youtube' },
+    { name: 'Instagram', handle: '@kinan_sx240',   url: 'https://www.instagram.com/kinan_sx240',          icon: 'instagram' },
+    { name: 'TikTok',    handle: '@kinan_sx240',   url: 'https://www.tiktok.com/@kinan_sx240',            icon: 'tiktok' },
+    { name: 'Patreon',   handle: 'Support Kinan',  url: 'https://www.patreon.com/cw/KBNGMHosterbykinan',  icon: 'patreon' }
+  ],
+  fallbackRelease: {
+    tag_name: 'v0.8.0',
+    name: 'Command Center v0.8.0',
+    published_at: null,
+    html_url: 'https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest',
+    body: '- New v0.8.0 Server Command Center interface\n- Stealth mode toggle in the title bar to hide your IP\n- Cloud Transfer with chunked mod export & install\n- Scan & Fix diagnostics with one-click repair\n- Mod Manager with repository detection and dedupe',
+    assets: []
+  }
+};
+
+const $  = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+const REPO = SITE_CONFIG.repo;
+const REPO_URL = `https://github.com/${REPO}`;
+const RELEASE_URL = `${REPO_URL}/releases/latest`;
+const DISCORD_URL = SITE_CONFIG.discord.invite || REPO_URL;
+
+function iconSvg(type) {
+  const icons = {
+    github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>',
+    discord: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>',
+    patreon: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.7 3.2C9.4 3.2 5 7.6 5 12.9c0 5.3 4.4 9.7 9.7 9.7 5.3 0 9.7-4.4 9.7-9.7 0-.7-.1-1.4-.2-2-.5.4-1.1.6-1.8.6-1.7 0-3-1.3-3-3 0-.7.2-1.3.6-1.8-.7-.1-1.4-.2-2.1-.2-.1 0-.1 0-.2 0zM3.2 20.8c-.4 0-.7-.3-.7-.7V10.4c0-.4.3-.7.7-.7s.7.3.7.7v9.7c0 .4-.3.7-.7.7z"/></svg>'
+  };
+  return icons[type] || icons.github;
+}
+
+function renderSocials() {
+  const creator = $('#creatorSocials');
+  if (creator) {
+    creator.innerHTML = SITE_CONFIG.socials.map(s => `
+      <a class="social ${s.discord ? 'discord-social' : ''}" href="${s.url}" target="_blank" rel="noopener">
+        <span class="social-icon">${iconSvg(s.icon)}</span>
+        <span>
+          <span class="social-name">${s.name}</span>
+          <span class="social-handle">${s.handle}</span>
+        </span>
+      </a>`).join('');
+  }
+
+  const foot = $('#footerSocials');
+  if (foot) {
+    foot.innerHTML = `<h4>Kinan’s socials</h4>` + SITE_CONFIG.socials.map(s =>
+      `<a href="${s.url}" target="_blank" rel="noopener">${s.name} · ${s.handle}</a>`
+    ).join('');
+  }
+}
+
+function applyConfigText() {
+  $$('[data-discord-name]').forEach(el => el.textContent = SITE_CONFIG.discord.name);
+  $$('[data-discord-link]').forEach(el => el.setAttribute('href', DISCORD_URL));
+  const year = $('#year');
+  if (year) year.textContent = new Date().getFullYear();
+}
+
+/* ==========================================================================
+   FIXED EMBEDDED UI SCREENSHOT + LIGHTBOX
+   ========================================================================== */
+(function initScreenshot() {
+  const viewport = $('#shotViewport');
+  const img = $('#uiShot');
+  const lightbox = $('#lightbox');
+  const lbImg = $('#lbImg');
+  const lbClose = $('#lbClose');
+
+  const embeddedDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(EMBEDDED_UI_SVG);
+  if (img) img.src = embeddedDataUri;
+
+  function openLightbox() {
+    if (lbImg) lbImg.src = embeddedDataUri;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  if (viewport) {
+    viewport.addEventListener('click', openLightbox);
+    viewport.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(); }
+    });
+  }
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lightbox) lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+})();
+
+/* ==========================================================================
+   GITHUB RELEASE AUTO-SYNC
+   ========================================================================== */
+(function initReleaseSync() {
+  const API = `https://api.github.com/repos/${REPO}/releases/latest`;
+  const CACHE_KEY = 'kbngm_release_v14';
+  const TTL = 10 * 60 * 1000;
+  const pill = $('#livePill');
+  const pillText = $('#pillText');
+
+  function setPill(state, text) {
+    if (!pill) return;
+    pill.classList.remove('checking', 'offline');
+    if (state === 'checking') pill.classList.add('checking');
+    if (state === 'offline') pill.classList.add('offline');
+    if (pillText) pillText.textContent = text;
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return '';
+    try {
+      return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    } catch { return ''; }
+  }
+
+  function cleanLine(line) {
+    return line.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_`~]/g, '').trim();
+  }
+
+  function applyRelease(rel, sourceLabel) {
+    if (!rel || !rel.tag_name) return;
+    const version = rel.tag_name;
+    const url = rel.html_url || RELEASE_URL;
+
+    let assetUrl = url;
+    if (Array.isArray(rel.assets) && rel.assets.length) {
+      const asset =
+        rel.assets.find(a => /\.exe$/i.test(a.name || '')) ||
+        rel.assets.find(a => /\.(msi|zip)$/i.test(a.name || ''));
+      if (asset && asset.browser_download_url) assetUrl = asset.browser_download_url;
+    }
+
+    $$('[data-release-version]').forEach(el => { el.textContent = version; });
+    $$('[data-release-link]').forEach(el => { el.setAttribute('href', url); });
+    $$('.btn-primary[data-release-link]').forEach(el => { el.setAttribute('href', assetUrl); });
+
+    const published = fmtDate(rel.published_at);
+    $$('[data-release-date]').forEach(el => {
+      el.textContent = published ? `Released ${published}` : sourceLabel;
+    });
+
+    if (rel.name) $$('[data-release-title]').forEach(el => { el.textContent = rel.name; });
+
+    const notesEls = $$('[data-release-notes]');
+    if (notesEls.length) {
+      const lines = (rel.body || '')
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(l => /^[-*•]\s+/.test(l))
+        .slice(0, 6)
+        .map(l => cleanLine(l.replace(/^[-*•]\s+/, '')));
+
+      notesEls.forEach(ul => {
+        ul.innerHTML = '';
+        const items = lines.length ? lines : ['See the full release notes on GitHub.'];
+        items.forEach(text => {
+          const li = document.createElement('li');
+          li.textContent = text;
+          ul.appendChild(li);
+        });
+      });
+    }
+
+    setPill('live', `Live · ${version}`);
+    requestAnimationFrame(measureSections);
+  }
+
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (raw) {
+      const cached = JSON.parse(raw);
+      if (cached && cached.data && Date.now() - cached.ts < TTL) {
+        applyRelease(cached.data, 'Latest release on GitHub');
+        return;
+      }
+    }
+  } catch (_) {}
+
+  setPill('checking', 'Checking…');
+
+  fetch(API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' })
+    .then(res => { if (!res.ok) throw new Error('GitHub API ' + res.status); return res.json(); })
+    .then(data => {
+      applyRelease(data, 'Latest release on GitHub');
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch (_) {}
+    })
+    .catch(() => {
+      applyRelease(SITE_CONFIG.fallbackRelease, 'Release date on GitHub');
+      setPill('offline', `Cached · ${SITE_CONFIG.fallbackRelease.tag_name}`);
+    });
+})();
+
+/* ==========================================================================
+   CHARACTER ANIMATIONS
+   ========================================================================== */
+const QUOTES = [
+  '“No TOML files. Just hit Start.”',
+  '“Stealth mode hides your IP from stream.”',
+  '“Private VPN lobby = no AuthKey needed.”',
+  '“Mods deduplicated without copying.”',
+  '“Join the Innocent Discord!”'
+];
+let quoteIndex = 0;
+
+const heroChar = $('#heroChar');
+const heroCharFrame = $('#heroCharFrame');
+const creatorChar = $('#creatorChar');
+const chipTitle = $('#chipTitle');
+const creatorCaption = $('#creatorCaption');
+const captionBase = creatorCaption ? creatorCaption.textContent : '';
+let captionTimer = null;
+
+function spawnParticles(layer) {
+  if (!layer) return;
+  const colors = ['#FFB35C', '#FF7A00', '#CE564B', '#FFFFFF', '#8B93FF'];
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement('span');
+    s.className = 'spark';
+    const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.5;
+    const dist = 26 + Math.random() * 30;
+    s.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+    s.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+    s.style.background = colors[i % colors.length];
+    s.style.width = s.style.height = `${5 + Math.random() * 4}px`;
+    layer.appendChild(s);
+    setTimeout(() => s.remove(), 800);
+  }
+}
+
+function triggerChar(frame, withChip) {
+  if (!frame) return;
+  frame.classList.remove('hopping', 'burst');
+  void frame.offsetWidth;
+  frame.classList.add('hopping', 'burst');
+  spawnParticles(frame.querySelector('.char-particles'));
+  setTimeout(() => frame.classList.remove('hopping', 'burst'), 700);
+
+  if (withChip && chipTitle) {
+    quoteIndex = (quoteIndex + 1) % QUOTES.length;
+    chipTitle.textContent = QUOTES[quoteIndex];
+  }
+}
+
+function bindChar(frame, withChip) {
+  if (!frame) return;
+  frame.addEventListener('click', e => { e.stopPropagation(); triggerChar(frame, withChip); });
+  frame.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerChar(frame, withChip); }
+  });
+}
+
+if (heroChar && heroCharFrame) {
+  heroChar.addEventListener('click', () => triggerChar(heroCharFrame, true));
+  heroChar.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerChar(heroCharFrame, true); }
+  });
+}
+bindChar(creatorChar, false);
+
+if (creatorChar) {
+  creatorChar.addEventListener('click', () => {
+    if (!creatorCaption) return;
+    quoteIndex = (quoteIndex + 1) % QUOTES.length;
+    creatorCaption.textContent = QUOTES[quoteIndex];
+    clearTimeout(captionTimer);
+    captionTimer = setTimeout(() => { creatorCaption.textContent = captionBase; }, 2000);
+  });
+}
+
+(function initEyeTracking() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(pointer: fine)').matches) return;
+  const trackers = $$('.char-frame');
+  if (!trackers.length) return;
+  let lx = innerWidth / 2, ly = innerHeight / 2, pending = false;
+  function update() {
+    pending = false;
+    trackers.forEach(frame => {
+      const look = frame.querySelector('.char-look');
+      if (!look) return;
+      const r = frame.getBoundingClientRect();
+      const dx = lx - (r.left + r.width / 2);
+      const dy = ly - (r.top + r.height / 2);
+      const dist = Math.hypot(dx, dy) || 1;
+      const strength = Math.min(1, dist / 260) * 7;
+      look.style.transform = `translate(${(dx / dist) * strength}px, ${(dy / dist) * strength}px)`;
+    });
+  }
+  addEventListener('pointermove', e => {
+    lx = e.clientX; ly = e.clientY;
+    if (!pending) { pending = true; requestAnimationFrame(update); }
+  }, { passive: true });
+})();
+
+/* ==========================================================================
+   SCROLL / REVEAL / COUNTERS / NAV
+   ========================================================================== */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+$$('.reveal').forEach(el => revealObserver.observe(el));
+
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = parseInt(el.dataset.count, 10) || 0;
+    const start = performance.now();
+    const duration = 1200;
+    const tick = now => {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(target * eased);
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    counterObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+$$('[data-count]').forEach(el => counterObserver.observe(el));
+
+const header = $('#siteHeader');
+const toTop = $('#toTop');
+const menuBtn = $('#menuBtn');
+const navLinks = $('#navLinks');
+const SECTION_IDS = ['stealth', 'features', 'networking', 'community', 'changelog', 'creator', 'faq'];
+let navTops = [];
+
+function measureSections() {
+  navTops = SECTION_IDS.map(id => {
+    const el = document.getElementById(id);
+    return el ? { id, top: el.getBoundingClientRect().top + window.scrollY } : null;
+  }).filter(Boolean).sort((a, b) => a.top - b.top);
+}
+
+let ticking = false;
+function onScroll() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    const y = window.scrollY;
+    if (header) header.classList.toggle('scrolled', y > 8);
+    if (toTop) toTop.classList.toggle('show', y > 700);
+
+    if (!matchMedia('(max-width: 960px)').matches) {
+      const pos = y + 140;
+      let current = '';
+      for (const s of navTops) if (s.top <= pos) current = s.id;
+      $$('.nav-links a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    }
+  });
+}
+
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', () => { measureSections(); onScroll(); closeMenu(); });
+
+if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+function closeMenu() {
+  if (!menuBtn || !navLinks) return;
+  navLinks.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+}
+if (menuBtn && navLinks) {
+  menuBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    const open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  navLinks.addEventListener('click', e => { if (e.target.tagName === 'A') closeMenu(); });
+  document.addEventListener('click', e => {
+    if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
+  });
+}
+
+/* Boot */
+renderSocials();
+applyConfigText();
+measureSections();
+onScroll();
+addEventListener('load', measureSections);
+</script>
+
+</body>
+</html>
