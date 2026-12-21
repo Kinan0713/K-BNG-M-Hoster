@@ -60,7 +60,6 @@
     min-height: 100dvh;
   }
 
-  /* Apple-like soft ambient light */
   .ambient {
     position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
   }
@@ -102,7 +101,7 @@
   }
   .skip-link:focus { top: 12px; }
 
-  /* ---------- NAV (Apple-style translucent bar) ---------- */
+  /* ---------- NAV ---------- */
   .site-header {
     position: sticky; top: 0; z-index: 500;
     padding-top: env(safe-area-inset-top);
@@ -406,7 +405,7 @@
     pointer-events: none;
   }
 
-  /* Floating character chip on product shot */
+  /* Floating character chip */
   .mascot-chip {
     position: absolute; left: 22px; bottom: 22px; z-index: 5;
     display: flex; align-items: center; gap: 10px;
@@ -485,7 +484,7 @@
     .mascot-chip { position: relative; left: auto; bottom: auto; margin: 10px auto 0; }
   }
 
-  /* Stats row under product */
+  /* Stats */
   .stats {
     display: grid; grid-template-columns: repeat(4, 1fr);
     max-width: 1040px; margin: 46px auto 0;
@@ -1067,7 +1066,6 @@
   }
   .lightbox-media img { width: 100%; height: auto; display: block; }
 
-  /* ---------- REDUCED MOTION ---------- */
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after {
@@ -1083,7 +1081,6 @@
 <body>
 
 <a class="skip-link" href="#main">Skip to content</a>
-
 <div class="ambient" aria-hidden="true"></div>
 
 <!-- ============ HEADER ============ -->
@@ -1119,7 +1116,7 @@
         <span class="live-dot"></span>
         <span id="pillText">Checking…</span>
       </span>
-      <a class="nav-discord" data-discord-link href="https://github.com/Kinan0713/K-BNG-M-Hoster" target="_blank" rel="noopener" aria-label="Join the Innocent Discord server">
+      <a class="nav-discord" data-discord-link href="https://discord.gg/RGuTCDPJhH" target="_blank" rel="noopener" aria-label="Join the Innocent Discord server">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
       </a>
       <a class="nav-cta" data-release-link href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener">
@@ -1163,8 +1160,9 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Download <span data-release-version>v0.8.0</span>
         </a>
-        <a class="btn btn-ghost" href="https://github.com/Kinan0713/K-BNG-M-Hoster" target="_blank" rel="noopener">
-          View on GitHub
+        <a class="btn btn-ghost" href="https://discord.gg/RGuTCDPJhH" target="_blank" rel="noopener" data-discord-link>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          Join Innocent Discord
         </a>
       </div>
 
@@ -1205,7 +1203,6 @@
         </div>
       </div>
 
-      <!-- Floating character chip -->
       <div class="mascot-chip" id="heroChar" role="button" tabindex="0" aria-label="Click Kinan's character">
         <div class="char-frame" id="heroCharFrame">
           <div class="char-clip">
@@ -1462,17 +1459,16 @@
         </div>
         <p>
           One place for setup help, mod sharing, bug reports, release news, and game nights.
-          The invite is kept in Kinan’s GitHub repo/profile so it always stays current.
         </p>
       </div>
 
       <div class="discord-actions">
-        <a class="btn btn-discord" data-discord-link href="https://github.com/Kinan0713/K-BNG-M-Hoster" target="_blank" rel="noopener">
+        <a class="btn btn-discord" data-discord-link href="https://discord.gg/RGuTCDPJhH" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
           Join Innocent
         </a>
         <a class="btn btn-ghost" href="https://github.com/Kinan0713" target="_blank" rel="noopener">
-          Find link on GitHub
+          Kinan on GitHub
         </a>
       </div>
     </div>
@@ -1626,8 +1622,8 @@
       <a class="btn btn-primary" data-release-link href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener">
         Download <span data-release-version>v0.8.0</span>
       </a>
-      <a class="btn btn-ghost" href="https://youtu.be/lfS44IkpkBo" target="_blank" rel="noopener">
-        Watch tutorial
+      <a class="btn btn-discord" data-discord-link href="https://discord.gg/RGuTCDPJhH" target="_blank" rel="noopener">
+        Join Innocent Discord
       </a>
     </div>
   </div>
@@ -1669,7 +1665,7 @@
 
       <div class="footer-col">
         <h4>Community</h4>
-        <a data-discord-link href="https://github.com/Kinan0713/K-BNG-M-Hoster" target="_blank" rel="noopener">Innocent Discord</a>
+        <a data-discord-link href="https://discord.gg/RGuTCDPJhH" target="_blank" rel="noopener">Innocent Discord</a>
         <a href="https://youtu.be/lfS44IkpkBo" target="_blank" rel="noopener">YouTube tutorial</a>
         <a href="https://github.com/Kinan0713" target="_blank" rel="noopener">Kinan on GitHub</a>
       </div>
@@ -1702,9 +1698,6 @@
 </div>
 
 <script>
-/* ==========================================================================
-   EMBEDDED REAL DASHBOARD SCREENSHOT (fixed public image)
-   ========================================================================== */
 const EMBEDDED_UI_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1324" height="864" viewBox="0 0 1324 864">
   <defs>
     <style>
@@ -1750,7 +1743,6 @@ const EMBEDDED_UI_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1324" he
     <path d="M1274 17 L1284 27 M1284 17 L1274 27"/>
   </g>
 
-  <!-- Sidebar -->
   <rect x="0" y="45" width="226" height="819" fill="#141519"/>
   <line x1="226" y1="45" x2="226" y2="864" stroke="#25272d" stroke-width="1"/>
 
@@ -1812,7 +1804,6 @@ const EMBEDDED_UI_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1324" he
   <rect x="10" y="830" width="206" height="26" rx="5" fill="#3b2326" stroke="#543034" stroke-width="1"/>
   <text x="113" y="847" text-anchor="middle" class="tb" font-size="11" fill="#b37c82">Stop Server</text>
 
-  <!-- Main area -->
   <rect x="227" y="45" width="1097" height="819" fill="#1a1b1f"/>
 
   <text x="252" y="78" class="th" font-size="18">Dashboard</text>
@@ -1837,7 +1828,6 @@ const EMBEDDED_UI_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1324" he
   <rect x="1200" y="140" width="76" height="22" rx="11" fill="#23252b" stroke="#353840"/>
   <text x="1238" y="154.5" text-anchor="middle" class="t" font-size="9.5">0 player(s)</text>
 
-  <!-- Join addresses -->
   <rect x="252" y="216" width="508" height="316" rx="6" fill="#202226" stroke="#2e3037"/>
   <text x="268" y="240" class="th" font-size="12.5">Join addresses</text>
   <rect x="684" y="226" width="60" height="22" rx="4" fill="#25272d" stroke="#373a42"/>
@@ -1866,7 +1856,6 @@ const EMBEDDED_UI_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1324" he
 
   <text x="266" y="438" class="ts" font-size="10">Friends paste one of these into BeamMP → Direct Connect, together with the port.</text>
 
-  <!-- This session -->
   <rect x="776" y="216" width="522" height="316" rx="6" fill="#202226" stroke="#2e3037"/>
   <text x="792" y="240" class="th" font-size="12.5">This session</text>
 
@@ -1894,7 +1883,6 @@ const EMBEDDED_UI_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1324" he
   <text x="804" y="505" class="tb" font-size="10.5">Visibility</text>
   <text x="804" y="517" class="ts" font-size="9.5">Hidden from the server list</text>
 
-  <!-- Diagnosis -->
   <rect x="252" y="544" width="1046" height="94" rx="6" fill="#202226" stroke="#2e3037"/>
   <text x="268" y="568" class="th" font-size="12.5">Diagnosis</text>
   <rect x="1182" y="554" width="100" height="22" rx="4" fill="#25272d" stroke="#373a42"/>
@@ -1902,7 +1890,6 @@ const EMBEDDED_UI_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1324" he
   <rect x="266" y="582" width="1018" height="42" rx="4" fill="#1b1c20" stroke="#2c2e35" stroke-dasharray="3 3"/>
   <text x="775" y="607" text-anchor="middle" class="ts" font-size="10.5">Run a diagnosis for the server log, loopback, public IP and CGNAT state.</text>
 
-  <!-- Server log -->
   <rect x="252" y="652" width="1046" height="188" rx="6" fill="#202226" stroke="#2e3037"/>
   <text x="268" y="676" class="th" font-size="12.5">Server log</text>
   <rect x="1216" y="662" width="66" height="22" rx="4" fill="#25272d" stroke="#373a42"/>
@@ -1912,17 +1899,17 @@ const EMBEDDED_UI_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1324" he
 </svg>`;
 
 /* ==========================================================================
-   SITE CONFIG — EDIT HERE
+   SITE CONFIG — UPDATED WITH DIRECT INNOCENT DISCORD LINK
    ========================================================================== */
 const SITE_CONFIG = {
   repo: 'Kinan0713/K-BNG-M-Hoster',
   creator: { name: 'Kinan', github: '@Kinan0713' },
   discord: {
     name: 'Innocent',
-    invite: 'https://github.com/Kinan0713/K-BNG-M-Hoster'
+    invite: 'https://discord.gg/RGuTCDPJhH'
   },
   socials: [
-    { name: 'Discord',   handle: 'Innocent',       url: 'https://github.com/Kinan0713/K-BNG-M-Hoster',     icon: 'discord', discord: true },
+    { name: 'Discord',   handle: 'Innocent',       url: 'https://discord.gg/RGuTCDPJhH',                  icon: 'discord', discord: true },
     { name: 'GitHub',    handle: '@Kinan0713',     url: 'https://github.com/Kinan0713',                   icon: 'github' },
     { name: 'YouTube',   handle: 'Watch tutorial', url: 'https://youtu.be/lfS44IkpkBo',                  icon: 'youtube' },
     { name: 'Instagram', handle: '@kinan_sx240',   url: 'https://www.instagram.com/kinan_sx240',          icon: 'instagram' },
@@ -1945,7 +1932,7 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const REPO = SITE_CONFIG.repo;
 const REPO_URL = `https://github.com/${REPO}`;
 const RELEASE_URL = `${REPO_URL}/releases/latest`;
-const DISCORD_URL = SITE_CONFIG.discord.invite || REPO_URL;
+const DISCORD_URL = SITE_CONFIG.discord.invite;
 
 function iconSvg(type) {
   const icons = {
@@ -2027,7 +2014,7 @@ function applyConfigText() {
    ========================================================================== */
 (function initReleaseSync() {
   const API = `https://api.github.com/repos/${REPO}/releases/latest`;
-  const CACHE_KEY = 'kbngm_release_v14';
+  const CACHE_KEY = 'kbngm_release_v15';
   const TTL = 10 * 60 * 1000;
   const pill = $('#livePill');
   const pillText = $('#pillText');
@@ -2314,7 +2301,6 @@ if (menuBtn && navLinks) {
   });
 }
 
-/* Boot */
 renderSocials();
 applyConfigText();
 measureSections();
