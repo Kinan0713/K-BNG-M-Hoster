@@ -877,9 +877,9 @@
     animation: mvFolder 11s ease infinite both;
   }
   .mv-copy rect { fill: rgba(255, 122, 0, 0.2); stroke: #ff9e2c; stroke-width: 1.2; }
-  .mv-copy text { font-size: 9px; fill: #ffc27a; text-anchor: middle; letter-spacing: 0.08em; }
+  .mv-copy text { font-size: 10px; fill: #ffc27a; text-anchor: middle; letter-spacing: 0.08em; }
   .mv-shared rect { fill: rgba(61, 220, 151, 0.16); stroke: #3ddc97; stroke-width: 1.2; }
-  .mv-shared text { font-size: 9.5px; fill: #7defbd; text-anchor: middle; letter-spacing: 0.08em; }
+  .mv-shared text { font-size: 10.5px; fill: #7defbd; text-anchor: middle; letter-spacing: 0.08em; }
   .mv-link {
     fill: none; stroke: rgba(61, 220, 151, 0.8); stroke-width: 1.6;
     stroke-linecap: round; stroke-dasharray: 3 5;
@@ -887,7 +887,7 @@
   }
   .mv-caption {
     font-family: var(--font-sans); font-weight: 600;
-    font-size: 11px; fill: var(--text-2); text-anchor: middle;
+    font-size: 12.5px; fill: var(--text-2); text-anchor: middle;
   }
   .mv-caption-win { fill: #7defbd; }
   .mv-track { fill: rgba(255, 255, 255, 0.08); }
@@ -895,8 +895,8 @@
     fill: #ff9e2c; transform-box: fill-box; transform-origin: left center;
     animation: mvBar 11s ease infinite both;
   }
-  .mv-meter-label { font-size: 9px; fill: var(--muted); letter-spacing: 0.1em; }
-  .mv-pct { font-size: 11.5px; }
+  .mv-meter-label { font-size: 10px; fill: var(--muted); letter-spacing: 0.1em; }
+  .mv-pct { font-size: 12.5px; }
   .mv-pct-100 { fill: #ffb35c; animation: mvPct100 11s ease infinite both; }
   .mv-pct-50 { fill: #3ddc97; opacity: 0; animation: mvPct50 11s ease infinite both; }
   .mv-manual { animation: mvManual 11s ease infinite both; }
@@ -908,30 +908,31 @@
   .mod-viz * { animation-play-state: paused; }
   .feature.in .mod-viz * { animation-play-state: running; }
 
+  /* Fade one state fully out before the next fades in, so labels never stack */
   @keyframes mvManual {
     0%, 34% { opacity: 1; }
-    42%, 92% { opacity: 0; }
+    38%, 94% { opacity: 0; }
     100% { opacity: 1; }
   }
   @keyframes mvHoster {
-    0%, 38% { opacity: 0; }
-    46%, 90% { opacity: 1; }
-    98%, 100% { opacity: 0; }
+    0%, 40% { opacity: 0; }
+    44%, 90% { opacity: 1; }
+    93%, 100% { opacity: 0; }
   }
   @keyframes mvBar {
     0%, 34% { transform: scaleX(1); fill: #ff9e2c; }
-    44%, 90% { transform: scaleX(0.5); fill: #3ddc97; }
+    42%, 90% { transform: scaleX(0.5); fill: #3ddc97; }
     100% { transform: scaleX(1); fill: #ff9e2c; }
   }
   @keyframes mvPct100 {
-    0%, 36% { opacity: 1; }
-    44%, 90% { opacity: 0; }
-    98%, 100% { opacity: 1; }
+    0%, 34% { opacity: 1; }
+    38%, 94% { opacity: 0; }
+    100% { opacity: 1; }
   }
   @keyframes mvPct50 {
-    0%, 36% { opacity: 0; }
-    44%, 90% { opacity: 1; }
-    98%, 100% { opacity: 0; }
+    0%, 42% { opacity: 0; }
+    45%, 90% { opacity: 1; }
+    93%, 100% { opacity: 0; }
   }
   @keyframes mvFolder {
     0%, 36% { stroke: rgba(255, 255, 255, 0.22); fill: rgba(255, 255, 255, 0.055); }
