@@ -1,0 +1,30 @@
+{
+  "name": "K BNG M Hoster",
+  "short_name": "K BNG M Hoster",
+  "description": "A one-click BeamMP server host for BeamNG.drive. Stealth mode hides your IP for streamers. Free and open source by Kinan (@Kinan0713).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050403",
+  "theme_color": "#050403",
+  "icons": [
+    {
+      "src": "assets/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
