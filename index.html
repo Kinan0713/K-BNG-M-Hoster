@@ -35,6 +35,64 @@
       "inLanguage": "en"
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://kinan0713.github.io/K-BNG-M-Hoster/#faq",
+      "url": "https://kinan0713.github.io/K-BNG-M-Hoster/",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is K BNG M Hoster free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes — free and open source under the MIT license, with an optional Patreon." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I host a BeamMP server for free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Download K BNG M Hoster free from GitHub Releases, install it, and click Start Server. For a private lobby, use Tailscale or Local LAN — no AuthKey or port forwarding is needed, and the tool sets up the server and the Windows Firewall rule for you. A public listing in the BeamMP browser needs a free BeamMP AuthKey." }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Stealth mode do?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Stealth mode hides your IP from being seen. It’s mainly for streamers who don’t want their IP showing mid-stream if the game crashes." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I choose where my files are stored?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes — unlike BeamMP, you can choose your own file locations for the server, configs, logs, and mods instead of being locked to fixed folders." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a BeamMP AuthKey?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Only for a public listing in the BeamMP browser. Private VPN and LAN lobbies don’t need one." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I host a BeamMP server without port forwarding?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Friends connect over a private VPN (Tailscale, ZeroTier, Radmin VPN, or Hamachi) or your local LAN, so a private lobby does not need open router ports. The tool sets up the server and the Windows Firewall rule for you. Adding a firewall rule needs admin permission, so Windows shows a security prompt — click Yes to allow it. If you click No, you can add the rule later from Fix Problems." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which connection method is easiest?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Tailscale for friends on different networks, or Local LAN for the same house. ZeroTier, Radmin VPN, and Hamachi also work." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it support mods?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes — enable repository mods without copying files, run safety scans, and export packs in cloud-sized chunks." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Windows warn about the installer?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It’s an unsigned indie installer, so SmartScreen can flag it as a false positive. Grab it only from the official GitHub Releases page." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it affiliated with BeamNG or BeamMP?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No — it’s an independent community tool by Kinan." }
+        }
+      ]
+    },
+    {
       "@type": "VideoObject",
       "name": "K BNG M Hoster tutorial!",
       "description": "Kinan shows how to install K BNG M Hoster, start a BeamMP server, and bring friends in.",
