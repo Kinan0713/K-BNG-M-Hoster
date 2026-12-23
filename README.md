@@ -11,7 +11,7 @@ A one-click BeamMP server host for BeamNG.drive. No config files, no console com
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 [![Status](https://img.shields.io/badge/status-active-brightgreen?style=flat-square)](#)
 
-**[Download](https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest)** · **[Video Tutorial](https://youtu.be/lfS44IkpkBo)** · **[Discord](https://discord.gg/Ga5dpsMaqR)** · **[Report a Bug](https://github.com/Kinan0713/K-BNG-M-Hoster/issues)**
+**[Download](https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest)** · **[Video Tutorial](https://youtu.be/lfS44IkpkBo)** · **[Discord](https://discord.gg/RGuTCDPJhH)** · **[Report a Bug](https://github.com/Kinan0713/K-BNG-M-Hoster/issues)**
 
 > **Official download only.** Get K BNG M Hoster exclusively from the [GitHub Releases](https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest) page. Please do not share, reupload, or forward the installer — everyone should download it from here so they always get the latest version.
 
@@ -146,7 +146,7 @@ Need help, want to find people to play with, or want to see new updates first? J
 
 <div align="center">
 
-### [💬 Join the Discord server](https://discord.gg/Ga5dpsMaqR)
+### [💬 Join the Discord server](https://discord.gg/RGuTCDPJhH)
 
 <br>
 
@@ -170,7 +170,7 @@ K BNG M Hoster is free and always will be. If it saves you time, supporting on P
 
 <div align="center">
 
-### [❤️ Support on Patreon](https://patreon.com/KBNGMHosterbykinan)
+### [❤️ Support on Patreon](https://www.patreon.com/cw/KBNGMHosterbykinan)
 
 *Every bit helps — thank you.*
 

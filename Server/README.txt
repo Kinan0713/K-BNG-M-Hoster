@@ -5,7 +5,7 @@
 **The All-In-One Automated BeamMP Hosting & Joining Tool**
 
 > âš ï¸ **OFFICIAL DOWNLOAD ONLY** - This tool is distributed exclusively through the
-> GitHub Releases page: https://github.com/YOUR_GITHUB_USERNAME/K-BNG-M-Hoster/releases/latest
+> GitHub Releases page: https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest
 > Please do NOT share, reupload, or forward this tool to others - everyone should
 > download it from there so they always get the latest version.
 
@@ -239,7 +239,7 @@ To load custom vehicles, maps, or physics mods onto your server:
 
 - **Original creators & community contributors:** the K BNG M Hoster Team
 - *All source code is released under the MIT License (see LICENSE).*
-- **Community Discord:** https://discord.gg/YOUR_INVITE
+- **Community Discord:** https://discord.gg/RGuTCDPJhH
 
 ### ðŸ¤ Contributions
 
@@ -266,4 +266,4 @@ This project is distributed under the **MIT License**. See the LICENSE file for 
 
 **Permitted:** use, copy, modify, merge, publish, distribute, sublicense, and sell the software, provided the copyright notice and permission notice are included in all copies or substantial portions of the software.
 
-**For permissions, DMCA, or legal inquiries:** open an issue on GitHub: https://github.com/YOUR_GITHUB_USERNAME/K-BNG-M-Hoster/issues
+**For permissions, DMCA, or legal inquiries:** open an issue on GitHub: https://github.com/Kinan0713/K-BNG-M-Hoster/issues
