@@ -559,6 +559,19 @@
     .stealth-line { margin-bottom: 20px; }
   }
 
+  /* Short, wide screens (landscape phones): one-line headline and tight spacing
+     keep the Download button above the fold. */
+  @media (max-height: 600px) and (min-width: 601px), (orientation: landscape) and (max-height: 520px) {
+    .hero { padding: 14px 0 36px; }
+    .hero-eyebrow { margin-bottom: 8px; padding: 4px 11px; font-size: 11px; }
+    h1 { font-size: clamp(1.4rem, 4.2vw, 2.6rem); margin-bottom: 8px; }
+    h1 br { display: none; }
+    .hero-lead { font-size: clamp(0.85rem, 1.9vw, 1rem); line-height: 1.4; max-width: 720px; margin-bottom: 8px; }
+    .stealth-line { font-size: 12px; line-height: 1.35; padding: 5px 12px; gap: 8px; margin-bottom: 10px; }
+    .cta-row { margin-bottom: 12px; gap: 8px; }
+    .hero .btn { height: 42px; padding: 0 18px; font-size: 13.5px; }
+  }
+
   /* ---------- PRODUCT SHOT ---------- */
   .product {
     padding: 0 0 clamp(68px, 8vw, 110px);
