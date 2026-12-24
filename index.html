@@ -991,6 +991,10 @@
     font-size: 12.5px; fill: var(--text-2); text-anchor: middle;
   }
   .mv-caption-win { fill: #7defbd; }
+  .mv-caption-sub { font-size: 10.5px; }
+  .mv-note { font-size: 10px; fill: var(--muted); text-anchor: middle; }
+  .mv-t-same { fill: #ffc27a; }
+  .mv-t-win { fill: #7defbd; }
   .mv-track { fill: rgba(255, 255, 255, 0.08); }
   .mv-bar {
     fill: #ff9e2c; transform-box: fill-box; transform-origin: left center;
@@ -1776,36 +1780,37 @@
         </div>
         <h3>Mod manager</h3>
         <p>Enable BeamNG repository mods without copying files — about <strong>50% less disk usage</strong> compared to manual BeamNG/BeamMP hosting, where mods have to be duplicated between folders.</p>
-        <div class="mod-viz" role="img" aria-label="Animation: manual hosting keeps a copy of each mod in every folder and uses 100% disk. K BNG M Hoster keeps one copy and links each folder to it, so it uses 50% disk.">
-          <svg viewBox="0 0 300 150" aria-hidden="true" focusable="false">
-            <!-- Three folders -->
-            <g transform="translate(19 12)"><path class="mv-folder" d="M4 46 H70 a4 4 0 0 0 4-4 V16 a4 4 0 0 0-4-4 H32 L27 5 H4 a4 4 0 0 0-4 4 V42 a4 4 0 0 0 4 4 Z"/></g>
-            <g transform="translate(113 12)"><path class="mv-folder" d="M4 46 H70 a4 4 0 0 0 4-4 V16 a4 4 0 0 0-4-4 H32 L27 5 H4 a4 4 0 0 0-4 4 V42 a4 4 0 0 0 4 4 Z"/></g>
-            <g transform="translate(207 12)"><path class="mv-folder" d="M4 46 H70 a4 4 0 0 0 4-4 V16 a4 4 0 0 0-4-4 H32 L27 5 H4 a4 4 0 0 0-4 4 V42 a4 4 0 0 0 4 4 Z"/></g>
+        <div class="mod-viz" role="img" aria-label="Animation: normal BeamNG keeps 2 copies of a mod: one in the main repo folder and one in the server folder. These 2 copies are the same and use 100% disk. K BNG M Hoster links the main repo and server folders to 1 shared copy, so it uses 50% less disk.">
+          <svg viewBox="0 0 300 172" aria-hidden="true" focusable="false">
+            <!-- Two folders: main repo folder and server folder -->
+            <g transform="translate(57 22)"><path class="mv-folder" d="M4 46 H70 a4 4 0 0 0 4-4 V16 a4 4 0 0 0-4-4 H32 L27 5 H4 a4 4 0 0 0-4 4 V42 a4 4 0 0 0 4 4 Z"/></g>
+            <g transform="translate(169 22)"><path class="mv-folder" d="M4 46 H70 a4 4 0 0 0 4-4 V16 a4 4 0 0 0-4-4 H32 L27 5 H4 a4 4 0 0 0-4 4 V42 a4 4 0 0 0 4 4 Z"/></g>
+            <text class="mv-note" x="94" y="15">main repo folder</text>
+            <text class="mv-note" x="206" y="15">server folder</text>
 
-            <!-- Manual hosting: one copy in each folder -->
+            <!-- Normal BeamNG: 2 copies (the same mod in 2 folders) -->
             <g class="mv-manual">
-              <g transform="translate(33 31)"><g class="mv-copy"><rect width="46" height="18" rx="5"/><text x="23" y="12.6">MOD</text></g></g>
-              <g transform="translate(127 31)"><g class="mv-copy"><rect width="46" height="18" rx="5"/><text x="23" y="12.6">MOD</text></g></g>
-              <g transform="translate(221 31)"><g class="mv-copy"><rect width="46" height="18" rx="5"/><text x="23" y="12.6">MOD</text></g></g>
-              <text class="mv-caption" x="150" y="112">Manual hosting: 3 copies</text>
+              <g transform="translate(71 41)"><g class="mv-copy"><rect width="46" height="18" rx="5"/><text x="23" y="12.6">MOD</text></g></g>
+              <g transform="translate(183 41)"><g class="mv-copy"><rect width="46" height="18" rx="5"/><text x="23" y="12.6">MOD</text></g></g>
+              <text class="mv-caption" x="150" y="124">Normal BeamNG: 2 copies</text>
+              <text class="mv-caption mv-caption-sub" x="150" y="137"><tspan class="mv-t-same">the same mod in 2 folders</tspan></text>
             </g>
 
-            <!-- K BNG M Hoster: one shared copy -->
+            <!-- K BNG M Hoster: main repo + server share 1 copy -->
             <g class="mv-hoster">
-              <path class="mv-link" d="M150 74 V58"/>
-              <path class="mv-link" d="M138 74 C 110 74 56 76 56 58"/>
-              <path class="mv-link" d="M162 74 C 190 74 244 76 244 58"/>
-              <g class="mv-shared"><rect x="118" y="74" width="64" height="20" rx="6"/><text x="150" y="88">MOD</text></g>
-              <text class="mv-caption mv-caption-win" x="150" y="112">K BNG M Hoster: 1 copy</text>
+              <path class="mv-link" d="M118 86 C 108 86 94 88 94 68"/>
+              <path class="mv-link" d="M182 86 C 192 86 206 88 206 68"/>
+              <g class="mv-shared"><rect x="118" y="86" width="64" height="20" rx="6"/><text x="150" y="100">MOD</text></g>
+              <text class="mv-caption mv-caption-win" x="150" y="124">K BNG M Hoster: 1 copy</text>
+              <text class="mv-caption mv-caption-sub" x="150" y="137"><tspan class="mv-t-win">2 copies → 1 shared copy</tspan> · 50% less</text>
             </g>
 
             <!-- Disk used meter -->
-            <text class="mv-meter-label" x="0" y="135">DISK USED</text>
-            <rect class="mv-track" x="68" y="127" width="174" height="8" rx="4"/>
-            <rect class="mv-bar" x="68" y="127" width="174" height="8" rx="4"/>
-            <text class="mv-pct mv-pct-100" x="250" y="135.5">100%</text>
-            <text class="mv-pct mv-pct-50" x="250" y="135.5">50%</text>
+            <text class="mv-meter-label" x="0" y="160">DISK USED</text>
+            <rect class="mv-track" x="68" y="152" width="174" height="8" rx="4"/>
+            <rect class="mv-bar" x="68" y="152" width="174" height="8" rx="4"/>
+            <text class="mv-pct mv-pct-100" x="250" y="160.5">100%</text>
+            <text class="mv-pct mv-pct-50" x="250" y="160.5">50%</text>
           </svg>
         </div>
       </div>
