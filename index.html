@@ -4,11 +4,145 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>K BNG M Hoster — Host BeamMP servers in one click.</title>
-<meta name="description" content="A beautifully simple BeamMP server host for BeamNG.drive. Stealth mode hides your IP for streamers. Free, open source, and made by Kinan (@Kinan0713)." />
+<meta name="description" content="A beautifully simple BeamMP server host for BeamNG.drive. Stealth mode hides your IP for streamers. Custom file locations, free and open source by Kinan (@Kinan0713)." />
+
+<!-- Link preview card (Discord, X/Twitter, Reddit, etc.) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="K BNG M Hoster" />
+<meta property="og:title" content="K BNG M Hoster — Host BeamMP servers in one click." />
+<meta property="og:description" content="A beautifully simple BeamMP server host for BeamNG.drive. Stealth mode hides your IP for streamers. Custom file locations, free and open source by Kinan (@Kinan0713)." />
+<meta property="og:url" content="https://kinan0713.github.io/K-BNG-M-Hoster/" />
+<meta property="og:image" content="https://kinan0713.github.io/K-BNG-M-Hoster/assets/og-image.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="K BNG M Hoster homepage with the headline “Host BeamMP servers. In one click.” and Download, GitHub star and Discord buttons." />
+<!-- X/Twitter reads the Open Graph tags above; the card type is the only extra tag it needs -->
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="canonical" href="https://kinan0713.github.io/K-BNG-M-Hoster/" />
+
+<!-- Search engines: structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "K BNG M Hoster",
+      "url": "https://kinan0713.github.io/K-BNG-M-Hoster/",
+      "description": "A one-click BeamMP server host for BeamNG.drive. Stealth mode hides your IP for streamers. Free and open source by Kinan (@Kinan0713).",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kinan0713.github.io/K-BNG-M-Hoster/#faq",
+      "url": "https://kinan0713.github.io/K-BNG-M-Hoster/",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is K BNG M Hoster free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes — free and open source under the MIT license, with an optional Patreon." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I host a BeamMP server for free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Download K BNG M Hoster free from GitHub Releases, install it, and click Start Server. For a private lobby, use Tailscale or Local LAN — no AuthKey or port forwarding is needed, and the tool sets up the server and the Windows Firewall rule for you. A public listing in the BeamMP browser needs a free BeamMP AuthKey." }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Stealth mode do?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Stealth mode hides your IP from being seen. It’s mainly for streamers who don’t want their IP showing mid-stream if the game crashes." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I choose where my files are stored?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes — unlike BeamMP, you can choose your own file locations for the server, configs, logs, and mods instead of being locked to fixed folders." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a BeamMP AuthKey?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Only for a public listing in the BeamMP browser. Private VPN and LAN lobbies don’t need one." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I host a BeamMP server without port forwarding?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Friends connect over a private VPN (Tailscale, ZeroTier, Radmin VPN, or Hamachi) or your local LAN, so a private lobby does not need open router ports. The tool sets up the server and the Windows Firewall rule for you. Adding a firewall rule needs admin permission, so Windows shows a security prompt — click Yes to allow it. If you click No, you can add the rule later from Fix Problems." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which connection method is easiest?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Tailscale for friends on different networks, or Local LAN for the same house. ZeroTier, Radmin VPN, and Hamachi also work." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it support mods?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes — enable repository mods without copying files, run safety scans, and export packs in cloud-sized chunks." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Windows warn about the installer?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It’s an unsigned indie installer, so SmartScreen can flag it as a false positive. Grab it only from the official GitHub Releases page." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it affiliated with BeamNG or BeamMP?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No — it’s an independent community tool by Kinan." }
+        }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "name": "K BNG M Hoster tutorial!",
+      "description": "Kinan shows how to install K BNG M Hoster, start a BeamMP server, and bring friends in.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/lfS44IkpkBo/maxresdefault.jpg",
+      "uploadDate": "2026-10-17T00:00:00Z",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/lfS44IkpkBo",
+      "contentUrl": "https://youtu.be/lfS44IkpkBo",
+      "publisher": {
+        "@type": "Person",
+        "name": "Kinan",
+        "url": "https://www.youtube.com/@kinan_sx240"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "K BNG M Hoster",
+      "url": "https://kinan0713.github.io/K-BNG-M-Hoster/",
+      "description": "A one-click BeamMP server host for BeamNG.drive. Stealth mode hides your IP for streamers. Custom file locations, free and open source by Kinan (@Kinan0713).",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "softwareVersion": "0.8.0",
+      "downloadUrl": "https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest",
+      "license": "https://github.com/Kinan0713/K-BNG-M-Hoster/blob/main/LICENSE",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": {
+        "@type": "Person",
+        "name": "Kinan",
+        "url": "https://github.com/Kinan0713",
+        "sameAs": [
+          "https://www.instagram.com/kinan_sx240",
+          "https://www.youtube.com/@kinan_sx240",
+          "https://www.tiktok.com/@kinan_sx240",
+          "https://www.patreon.com/cw/KBNGMHosterbykinan"
+        ]
+      }
+    }
+  ]
+}
+</script>
+
 <meta name="theme-color" content="#050403" />
 <meta name="color-scheme" content="dark" />
 
+<!-- Site icons: the Kinan character. PNG first for Google Search, SVG for browsers, PNG for phones -->
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' rx='88' fill='%23DF8E2B'/%3E%3Cpath d='M186 114 L172 76 M192 110 L190 66 M203 112 L209 78' fill='none' stroke='%230B0B0B' stroke-width='10' stroke-linecap='round'/%3E%3Cpath d='M124 34 L140 150 L182 114 Z' fill='%23CE564B' stroke='%230B0B0B' stroke-width='18' stroke-linejoin='round'/%3E%3Cpath d='M168 252 L222 252 L256 342 L136 342 Z' fill='%23CE564B' stroke='%230B0B0B' stroke-width='18' stroke-linejoin='round'/%3E%3Cellipse cx='196' cy='180' rx='82' ry='85' fill='%23fff' stroke='%230B0B0B' stroke-width='18'/%3E%3Cellipse cx='164' cy='182' rx='26' ry='36' fill='%23fff' stroke='%230B0B0B' stroke-width='15'/%3E%3Cellipse cx='228' cy='182' rx='26' ry='36' fill='%23fff' stroke='%230B0B0B' stroke-width='15'/%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="apple-mobile-web-app-title" content="K BNG M Hoster" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,6 +167,8 @@
     --warn: #fbbf24;
     --discord: #5865F2;
     --discord-light: #a7adff;
+    --patreon: #ff5b4a;
+    --patreon-light: #ff8a7d;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -117,7 +253,7 @@
   }
   .nav {
     display: flex; align-items: center; justify-content: space-between;
-    height: var(--nav-h); gap: 14px;
+    height: var(--nav-h); gap: 12px;
   }
   .brand {
     display: flex; align-items: center; gap: 9px;
@@ -134,18 +270,18 @@
   .brand-text { overflow: hidden; text-overflow: ellipsis; }
 
   .nav-links {
-    display: flex; align-items: center; gap: 2px;
-    font-size: 12.5px; font-weight: 500;
+    display: flex; align-items: center;
+    font-size: 12px; font-weight: 500;
   }
   .nav-links a {
     color: rgba(251, 247, 241, 0.74);
-    padding: 7px 11px; border-radius: 999px;
+    padding: 7px; border-radius: 999px;
     transition: color .2s var(--ease), background .2s var(--ease);
   }
   .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
   .nav-links a.active { color: var(--text); background: rgba(255, 255, 255, 0.08); }
 
-  .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .nav-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
   .live-pill {
     display: inline-flex; align-items: center; gap: 6px;
     font-size: 11px; font-weight: 600;
@@ -168,6 +304,24 @@
     50% { box-shadow: 0 0 0 6px rgba(61, 220, 151, 0.03); }
   }
 
+  .nav-star {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    height: 34px; padding: 0 10px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ffd166 !important;
+    font-size: 11.5px; font-weight: 700; line-height: 1;
+    white-space: nowrap;
+    transition: background .2s, border-color .2s, transform .15s;
+  }
+  .nav-star:hover {
+    background: rgba(255, 209, 102, 0.12);
+    border-color: rgba(255, 209, 102, 0.45);
+    color: #ffe29a !important;
+    transform: translateY(-1px);
+  }
+  .nav-star svg { width: 13px; height: 13px; }
+
   .nav-discord {
     width: 34px; height: 34px; border-radius: 999px;
     display: grid; place-items: center;
@@ -178,6 +332,24 @@
   }
   .nav-discord:hover { background: rgba(88, 101, 242, 0.26); border-color: var(--discord-light); }
   .nav-discord svg { width: 15px; height: 15px; }
+
+  .nav-patreon {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    height: 34px; padding: 0 12px; border-radius: 999px;
+    background: rgba(255, 91, 74, 0.14);
+    border: 1px solid rgba(255, 91, 74, 0.36);
+    color: #ffb5ad !important;
+    font-size: 11.5px; font-weight: 700; line-height: 1;
+    white-space: nowrap;
+    transition: background .2s, border-color .2s, transform .15s;
+  }
+  .nav-patreon:hover {
+    background: rgba(255, 91, 74, 0.26);
+    border-color: var(--patreon-light);
+    color: #fff !important;
+    transform: translateY(-1px);
+  }
+  .nav-patreon svg { width: 12px; height: 12px; flex-shrink: 0; }
 
   .nav-cta {
     display: inline-flex; align-items: center; justify-content: center;
@@ -190,6 +362,7 @@
     transition: background .2s, transform .18s var(--ease);
   }
   .nav-cta:hover { background: var(--accent-2); transform: translateY(-1px); }
+  .nav-cta svg { display: none; width: 14px; height: 14px; flex-shrink: 0; }
 
   .menu-btn {
     display: none; width: 34px; height: 34px; border-radius: 999px;
@@ -199,9 +372,10 @@
     align-items: center; justify-content: center;
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1200px) {
     .nav-links {
-      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      display: none;
+      position: absolute; top: 100%; left: 0; right: 0;
       background: rgba(9, 7, 5, 0.96);
       backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.09);
@@ -214,16 +388,35 @@
     .menu-btn { display: inline-flex; }
     .live-pill { display: none; }
   }
-  @media (max-width: 430px) {
-    .brand { font-size: 13.5px; }
+  @media (max-width: 600px) {
+    .nav-star .star-label { display: none; }
+    .nav-star { padding: 0 9px; }
+    .nav-patreon .patreon-label { display: none; }
+    .nav-patreon { width: 34px; padding: 0; }
+  }
+  @media (max-width: 460px) {
+    .brand { font-size: 13.5px; gap: 7px; }
     .brand-mark { width: 26px; height: 26px; }
     .nav-discord { display: none; }
-    .nav-cta { height: 32px; padding: 0 12px; font-size: 12px; }
+    .nav-patreon { height: 32px; width: 32px; }
+    .nav-cta { height: 32px; font-size: 12px; }
+  }
+  @media (max-width: 430px) {
+    .nav-star { display: none; }
+    .nav-actions { gap: 6px; }
+  }
+  @media (max-width: 400px) {
+    .nav-cta { padding: 0 10px; }
+  }
+  @media (max-width: 355px) {
+    .nav-cta { width: 32px; padding: 0; }
+    .nav-cta svg { display: block; }
+    .nav-cta-label { display: none; }
   }
 
   /* ---------- HERO ---------- */
   .hero {
-    padding: clamp(72px, 11vw, 132px) 0 clamp(54px, 7vw, 88px);
+    padding: clamp(68px, 10vw, 120px) 0 clamp(50px, 6.5vw, 84px);
     text-align: center;
     position: relative;
   }
@@ -236,16 +429,16 @@
     padding: 6px 13px; border-radius: 999px;
     background: rgba(255, 122, 0, 0.09);
     border: 1px solid rgba(255, 122, 0, 0.22);
-    margin-bottom: 26px;
+    margin-bottom: 24px;
   }
   .hero-eyebrow .sep { opacity: .35; }
 
   h1 {
     font-weight: 800;
-    font-size: clamp(2.9rem, 7.6vw, 6.1rem);
+    font-size: clamp(2.8rem, 7.4vw, 5.9rem);
     line-height: 0.98;
     letter-spacing: -0.055em;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
   h1 .grad {
     background: linear-gradient(105deg, #ffe1b8 0%, #ffb35c 32%, #ff7a00 68%, #ce564b 100%);
@@ -253,11 +446,11 @@
   }
 
   .hero-lead {
-    font-size: clamp(1.08rem, 1.9vw, 1.35rem);
+    font-size: clamp(1.06rem, 1.85vw, 1.32rem);
     line-height: 1.45;
     color: var(--text-2);
-    max-width: 620px;
-    margin: 0 auto 26px;
+    max-width: 640px;
+    margin: 0 auto 24px;
     font-weight: 400;
   }
 
@@ -269,7 +462,7 @@
     border: 1px solid rgba(61, 220, 151, 0.26);
     color: #c8f7e3;
     font-size: 13px; font-weight: 500;
-    margin-bottom: 32px;
+    margin-bottom: 30px;
     max-width: 100%;
     text-align: left;
   }
@@ -277,13 +470,13 @@
   .stealth-line svg { width: 16px; height: 16px; color: var(--success); flex-shrink: 0; }
 
   .cta-row {
-    display: flex; gap: 12px; justify-content: center;
+    display: flex; gap: 10px; justify-content: center;
     flex-wrap: wrap; margin-bottom: 18px;
   }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    height: 48px; padding: 0 24px; border-radius: 999px;
-    font-weight: 700; font-size: 15px; line-height: 1;
+    height: 46px; padding: 0 22px; border-radius: 999px;
+    font-weight: 700; font-size: 14.5px; line-height: 1;
     border: 1px solid transparent; white-space: nowrap;
     transition: transform .18s var(--ease), background .2s, border-color .2s, box-shadow .2s;
   }
@@ -309,12 +502,28 @@
     color: var(--text);
     transform: translateY(-2px);
   }
+  .btn-star {
+    background: rgba(255, 209, 102, 0.12);
+    color: #ffe09a !important;
+    border-color: rgba(255, 209, 102, 0.35);
+  }
+  .btn-star:hover {
+    background: rgba(255, 209, 102, 0.2);
+    border-color: rgba(255, 209, 102, 0.6);
+    transform: translateY(-2px);
+  }
   .btn-discord {
     background: #5865F2;
     color: #fff;
     box-shadow: 0 8px 26px rgba(88, 101, 242, 0.34);
   }
   .btn-discord:hover { background: #6b77f5; color: #fff; transform: translateY(-2px); }
+  .btn-patreon {
+    background: var(--patreon);
+    color: #fff;
+    box-shadow: 0 8px 26px rgba(255, 91, 74, 0.34);
+  }
+  .btn-patreon:hover { background: var(--patreon-light); color: #fff; transform: translateY(-2px); }
   .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 
   .hero-meta {
@@ -328,7 +537,7 @@
 
   /* ---------- PRODUCT SHOT ---------- */
   .product {
-    padding: 0 0 clamp(72px, 9vw, 120px);
+    padding: 0 0 clamp(68px, 8vw, 110px);
     position: relative;
   }
   .product-stage {
@@ -388,7 +597,7 @@
   }
   .shot-viewport img {
     width: 100%; height: 100%;
-    object-fit: cover; object-position: center top;
+    object-fit: contain; object-position: center;
     display: block;
     transition: transform .6s var(--ease);
   }
@@ -405,7 +614,30 @@
     pointer-events: none;
   }
 
-  /* Floating character chip — enlarged for desktop */
+  /* ---------- VIDEO TUTORIAL ---------- */
+  .video-frame {
+    max-width: 880px; margin: 0 auto;
+    padding: 10px;
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035));
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow:
+      0 50px 120px rgba(0, 0, 0, 0.7),
+      0 0 0 1px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .video-frame iframe {
+    display: block; width: 100%; aspect-ratio: 16 / 9;
+    border: 0; border-radius: 16px; background: #000;
+  }
+  .video-link {
+    text-align: center; margin-top: 18px;
+    font-size: 12.5px; color: var(--muted);
+  }
+  .video-link a { color: var(--accent-light); }
+  .video-link a:hover { text-decoration: underline; }
+
+  /* Floating character chip */
   .mascot-chip {
     position: absolute; left: 22px; bottom: 22px; z-index: 6;
     display: flex; align-items: center; gap: 12px;
@@ -454,7 +686,7 @@
     100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(.15); }
   }
 
-  /* ---------- CHARACTER SVG ANIMATIONS (DESKTOP-SAFE) ---------- */
+  /* Character SVG animations — desktop-safe */
   .char-root {
     transform-box: view-box;
     transform-origin: 196px 342px;
@@ -467,7 +699,6 @@
     50% { transform: translateY(-11px) rotate(0.8deg); }
     75% { transform: translateY(-6px) rotate(1.2deg); }
   }
-
   .char-horn {
     transform-box: view-box;
     transform-origin: 168px 128px;
@@ -481,7 +712,6 @@
     88% { transform: rotate(-4deg); }
     93% { transform: rotate(2deg); }
   }
-
   .char-spikes {
     transform-box: view-box;
     transform-origin: 196px 114px;
@@ -492,7 +722,6 @@
     0%, 100% { transform: rotate(0deg); }
     50% { transform: rotate(5deg); }
   }
-
   .char-eyes {
     transform-box: view-box;
     transform-origin: 196px 182px;
@@ -504,11 +733,7 @@
     92% { transform: scaleY(0.06); }
     96% { transform: scaleY(1); }
   }
-
-  .char-look {
-    transform-box: view-box;
-    transition: transform .3s var(--ease);
-  }
+  .char-look { transform-box: view-box; transition: transform .3s var(--ease); }
 
   .char-frame.hopping .char-root,
   .creator-frame.hopping .char-root {
@@ -526,7 +751,6 @@
   .mascot-chip-title {
     font-size: 12.5px; font-weight: 700; color: var(--text);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    transition: color .2s;
   }
   .mascot-chip-sub {
     font-size: 11px; color: var(--muted);
@@ -541,17 +765,17 @@
   /* Stats */
   .stats {
     display: grid; grid-template-columns: repeat(4, 1fr);
-    max-width: 1040px; margin: 46px auto 0;
+    max-width: 1040px; margin: 44px auto 0;
     border-top: 1px solid rgba(255, 255, 255, 0.09);
     border-bottom: 1px solid rgba(255, 255, 255, 0.09);
   }
   .stat {
-    padding: 24px 12px; text-align: center;
+    padding: 22px 12px; text-align: center;
     border-right: 1px solid rgba(255, 255, 255, 0.07);
   }
   .stat:last-child { border-right: none; }
   .stat-num {
-    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+    font-size: clamp(1.55rem, 3.2vw, 2.3rem);
     font-weight: 700; letter-spacing: -0.04em; line-height: 1;
     color: var(--text);
   }
@@ -564,22 +788,28 @@
     .stat:nth-child(2) { border-right: none; }
     .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid rgba(255,255,255,0.07); }
   }
+  .stats-note {
+    max-width: 680px; margin: 14px auto 0;
+    text-align: center; font-size: 12px; color: var(--muted); line-height: 1.6;
+  }
+  .stats-note a { color: var(--accent-light); }
+  .stats-note a:hover { text-decoration: underline; }
 
   /* ---------- SECTIONS ---------- */
-  .section { padding: clamp(84px, 11vw, 148px) 0; position: relative; }
-  .section-head { max-width: 720px; margin: 0 auto clamp(42px, 6vw, 72px); text-align: center; }
+  .section { padding: clamp(78px, 10vw, 138px) 0; position: relative; }
+  .section-head { max-width: 720px; margin: 0 auto clamp(38px, 5.5vw, 64px); text-align: center; }
   .eyebrow {
     font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
     text-transform: uppercase; color: var(--accent-light);
     margin-bottom: 14px;
   }
   .section-head h2 {
-    font-size: clamp(2rem, 4.6vw, 3.5rem);
+    font-size: clamp(1.9rem, 4.4vw, 3.35rem);
     font-weight: 800; letter-spacing: -0.045em;
-    line-height: 1.03; margin-bottom: 16px;
+    line-height: 1.03; margin-bottom: 15px;
   }
   .section-head p {
-    font-size: clamp(1rem, 1.6vw, 1.16rem);
+    font-size: clamp(0.98rem, 1.55vw, 1.14rem);
     color: var(--text-2); max-width: 580px; margin: 0 auto;
   }
 
@@ -591,7 +821,7 @@
       radial-gradient(700px circle at 85% 20%, rgba(61, 220, 151, 0.14), transparent 60%),
       radial-gradient(500px circle at 10% 90%, rgba(255, 122, 0, 0.1), transparent 60%),
       rgba(255, 255, 255, 0.035);
-    padding: clamp(30px, 5vw, 58px);
+    padding: clamp(28px, 4.6vw, 54px);
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
     gap: clamp(24px, 4vw, 48px);
@@ -601,12 +831,12 @@
   }
   .stealth-spotlight .eyebrow { color: #66e8b1; }
   .stealth-spotlight h2 {
-    font-size: clamp(2rem, 4.4vw, 3.3rem);
+    font-size: clamp(1.9rem, 4.2vw, 3.15rem);
     font-weight: 800; letter-spacing: -0.045em;
     line-height: 1.04; margin-bottom: 14px;
   }
   .stealth-spotlight p {
-    font-size: clamp(1rem, 1.5vw, 1.14rem);
+    font-size: clamp(0.98rem, 1.45vw, 1.12rem);
     color: var(--text-2); max-width: 540px;
   }
   .stealth-points {
@@ -619,9 +849,7 @@
     border: 1px solid rgba(61, 220, 151, 0.24);
   }
 
-  .stealth-visual {
-    display: grid; place-items: center;
-  }
+  .stealth-visual { display: grid; place-items: center; }
   .stealth-card {
     width: 100%; max-width: 280px;
     background: rgba(8, 12, 10, 0.7);
@@ -663,8 +891,9 @@
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 22px;
-    padding: clamp(22px, 3vw, 30px);
+    padding: clamp(20px, 2.8vw, 28px);
     transition: transform .3s var(--ease), border-color .3s, background .3s;
+    display: flex; flex-direction: column;
   }
   .feature:hover {
     transform: translateY(-4px);
@@ -677,15 +906,15 @@
     background: rgba(255, 122, 0, 0.13);
     border: 1px solid rgba(255, 122, 0, 0.22);
     color: var(--accent-light);
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
   .feature-icon svg { width: 20px; height: 20px; }
   .feature h3 {
-    font-size: 1.12rem; font-weight: 700; letter-spacing: -0.015em;
+    font-size: 1.1rem; font-weight: 700; letter-spacing: -0.015em;
     margin-bottom: 8px;
   }
   .feature p {
-    font-size: 14px; color: var(--text-2); line-height: 1.55;
+    font-size: 13.8px; color: var(--text-2); line-height: 1.55;
   }
   .feature.stealth-feature {
     border-color: rgba(61, 220, 151, 0.26);
@@ -707,10 +936,122 @@
     margin-bottom: 10px;
   }
   .feature.wide { grid-column: span 2; }
+  .feature-action {
+    border-color: rgba(255, 255, 255, 0.12);
+    justify-content: space-between;
+  }
+  .feature-action .feature-icon.star {
+    background: rgba(255, 209, 102, 0.12);
+    border-color: rgba(255, 209, 102, 0.28);
+    color: #ffd166;
+  }
+  .feature-action .feature-icon.patreon {
+    background: rgba(255, 91, 74, 0.12);
+    border-color: rgba(255, 91, 74, 0.28);
+    color: var(--patreon-light);
+  }
+  .feature-action .btn {
+    margin-top: 16px;
+    height: 40px;
+    font-size: 13px;
+    padding: 0 16px;
+    width: fit-content;
+  }
   .feature-note {
     font-size: 12px; color: var(--muted);
     text-align: center; margin-top: 20px;
   }
+
+  /* Mod manager: why mods use 50% less disk */
+  .mod-viz {
+    margin-top: 16px;
+    padding: 12px 12px 8px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .mod-viz svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .mod-viz text { font-family: var(--font-mono); font-weight: 700; }
+  .mv-folder {
+    fill: rgba(255, 255, 255, 0.055); stroke: rgba(255, 255, 255, 0.22);
+    stroke-width: 1.2; stroke-linejoin: round;
+    animation: mvFolder 11s ease infinite both;
+  }
+  .mv-copy rect { fill: rgba(255, 122, 0, 0.2); stroke: #ff9e2c; stroke-width: 1.2; }
+  .mv-copy text { font-size: 10px; fill: #ffc27a; text-anchor: middle; letter-spacing: 0.08em; }
+  .mv-shared rect { fill: rgba(61, 220, 151, 0.16); stroke: #3ddc97; stroke-width: 1.2; }
+  .mv-shared text { font-size: 10.5px; fill: #7defbd; text-anchor: middle; letter-spacing: 0.08em; }
+  .mv-link {
+    fill: none; stroke: rgba(61, 220, 151, 0.8); stroke-width: 1.6;
+    stroke-linecap: round; stroke-dasharray: 3 5;
+    animation: mvLinkFlow 1s linear infinite;
+  }
+  .mv-caption {
+    font-family: var(--font-sans); font-weight: 600;
+    font-size: 12.5px; fill: var(--text-2); text-anchor: middle;
+  }
+  .mv-caption-win { fill: #7defbd; }
+  .mv-track { fill: rgba(255, 255, 255, 0.08); }
+  .mv-bar {
+    fill: #ff9e2c; transform-box: fill-box; transform-origin: left center;
+    animation: mvBar 11s ease infinite both;
+  }
+  .mv-meter-label { font-size: 10px; fill: var(--muted); letter-spacing: 0.1em; }
+  .mv-pct { font-size: 12.5px; }
+  .mv-pct-100 { fill: #ffb35c; animation: mvPct100 11s ease infinite both; }
+  .mv-pct-50 { fill: #3ddc97; opacity: 0; animation: mvPct50 11s ease infinite both; }
+  .mv-manual { animation: mvManual 11s ease infinite both; }
+  .mv-hoster { opacity: 0; animation: mvHoster 11s ease infinite both; }
+  .mv-copy { transform-box: fill-box; transform-origin: center; animation: mvChip 11s ease infinite both; }
+  .mv-shared { transform-box: fill-box; transform-origin: center; animation: mvChipShared 11s ease infinite both; }
+
+  /* Play only after the card scrolls in; paused keeps every part in step */
+  .mod-viz * { animation-play-state: paused; }
+  .feature.in .mod-viz * { animation-play-state: running; }
+
+  /* Fade one state fully out before the next fades in, so labels never stack */
+  @keyframes mvManual {
+    0%, 34% { opacity: 1; }
+    38%, 94% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes mvHoster {
+    0%, 40% { opacity: 0; }
+    44%, 90% { opacity: 1; }
+    93%, 100% { opacity: 0; }
+  }
+  @keyframes mvBar {
+    0%, 34% { transform: scaleX(1); fill: #ff9e2c; }
+    42%, 90% { transform: scaleX(0.5); fill: #3ddc97; }
+    100% { transform: scaleX(1); fill: #ff9e2c; }
+  }
+  @keyframes mvPct100 {
+    0%, 34% { opacity: 1; }
+    38%, 94% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes mvPct50 {
+    0%, 42% { opacity: 0; }
+    45%, 90% { opacity: 1; }
+    93%, 100% { opacity: 0; }
+  }
+  @keyframes mvFolder {
+    0%, 36% { stroke: rgba(255, 255, 255, 0.22); fill: rgba(255, 255, 255, 0.055); }
+    44%, 90% { stroke: rgba(61, 220, 151, 0.55); fill: rgba(61, 220, 151, 0.06); }
+    100% { stroke: rgba(255, 255, 255, 0.22); fill: rgba(255, 255, 255, 0.055); }
+  }
+  @keyframes mvChip {
+    0%, 100% { transform: scale(1); }
+    5%, 15% { transform: scale(1.12); }
+    10%, 22% { transform: scale(1); }
+  }
+  @keyframes mvChipShared {
+    0%, 42% { transform: scale(0.85); }
+    50% { transform: scale(1.1); }
+    58%, 100% { transform: scale(1); }
+  }
+  @keyframes mvLinkFlow { to { stroke-dashoffset: -16; } }
+
   @media (max-width: 900px) {
     .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .feature.wide { grid-column: auto; }
@@ -765,7 +1106,7 @@
     border: 1px solid rgba(255, 122, 0, 0.22);
   }
   .network-callout h3 {
-    font-size: 1.22rem; font-weight: 700; letter-spacing: -0.02em;
+    font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em;
     margin-bottom: 12px;
     display: flex; align-items: center; gap: 10px;
   }
@@ -779,7 +1120,7 @@
   /* ---------- COMMUNITY ---------- */
   .discord-banner {
     border-radius: 30px;
-    padding: clamp(32px, 5vw, 58px);
+    padding: clamp(30px, 4.6vw, 54px);
     border: 1px solid rgba(88, 101, 242, 0.32);
     background:
       radial-gradient(600px circle at 85% 10%, rgba(88, 101, 242, 0.26), transparent 60%),
@@ -805,21 +1146,21 @@
     color: #aeb6ff; margin-bottom: 2px;
   }
   .discord-banner h2 {
-    font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+    font-size: clamp(1.65rem, 3.2vw, 2.5rem);
     font-weight: 800; letter-spacing: -0.035em; line-height: 1.05;
   }
   .discord-banner p {
-    font-size: clamp(0.98rem, 1.4vw, 1.08rem);
+    font-size: clamp(0.96rem, 1.35vw, 1.06rem);
     color: var(--text-2); max-width: 520px;
   }
   .discord-actions {
-    display: flex; flex-direction: column; gap: 10px; min-width: 200px;
+    display: flex; flex-direction: column; gap: 9px; min-width: 210px;
   }
-  .discord-actions .btn { width: 100%; }
+  .discord-actions .btn { width: 100%; height: 44px; font-size: 13.5px; }
   @media (max-width: 760px) {
     .discord-banner { grid-template-columns: 1fr; }
     .discord-actions { flex-direction: row; flex-wrap: wrap; }
-    .discord-actions .btn { flex: 1 1 170px; width: auto; }
+    .discord-actions .btn { flex: 1 1 160px; width: auto; }
   }
 
   /* ---------- CHANGELOG ---------- */
@@ -872,9 +1213,7 @@
     max-width: 960px;
     margin: 0 auto;
   }
-  .creator-stage {
-    position: relative; display: grid; place-items: center;
-  }
+  .creator-stage { position: relative; display: grid; place-items: center; }
   .creator-ring {
     position: absolute;
     width: clamp(230px, 26vw, 300px);
@@ -907,20 +1246,27 @@
   }
   .creator-handle {
     font-family: var(--font-mono); font-size: 13px; font-weight: 600;
-    color: var(--accent); margin-bottom: 18px;
+    color: var(--accent); margin-bottom: 16px;
   }
   .creator-handle a { color: var(--accent); }
   .creator-handle a:hover { color: var(--accent-light); }
   .creator-copy p {
-    font-size: clamp(0.98rem, 1.4vw, 1.08rem);
-    color: var(--text-2); line-height: 1.68; margin-bottom: 14px;
+    font-size: clamp(0.96rem, 1.38vw, 1.06rem);
+    color: var(--text-2); line-height: 1.68; margin-bottom: 12px;
+  }
+
+  .creator-actions {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;
+  }
+  .creator-actions .btn {
+    height: 40px; font-size: 13px; padding: 0 16px;
   }
 
   .socials {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
     gap: 9px;
-    margin-top: 24px;
+    margin-top: 22px;
   }
   .social {
     display: flex; align-items: center; gap: 10px;
@@ -943,6 +1289,9 @@
   }
   .social.discord-social .social-icon {
     background: rgba(88, 101, 242, 0.18); color: #c7ccff;
+  }
+  .social.patreon-social .social-icon {
+    background: rgba(255, 91, 74, 0.16); color: var(--patreon-light);
   }
   .social-icon svg { width: 15px; height: 15px; }
   .social-name { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.2; }
@@ -968,7 +1317,7 @@
   .faq-item summary {
     list-style: none;
     display: flex; align-items: center; justify-content: space-between;
-    gap: 14px; padding: 17px 20px;
+    gap: 14px; padding: 16px 20px;
     cursor: pointer;
     font-size: 14.5px; font-weight: 600; color: var(--text);
   }
@@ -991,7 +1340,7 @@
   /* ---------- FINAL CTA ---------- */
   .final-cta {
     text-align: center;
-    padding: clamp(70px, 10vw, 130px) 20px;
+    padding: clamp(64px, 9vw, 118px) 20px;
     border-top: 1px solid rgba(255, 255, 255, 0.07);
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     background:
@@ -999,20 +1348,20 @@
       radial-gradient(500px circle at 50% 100%, rgba(88, 101, 242, 0.09), transparent 62%);
   }
   .final-cta h2 {
-    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-size: clamp(1.9rem, 4.8vw, 3.45rem);
     font-weight: 800; letter-spacing: -0.05em;
     line-height: 1.03; margin-bottom: 14px;
   }
   .final-cta p {
-    font-size: clamp(1rem, 1.6vw, 1.16rem);
+    font-size: clamp(0.98rem, 1.55vw, 1.14rem);
     color: var(--text-2);
-    max-width: 520px; margin: 0 auto 28px;
+    max-width: 520px; margin: 0 auto 26px;
   }
   .final-cta .cta-row { margin-bottom: 0; }
 
   /* ---------- FOOTER ---------- */
   footer {
-    padding: 36px 0 34px;
+    padding: 34px 0 32px;
     font-size: 12.5px;
     color: var(--muted);
   }
@@ -1020,7 +1369,7 @@
     display: grid;
     grid-template-columns: 1.6fr 1fr 1fr 1.1fr;
     gap: 28px;
-    padding-bottom: 28px;
+    padding-bottom: 26px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   }
   .footer-brand {
@@ -1039,7 +1388,7 @@
   }
   .footer-col a:hover { color: var(--accent-light); }
   .footer-bottom {
-    padding-top: 22px;
+    padding-top: 20px;
     display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     font-size: 11.8px;
   }
@@ -1073,8 +1422,8 @@
 
   /* ---------- REVEAL ---------- */
   .reveal {
-    opacity: 0; translate: 0 22px;
-    transition: opacity .8s var(--ease), translate .8s var(--ease);
+    opacity: 0; translate: 0 20px;
+    transition: opacity .75s var(--ease), translate .75s var(--ease);
   }
   .reveal.in { opacity: 1; translate: 0 0; }
 
@@ -1120,13 +1469,15 @@
   }
   .lightbox-media img { width: 100%; height: auto; display: block; }
 
-  /* Keep character animations alive even when OS reduced-motion is on,
-     only calm ambient/ticker/reveal transitions */
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; translate: none; }
-    .ticker-track { animation: none; }
     .creator-ring { animation: none; }
+    .mod-viz * { animation: none !important; }
+    .mod-viz .mv-manual, .mod-viz .mv-pct-100 { opacity: 0; }
+    .mod-viz .mv-hoster, .mod-viz .mv-pct-50 { opacity: 1; }
+    .mod-viz .mv-bar { transform: scaleX(0.5); fill: #3ddc97; }
+    .mod-viz .mv-folder { stroke: rgba(61, 220, 151, 0.55); fill: rgba(61, 220, 151, 0.06); }
   }
 </style>
 </head>
@@ -1154,6 +1505,7 @@
     </a>
 
     <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#video">Tutorial</a>
       <a href="#stealth">Stealth</a>
       <a href="#features">Features</a>
       <a href="#networking">Networking</a>
@@ -1168,11 +1520,21 @@
         <span class="live-dot"></span>
         <span id="pillText">Checking…</span>
       </span>
+      <a class="nav-star" href="https://github.com/Kinan0713/K-BNG-M-Hoster" target="_blank" rel="noopener" data-star-link aria-label="Star K BNG M Hoster on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26 6.9.72-5.2 4.6 1.5 6.8L12 17.3 5.9 20.38l1.5-6.8L2.2 8.98l6.9-.72z"/></svg>
+        <span class="star-count">11</span>
+        <span class="star-label">Star</span>
+      </a>
       <a class="nav-discord" data-discord-link href="https://discord.gg/RGuTCDPJhH" target="_blank" rel="noopener" aria-label="Join the Innocent Discord server">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
       </a>
-      <a class="nav-cta" data-release-link href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener">
-        Download
+      <a class="nav-patreon" href="https://www.patreon.com/cw/KBNGMHosterbykinan" target="_blank" rel="noopener" aria-label="Support on Patreon">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.7 3.2C9.4 3.2 5 7.6 5 12.9c0 5.3 4.4 9.7 9.7 9.7 5.3 0 9.7-4.4 9.7-9.7 0-.7-.1-1.4-.2-2-.5.4-1.1.6-1.8.6-1.7 0-3-1.3-3-3 0-.7.2-1.3.6-1.8-.7-.1-1.4-.2-2.1-.2-.1 0-.1 0-.2 0zM3.2 20.8c-.4 0-.7-.3-.7-.7V10.4c0-.4.3-.7.7-.7s.7.3.7.7v9.7c0 .4-.3.7-.7.7z"/></svg>
+        <span class="patreon-label">Patreon</span>
+      </a>
+      <a class="nav-cta" data-release-link href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener" aria-label="Download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span class="nav-cta-label">Download</span>
       </a>
       <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">☰</button>
     </div>
@@ -1198,8 +1560,8 @@
       </h1>
 
       <p class="hero-lead">
-        A clean desktop Command Center for BeamNG multiplayer. No manual TOML files,
-        no console flags, no firewall panic — install, hit Start, and drive.
+        A clean desktop BeamMP server host for BeamNG.drive multiplayer. No manual TOML files,
+        no console flags, no port-forwarding headaches, no firewall panic — install, hit Start, and drive.
       </p>
 
       <div class="stealth-line">
@@ -1211,6 +1573,10 @@
         <a class="btn btn-primary" data-release-link href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Download <span data-release-version>v0.8.0</span>
+        </a>
+        <a class="btn btn-star" href="https://github.com/Kinan0713/K-BNG-M-Hoster" target="_blank" rel="noopener" data-star-link>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26 6.9.72-5.2 4.6 1.5 6.8L12 17.3 5.9 20.38l1.5-6.8L2.2 8.98l6.9-.72z"/></svg>
+          Star on GitHub · <span class="star-count">11</span>
         </a>
         <a class="btn btn-ghost" href="https://discord.gg/RGuTCDPJhH" target="_blank" rel="noopener" data-discord-link>
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
@@ -1231,6 +1597,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           Auto-updates
         </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Custom file locations
+        </span>
       </div>
     </div>
   </div>
@@ -1246,11 +1616,11 @@
         <div class="shot-topbar">
           <div class="shot-dots" aria-hidden="true"><span></span><span></span><span></span></div>
           <span class="shot-title">K BNG M Hoster — Command Center</span>
-          <span class="shot-badge">Real UI</span>
+          <span class="shot-badge">Preview</span>
         </div>
 
         <div class="shot-viewport" id="shotViewport" role="button" tabindex="0" aria-label="Enlarge Command Center screenshot">
-          <img id="uiShot" alt="K BNG M Hoster v0.8.0 Command Center Dashboard showing Server stopped, join addresses, this session, diagnosis, and server log" />
+          <img id="uiShot" alt="K BNG M Hoster v0.8.0 Command Center preview picture: the dashboard with the server stopped, join addresses, session details, diagnosis, and server log" />
           <span class="shot-zoom">Click to enlarge</span>
         </div>
       </div>
@@ -1294,6 +1664,28 @@
       <div class="stat"><div class="stat-num" data-count="1">0</div><div class="stat-label">Click to host</div></div>
       <div class="stat"><div class="stat-num"><span class="accent">$</span><span data-count="0">0</span></div><div class="stat-label">Free forever</div></div>
     </div>
+    <p class="stats-note reveal">* Compared to manual BeamNG/BeamMP hosting, where each mod is copied into every folder. <a href="#mod-manager">See the Mod manager card</a> to watch how one shared copy saves the space.</p>
+  </div>
+</section>
+
+<!-- ============ VIDEO TUTORIAL ============ -->
+<section class="section" id="video" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Video tutorial</div>
+      <h2>See it run.</h2>
+      <p>Watch Kinan install the app, start a server, and get friends in.</p>
+    </div>
+    <div class="video-frame reveal">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/lfS44IkpkBo?rel=0"
+        title="K BNG M Hoster tutorial"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen></iframe>
+    </div>
+    <p class="video-link">Video not loading? <a href="https://youtu.be/lfS44IkpkBo" target="_blank" rel="noopener">Watch it on YouTube</a>.</p>
   </div>
 </section>
 
@@ -1346,7 +1738,7 @@
     <div class="section-head reveal">
       <div class="eyebrow">Features</div>
       <h2>Everything hosting should have been.</h2>
-      <p>One window for server setup, stealth, mods, networking, and diagnostics.</p>
+      <p>One window for server setup, stealth, mods, networking, diagnostics — and your own file locations.</p>
     </div>
 
     <div class="feature-grid">
@@ -1378,12 +1770,44 @@
         <p><strong>Hides your IP from being seen.</strong> Made for streamers who don’t want their IP showing mid-stream if the game crashes.</p>
       </div>
 
-      <div class="feature reveal">
+      <div class="feature reveal" id="mod-manager">
         <div class="feature-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
         </div>
         <h3>Mod manager</h3>
         <p>Enable BeamNG repository mods without copying files — about <strong>50% less disk usage</strong> compared to manual BeamNG/BeamMP hosting, where mods have to be duplicated between folders.</p>
+        <div class="mod-viz" role="img" aria-label="Animation: manual hosting keeps a copy of each mod in every folder and uses 100% disk. K BNG M Hoster keeps one copy and links each folder to it, so it uses 50% disk.">
+          <svg viewBox="0 0 300 150" aria-hidden="true" focusable="false">
+            <!-- Three folders -->
+            <g transform="translate(19 12)"><path class="mv-folder" d="M4 46 H70 a4 4 0 0 0 4-4 V16 a4 4 0 0 0-4-4 H32 L27 5 H4 a4 4 0 0 0-4 4 V42 a4 4 0 0 0 4 4 Z"/></g>
+            <g transform="translate(113 12)"><path class="mv-folder" d="M4 46 H70 a4 4 0 0 0 4-4 V16 a4 4 0 0 0-4-4 H32 L27 5 H4 a4 4 0 0 0-4 4 V42 a4 4 0 0 0 4 4 Z"/></g>
+            <g transform="translate(207 12)"><path class="mv-folder" d="M4 46 H70 a4 4 0 0 0 4-4 V16 a4 4 0 0 0-4-4 H32 L27 5 H4 a4 4 0 0 0-4 4 V42 a4 4 0 0 0 4 4 Z"/></g>
+
+            <!-- Manual hosting: one copy in each folder -->
+            <g class="mv-manual">
+              <g transform="translate(33 31)"><g class="mv-copy"><rect width="46" height="18" rx="5"/><text x="23" y="12.6">MOD</text></g></g>
+              <g transform="translate(127 31)"><g class="mv-copy"><rect width="46" height="18" rx="5"/><text x="23" y="12.6">MOD</text></g></g>
+              <g transform="translate(221 31)"><g class="mv-copy"><rect width="46" height="18" rx="5"/><text x="23" y="12.6">MOD</text></g></g>
+              <text class="mv-caption" x="150" y="112">Manual hosting: 3 copies</text>
+            </g>
+
+            <!-- K BNG M Hoster: one shared copy -->
+            <g class="mv-hoster">
+              <path class="mv-link" d="M150 74 V58"/>
+              <path class="mv-link" d="M138 74 C 110 74 56 76 56 58"/>
+              <path class="mv-link" d="M162 74 C 190 74 244 76 244 58"/>
+              <g class="mv-shared"><rect x="118" y="74" width="64" height="20" rx="6"/><text x="150" y="88">MOD</text></g>
+              <text class="mv-caption mv-caption-win" x="150" y="112">K BNG M Hoster: 1 copy</text>
+            </g>
+
+            <!-- Disk used meter -->
+            <text class="mv-meter-label" x="0" y="135">DISK USED</text>
+            <rect class="mv-track" x="68" y="127" width="174" height="8" rx="4"/>
+            <rect class="mv-bar" x="68" y="127" width="174" height="8" rx="4"/>
+            <text class="mv-pct mv-pct-100" x="250" y="135.5">100%</text>
+            <text class="mv-pct mv-pct-50" x="250" y="135.5">50%</text>
+          </svg>
+        </div>
       </div>
 
       <div class="feature reveal">
@@ -1416,6 +1840,40 @@
         </div>
         <h3>Presets, folders &amp; privacy</h3>
         <p>Save server + mod setups as presets, open logs/config folders quickly, and clean local files before sharing.</p>
+      </div>
+
+      <!-- NEW: Custom file locations -->
+      <div class="feature reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="feature-tag" style="color:#ffb35c;background:rgba(255,122,0,.1);border-color:rgba(255,122,0,.24);">Unlike BeamMP</div>
+        <h3>Choose your own file locations</h3>
+        <p>BeamMP forces fixed folders. K BNG M Hoster lets you pick exactly where your server, configs, logs, and mods live.</p>
+      </div>
+
+      <!-- NEW: Star on GitHub -->
+      <div class="feature feature-action reveal">
+        <div class="feature-icon star">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26 6.9.72-5.2 4.6 1.5 6.8L12 17.3 5.9 20.38l1.5-6.8L2.2 8.98l6.9-.72z"/></svg>
+        </div>
+        <h3>Star the repo</h3>
+        <p>Help more BeamNG players find the project by starring it on GitHub.</p>
+        <a class="btn btn-star" href="https://github.com/Kinan0713/K-BNG-M-Hoster" target="_blank" rel="noopener" data-star-link>
+          ⭐ Star on GitHub · <span class="star-count">11</span>
+        </a>
+      </div>
+
+      <!-- NEW: Support on Patreon -->
+      <div class="feature feature-action reveal">
+        <div class="feature-icon patreon">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.7 3.2C9.4 3.2 5 7.6 5 12.9c0 5.3 4.4 9.7 9.7 9.7 5.3 0 9.7-4.4 9.7-9.7 0-.7-.1-1.4-.2-2-.5.4-1.1.6-1.8.6-1.7 0-3-1.3-3-3 0-.7.2-1.3.6-1.8-.7-.1-1.4-.2-2.1-.2-.1 0-.1 0-.2 0zM3.2 20.8c-.4 0-.7-.3-.7-.7V10.4c0-.4.3-.7.7-.7s.7.3.7.7v9.7c0 .4-.3.7-.7.7z"/></svg>
+        </div>
+        <h3>Support on Patreon</h3>
+        <p>Optional support keeps the project free, updated, and independent.</p>
+        <a class="btn btn-patreon" href="https://www.patreon.com/cw/KBNGMHosterbykinan" target="_blank" rel="noopener">
+          ❤️ Support on Patreon
+        </a>
       </div>
     </div>
     <p class="feature-note">*Compared to manual BeamNG/BeamMP hosting where mods are duplicated across server and client folders.</p>
@@ -1519,9 +1977,6 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
           Join Innocent
         </a>
-        <a class="btn btn-ghost" href="https://github.com/Kinan0713" target="_blank" rel="noopener">
-          Kinan on GitHub
-        </a>
       </div>
     </div>
   </div>
@@ -1612,6 +2067,17 @@
           Kinan built K BNG M Hoster to fix how fiddly BeamMP hosting felt for game nights with friends.
           The tool stays free, open source (MIT), and updates often.
         </p>
+        <p>
+          If the project helps you, <strong>star the repo</strong> on GitHub and consider supporting development on Patreon.
+        </p>
+        <div class="creator-actions">
+          <a class="btn btn-star" href="https://github.com/Kinan0713/K-BNG-M-Hoster" target="_blank" rel="noopener" data-star-link>
+            ⭐ Star on GitHub · <span class="star-count">11</span>
+          </a>
+          <a class="btn btn-patreon" href="https://www.patreon.com/cw/KBNGMHosterbykinan" target="_blank" rel="noopener">
+            ❤️ Support on Patreon
+          </a>
+        </div>
         <div class="socials" id="creatorSocials"></div>
       </div>
     </div>
@@ -1633,13 +2099,28 @@
       </details>
 
       <details class="faq-item reveal">
+        <summary><span>How do I host a BeamMP server for free?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">Download K BNG M Hoster free from <a href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>, install it, and click Start Server. For a private lobby, use Tailscale or Local LAN — no AuthKey or port forwarding is needed, and the tool sets up the server and the Windows Firewall rule for you. A public listing in the BeamMP browser needs a free BeamMP AuthKey.</div>
+      </details>
+
+      <details class="faq-item reveal">
         <summary><span>What does Stealth mode do?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
         <div class="faq-a">Stealth mode hides your IP from being seen. It’s mainly for streamers who don’t want their IP showing mid-stream if the game crashes.</div>
       </details>
 
       <details class="faq-item reveal">
+        <summary><span>Can I choose where my files are stored?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">Yes — unlike BeamMP, you can choose your own file locations for the server, configs, logs, and mods instead of being locked to fixed folders.</div>
+      </details>
+
+      <details class="faq-item reveal">
         <summary><span>Do I need a BeamMP AuthKey?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
         <div class="faq-a">Only for a public listing in the BeamMP browser. Private VPN and LAN lobbies don’t need one.</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary><span>How do I host a BeamMP server without port forwarding?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">Friends connect over a private VPN (Tailscale, ZeroTier, Radmin VPN, or Hamachi) or your local LAN, so a private lobby does not need open router ports. The tool sets up the server and the Windows Firewall rule for you. Adding a firewall rule needs admin permission, so Windows shows a security prompt — click Yes to allow it. If you click No, you can add the rule later from Fix Problems.</div>
       </details>
 
       <details class="faq-item reveal">
@@ -1674,7 +2155,7 @@
       <a class="btn btn-primary" data-release-link href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener">
         Download <span data-release-version>v0.8.0</span>
       </a>
-      <a class="btn btn-discord" data-discord-link href="https://discord.gg/RGuTCDPJhH" target="_blank" rel="noopener">
+      <a class="btn btn-ghost" data-discord-link href="https://discord.gg/RGuTCDPJhH" target="_blank" rel="noopener">
         Join Innocent Discord
       </a>
     </div>
@@ -1712,7 +2193,7 @@
         <a data-release-link href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener">Releases</a>
         <a href="https://github.com/Kinan0713/K-BNG-M-Hoster" target="_blank" rel="noopener">Source code</a>
         <a href="https://github.com/Kinan0713/K-BNG-M-Hoster/issues" target="_blank" rel="noopener">Issues</a>
-        <a href="https://www.patreon.com/cw/KBNGMHosterbykinan" target="_blank" rel="noopener">Patreon</a>
+        <a href="https://github.com/Kinan0713/K-BNG-M-Hoster" target="_blank" rel="noopener" data-star-link>⭐ Star on GitHub</a>
       </div>
 
       <div class="footer-col">
@@ -1720,6 +2201,7 @@
         <a data-discord-link href="https://discord.gg/RGuTCDPJhH" target="_blank" rel="noopener">Innocent Discord</a>
         <a href="https://youtu.be/lfS44IkpkBo" target="_blank" rel="noopener">YouTube tutorial</a>
         <a href="https://github.com/Kinan0713" target="_blank" rel="noopener">Kinan on GitHub</a>
+        <a href="https://www.patreon.com/cw/KBNGMHosterbykinan" target="_blank" rel="noopener">Support on Patreon</a>
       </div>
 
       <div class="footer-col" id="footerSocials">
@@ -1744,7 +2226,7 @@
       <button class="lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
     </div>
     <div class="lightbox-media">
-      <img id="lbImg" src="" alt="K BNG M Hoster Command Center screenshot" />
+      <img id="lbImg" src="" alt="Enlarged K BNG M Hoster Command Center preview picture" />
     </div>
   </div>
 </div>
@@ -1766,14 +2248,21 @@ const EMBEDDED_UI_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1324" he
   <rect x="0" y="2" width="1324" height="42" fill="#18191d"/>
   <line x1="0" y1="44" x2="1324" y2="44" stroke="#282a30" stroke-width="1"/>
 
-  <rect x="14" y="13" width="18" height="18" rx="3" fill="#df8e2b"/>
-  <text x="23" y="26" text-anchor="middle" class="tb" font-size="11" fill="#17130e">K</text>
+  <g transform="translate(14 13) scale(0.045)">
+    <rect width="400" height="400" rx="66" fill="#df8e2b"/>
+    <path d="M186 114 L172 76 M192 110 L190 66 M203 112 L209 78" fill="none" stroke="#0B0B0B" stroke-width="10" stroke-linecap="round"/>
+    <path d="M124 34 L140 150 L182 114 Z" fill="#CE564B" stroke="#0B0B0B" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M168 252 L222 252 L256 342 L136 342 Z" fill="#CE564B" stroke="#0B0B0B" stroke-width="18" stroke-linejoin="round"/>
+    <ellipse cx="196" cy="180" rx="82" ry="85" fill="#fff" stroke="#0B0B0B" stroke-width="18"/>
+    <ellipse cx="164" cy="182" rx="26" ry="36" fill="#fff" stroke="#0B0B0B" stroke-width="15"/>
+    <ellipse cx="228" cy="182" rx="26" ry="36" fill="#fff" stroke="#0B0B0B" stroke-width="15"/>
+  </g>
   <text x="40" y="27" class="tb" font-size="11" letter-spacing="0.4">K BNG M HOSTER</text>
 
   <rect x="150" y="14" width="38" height="16" rx="3" fill="#2a1c12" stroke="#874d1d" stroke-width="1"/>
   <text x="169" y="25.5" text-anchor="middle" class="m" font-size="9" fill="#f09a45">v0.8.0</text>
 
-  <text x="198" y="26.5" class="ts" font-size="10.5">Server Command Center  •  by K BNG M Hoster Team (@YOUR_GITHUB_USERNAME)</text>
+  <text x="198" y="26.5" class="ts" font-size="10.5">Server Command Center  •  by K BNG M Hoster Team (@Kinan0713)</text>
 
   <rect x="646" y="13" width="62" height="18" rx="4" fill="#132c23" stroke="#275f4c" stroke-width="1"/>
   <circle cx="656" cy="22" r="2.5" fill="#3ddc97"/>
@@ -1910,7 +2399,7 @@ const EMBEDDED_UI_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1324" he
 </svg>`;
 
 /* ==========================================================================
-   SITE CONFIG — ALL DISCORD LINKS POINT TO https://discord.gg/RGuTCDPJhH
+   SITE CONFIG — ALL DISCORD LINKS → https://discord.gg/RGuTCDPJhH
    ========================================================================== */
 const SITE_CONFIG = {
   repo: 'Kinan0713/K-BNG-M-Hoster',
@@ -1961,7 +2450,7 @@ function renderSocials() {
   const creator = $('#creatorSocials');
   if (creator) {
     creator.innerHTML = SITE_CONFIG.socials.map(s => `
-      <a class="social ${s.discord ? 'discord-social' : ''}" href="${s.url}" target="_blank" rel="noopener">
+      <a class="social ${s.discord ? 'discord-social' : ''} ${s.icon === 'patreon' ? 'patreon-social' : ''}" href="${s.url}" target="_blank" rel="noopener">
         <span class="social-icon">${iconSvg(s.icon)}</span>
         <span>
           <span class="social-name">${s.name}</span>
@@ -1986,6 +2475,40 @@ function applyConfigText() {
 }
 
 /* ==========================================================================
+   GITHUB REPO STATS — STAR COUNT
+   ========================================================================== */
+(function initRepoStats() {
+  const API = `https://api.github.com/repos/${REPO}`;
+  const CACHE_KEY = 'kbngm_repo_stats_v1';
+  const TTL = 10 * 60 * 1000;
+
+  function applyStars(count) {
+    if (typeof count !== 'number') return;
+    $$('.star-count').forEach(el => { el.textContent = String(count); });
+  }
+
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (raw) {
+      const cached = JSON.parse(raw);
+      if (cached && typeof cached.stars === 'number' && Date.now() - cached.ts < TTL) {
+        applyStars(cached.stars);
+      }
+    }
+  } catch (_) {}
+
+  fetch(API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' })
+    .then(res => { if (!res.ok) throw new Error('GitHub API ' + res.status); return res.json(); })
+    .then(data => {
+      if (typeof data.stargazers_count === 'number') {
+        applyStars(data.stargazers_count);
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), stars: data.stargazers_count })); } catch (_) {}
+      }
+    })
+    .catch(() => { /* keep fallback */ });
+})();
+
+/* ==========================================================================
    FIXED EMBEDDED UI SCREENSHOT + LIGHTBOX
    ========================================================================== */
 (function initScreenshot() {
@@ -1999,7 +2522,7 @@ function applyConfigText() {
   if (img) img.src = embeddedDataUri;
 
   function openLightbox() {
-    if (lbImg) lbImg.src = embeddedDataUri;
+    if (lbImg && img) lbImg.src = img.currentSrc || img.src;
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
     lbClose.focus();
@@ -2025,7 +2548,7 @@ function applyConfigText() {
    ========================================================================== */
 (function initReleaseSync() {
   const API = `https://api.github.com/repos/${REPO}/releases/latest`;
-  const CACHE_KEY = 'kbngm_release_v16';
+  const CACHE_KEY = 'kbngm_release_v17';
   const TTL = 10 * 60 * 1000;
   const pill = $('#livePill');
   const pillText = $('#pillText');
@@ -2130,6 +2653,7 @@ const QUOTES = [
   '“Stealth mode hides your IP from stream.”',
   '“Private VPN lobby = no AuthKey needed.”',
   '“Mods deduplicated without copying.”',
+  '“Choose your own file locations!”',
   '“Join the Innocent Discord!”'
 ];
 let quoteIndex = 0;
@@ -2205,7 +2729,7 @@ if (creatorChar) {
   });
 }
 
-/* Eye tracking — works on desktop even if reduced motion is on */
+/* Eye tracking — desktop friendly */
 (function initEyeTracking() {
   const trackers = $$('.char-frame');
   if (!trackers.length) return;
@@ -2290,7 +2814,7 @@ function onScroll() {
     if (header) header.classList.toggle('scrolled', y > 8);
     if (toTop) toTop.classList.toggle('show', y > 700);
 
-    if (!matchMedia('(max-width: 960px)').matches) {
+    if (!matchMedia('(max-width: 1200px)').matches) {
       const pos = y + 140;
       let current = '';
       for (const s of navTops) if (s.top <= pos) current = s.id;

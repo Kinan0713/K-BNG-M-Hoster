@@ -1406,7 +1406,7 @@ function Add-MenuItem([string]$Text, [string]$Tip, [scriptblock]$OnClick) {
 Add-MenuItem 'Guide & Walkthrough (Ctrl+G)' 'How everything works, step by step - the whole README inside the app.' { Show-GuidePage } | Out-Null
 Add-MenuItem 'Extra & Windows (Ctrl+E)' 'Open windows (restore them from here), and the one-click "Submit issue" button.' { Show-ExtraPage } | Out-Null
 Add-MenuItem 'Support (Discord)' 'Get help with K BNG M Hoster on Discord.' {
-    try { Start-Process "https://discord.gg/YOUR_INVITE" } catch { Add-Log '[INFO] Could not open Discord link. Please visit: https://discord.gg/YOUR_INVITE' }
+    try { Start-Process "https://discord.gg/RGuTCDPJhH" } catch { Add-Log '[INFO] Could not open Discord link. Please visit: https://discord.gg/RGuTCDPJhH' }
 } | Out-Null
 Add-MenuItem 'Open Hoster Folder' 'Open the K BNG M Hoster folder in Explorer.' { Start-Process explorer.exe -ArgumentList ('"' + $script:AppDir + '"') } | Out-Null
 $miClean = Add-MenuItem 'Clean Personal Info' 'Remove personal/runtime files (key, logs, webhook, IP files) so the folder is safe to zip and share.' { Run-CleanFlow }
@@ -4349,7 +4349,7 @@ function Submit-Issue {
         [System.Windows.Forms.Clipboard]::SetText($text)
         if ($script:IssueLog) { $script:IssueLog.Text = '[OK] Report copied to your clipboard.' }
         Add-Log '[OK] Problem report copied to the clipboard.'
-        Start-Process 'https://github.com/YOUR_GITHUB_USERNAME/K-BNG-M-Hoster/issues/new'
+        Start-Process 'https://github.com/Kinan0713/K-BNG-M-Hoster/issues/new'
         if ($script:IssueLog) { $script:IssueLog.Text += "  GitHub opened - paste it there (Ctrl+V)." }
         Add-Log '[INFO] GitHub issues page opened - paste the report there.'
     } catch {
@@ -4542,7 +4542,7 @@ function Test-LicenseNeedsAccept([string]$Local, [string]$Remote) {
 function Start-LicenseRemoteCheck {
     $body = @'
 try {
-    $r = Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/K-BNG-M-Hoster/main/license_version.txt' -TimeoutSec 2 -ErrorAction Stop
+    $r = Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/Kinan0713/K-BNG-M-Hoster/main/license_version.txt' -TimeoutSec 2 -ErrorAction Stop
     $v = ($r.Content -split "\r?\n" | Select-Object -First 1).Trim()
     if (-not $v) { return '' }
     return [string]$v

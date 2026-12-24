@@ -1472,7 +1472,7 @@ function Check-ForUpdates {
 function Get-ToolUpdateInfo {
     param([string]$CurrentVersion)
     try {
-        $r = Invoke-RestMethod -Uri 'https://api.github.com/repos/YOUR_GITHUB_USERNAME/K-BNG-M-Hoster/releases/latest' -Headers @{ 'User-Agent' = 'K-BNG-M-Hoster' } -TimeoutSec 6
+        $r = Invoke-RestMethod -Uri 'https://api.github.com/repos/Kinan0713/K-BNG-M-Hoster/releases/latest' -Headers @{ 'User-Agent' = 'K-BNG-M-Hoster' } -TimeoutSec 6
         $tag = [string]$r.tag_name
         $ver = $tag -replace '^[vV]', ''
         if ($ver -notmatch '^\d+\.\d+\.\d+(\.\d+)?$') { return $null }
