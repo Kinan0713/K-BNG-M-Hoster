@@ -995,7 +995,9 @@
   }
   .mv-caption-win { fill: #7defbd; }
   .mv-caption-sub { font-size: 10.5px; }
-  .mv-note { font-size: 9.5px; fill: #a7adff; text-anchor: middle; }
+  .mv-note { font-size: 10px; fill: var(--muted); text-anchor: middle; }
+  .mv-note-same { fill: #ffc27a; }
+  .mv-note-bm { fill: #a7adff; }
   .mv-t-same { fill: #ffc27a; }
   .mv-t-bm { fill: #c7ccff; }
   .mv-t-win { fill: #7defbd; }
@@ -1786,13 +1788,15 @@
         </div>
         <h3>Mod manager</h3>
         <p>Enable BeamNG repository mods without copying files — about <strong>50% less disk usage</strong> compared to manual BeamNG/BeamMP hosting, where mods have to be duplicated between folders.</p>
-        <div class="mod-viz" role="img" aria-label="Animation: normal BeamNG keeps 3 copies of each mod — 2 are the same and 1 is edited by BeamMP — and the 2 same copies use 100% disk. K BNG M Hoster links the 2 same folders to 1 shared copy, so those copies use 50% less disk, and the BeamMP-edited copy stays.">
+        <div class="mod-viz" role="img" aria-label="Animation: normal BeamNG keeps 3 copies of each mod: one in the main repo folder, one in the server folder (these 2 are the same), and one edited by BeamMP. K BNG M Hoster links the main repo and server folders to 1 shared copy, so those copies use 50% less disk, and the BeamMP-edited copy stays.">
           <svg viewBox="0 0 300 172" aria-hidden="true" focusable="false">
-            <!-- Three folders: the first two are the same, the third is the BeamMP-edited copy -->
+            <!-- Three folders: main repo + server (the same), and the BeamMP-edited copy -->
             <g transform="translate(19 22)"><path class="mv-folder" d="M4 46 H70 a4 4 0 0 0 4-4 V16 a4 4 0 0 0-4-4 H32 L27 5 H4 a4 4 0 0 0-4 4 V42 a4 4 0 0 0 4 4 Z"/></g>
             <g transform="translate(113 22)"><path class="mv-folder" d="M4 46 H70 a4 4 0 0 0 4-4 V16 a4 4 0 0 0-4-4 H32 L27 5 H4 a4 4 0 0 0-4 4 V42 a4 4 0 0 0 4 4 Z"/></g>
             <g transform="translate(207 22)"><path class="mv-folder mv-folder-static" d="M4 46 H70 a4 4 0 0 0 4-4 V16 a4 4 0 0 0-4-4 H32 L27 5 H4 a4 4 0 0 0-4 4 V42 a4 4 0 0 0 4 4 Z"/></g>
-            <text class="mv-note" x="244" y="15">edited by BeamMP</text>
+            <text class="mv-note mv-note-same" x="56" y="15">main repo folder</text>
+            <text class="mv-note mv-note-same" x="150" y="15">server folder</text>
+            <text class="mv-note mv-note-bm" x="244" y="15">edited by BeamMP</text>
 
             <!-- Normal BeamNG: 3 copies (2 the same + 1 edited by BeamMP) -->
             <g class="mv-manual">
@@ -1805,7 +1809,7 @@
             <!-- The BeamMP-edited copy stays in both states -->
             <g transform="translate(221 41)"><g class="mv-edit"><rect width="46" height="18" rx="5"/><text x="23" y="12.6">MOD</text></g></g>
 
-            <!-- K BNG M Hoster: the 2 same copies share 1 copy -->
+            <!-- K BNG M Hoster: main repo + server share 1 copy -->
             <g class="mv-hoster">
               <path class="mv-link" d="M88 86 C 78 86 56 88 56 68"/>
               <path class="mv-link" d="M118 86 C 128 86 150 88 150 68"/>
