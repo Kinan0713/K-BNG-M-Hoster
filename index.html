@@ -975,7 +975,7 @@
   .mv-folder {
     fill: rgba(255, 255, 255, 0.055); stroke: rgba(255, 255, 255, 0.22);
     stroke-width: 1.2; stroke-linejoin: round;
-    animation: mvFolder 11s ease infinite both;
+    animation: mvFolder 9s ease infinite both;
   }
   .mv-copy rect { fill: rgba(255, 122, 0, 0.2); stroke: #ff9e2c; stroke-width: 1.2; }
   .mv-copy text { font-size: 10px; fill: #ffc27a; text-anchor: middle; letter-spacing: 0.08em; }
@@ -998,61 +998,65 @@
   .mv-track { fill: rgba(255, 255, 255, 0.08); }
   .mv-bar {
     fill: #ff9e2c; transform-box: fill-box; transform-origin: left center;
-    animation: mvBar 11s ease infinite both;
+    animation: mvBar 9s ease infinite both;
   }
   .mv-meter-label { font-size: 10px; fill: var(--muted); letter-spacing: 0.1em; }
   .mv-pct { font-size: 12.5px; }
-  .mv-pct-100 { fill: #ffb35c; animation: mvPct100 11s ease infinite both; }
-  .mv-pct-50 { fill: #3ddc97; opacity: 0; animation: mvPct50 11s ease infinite both; }
-  .mv-manual { animation: mvManual 11s ease infinite both; }
-  .mv-hoster { opacity: 0; animation: mvHoster 11s ease infinite both; }
-  .mv-copy { transform-box: fill-box; transform-origin: center; animation: mvChip 11s ease infinite both; }
-  .mv-shared { transform-box: fill-box; transform-origin: center; animation: mvChipShared 11s ease infinite both; }
+  .mv-pct-100 { fill: #ffb35c; animation: mvPct100 9s ease infinite both; }
+  .mv-pct-50 { fill: #3ddc97; opacity: 0; animation: mvPct50 9s ease infinite both; }
+  .mv-manual { animation: mvManual 9s ease infinite both; }
+  .mv-hoster { opacity: 0; animation: mvHoster 9s ease infinite both; }
+  .mv-copy { transform-box: fill-box; transform-origin: center; animation: mvChip 9s ease infinite both; }
+  .mv-copy-late { animation-delay: 0.45s; }
+  .mv-shared { transform-box: fill-box; transform-origin: center; animation: mvChipShared 9s ease infinite both; }
 
   /* Play only after the card scrolls in; paused keeps every part in step */
   .mod-viz * { animation-play-state: paused; }
   .feature.in .mod-viz * { animation-play-state: running; }
 
-  /* Fade one state fully out before the next fades in, so labels never stack */
+  /* Fade one state fully out before the next fades in, so labels never stack.
+     The loop starts moving right away and repeats every 9 s. */
   @keyframes mvManual {
-    0%, 34% { opacity: 1; }
-    38%, 94% { opacity: 0; }
-    100% { opacity: 1; }
+    0%, 20% { opacity: 1; }
+    25%, 88% { opacity: 0; }
+    94%, 100% { opacity: 1; }
   }
   @keyframes mvHoster {
-    0%, 40% { opacity: 0; }
-    44%, 90% { opacity: 1; }
-    93%, 100% { opacity: 0; }
+    0%, 27% { opacity: 0; }
+    32%, 80% { opacity: 1; }
+    86%, 100% { opacity: 0; }
   }
   @keyframes mvBar {
-    0%, 34% { transform: scaleX(1); fill: #ff9e2c; }
-    42%, 90% { transform: scaleX(0.5); fill: #3ddc97; }
-    100% { transform: scaleX(1); fill: #ff9e2c; }
+    0%, 20% { transform: scaleX(1); fill: #ff9e2c; }
+    30%, 80% { transform: scaleX(0.5); fill: #3ddc97; }
+    88%, 100% { transform: scaleX(1); fill: #ff9e2c; }
   }
   @keyframes mvPct100 {
-    0%, 34% { opacity: 1; }
-    38%, 94% { opacity: 0; }
-    100% { opacity: 1; }
+    0%, 20% { opacity: 1; }
+    25%, 88% { opacity: 0; }
+    94%, 100% { opacity: 1; }
   }
   @keyframes mvPct50 {
-    0%, 42% { opacity: 0; }
-    45%, 90% { opacity: 1; }
-    93%, 100% { opacity: 0; }
+    0%, 28% { opacity: 0; }
+    32%, 80% { opacity: 1; }
+    86%, 100% { opacity: 0; }
   }
   @keyframes mvFolder {
-    0%, 36% { stroke: rgba(255, 255, 255, 0.22); fill: rgba(255, 255, 255, 0.055); }
-    44%, 90% { stroke: rgba(61, 220, 151, 0.55); fill: rgba(61, 220, 151, 0.06); }
-    100% { stroke: rgba(255, 255, 255, 0.22); fill: rgba(255, 255, 255, 0.055); }
+    0%, 22% { stroke: rgba(255, 255, 255, 0.22); fill: rgba(255, 255, 255, 0.055); }
+    32%, 80% { stroke: rgba(61, 220, 151, 0.55); fill: rgba(61, 220, 151, 0.06); }
+    88%, 100% { stroke: rgba(255, 255, 255, 0.22); fill: rgba(255, 255, 255, 0.055); }
   }
   @keyframes mvChip {
-    0%, 100% { transform: scale(1); }
-    5%, 15% { transform: scale(1.12); }
-    10%, 22% { transform: scale(1); }
+    0%, 3% { transform: scale(1); }
+    6% { transform: scale(1.12); }
+    9%, 100% { transform: scale(1); }
   }
   @keyframes mvChipShared {
-    0%, 42% { transform: scale(0.85); }
-    50% { transform: scale(1.1); }
-    58%, 100% { transform: scale(1); }
+    0%, 30% { transform: scale(0.85); }
+    36% { transform: scale(1.1); }
+    42%, 52% { transform: scale(1); }
+    58% { transform: scale(1.06); }
+    64%, 100% { transform: scale(1); }
   }
   @keyframes mvLinkFlow { to { stroke-dashoffset: -16; } }
 
@@ -1477,11 +1481,8 @@
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; translate: none; }
     .creator-ring { animation: none; }
-    .mod-viz * { animation: none !important; }
-    .mod-viz .mv-manual, .mod-viz .mv-pct-100 { opacity: 0; }
-    .mod-viz .mv-hoster, .mod-viz .mv-pct-50 { opacity: 1; }
-    .mod-viz .mv-bar { transform: scaleX(0.5); fill: #3ddc97; }
-    .mod-viz .mv-folder { stroke: rgba(61, 220, 151, 0.55); fill: rgba(61, 220, 151, 0.06); }
+    /* The Mod manager explainer keeps running: without it the card looks static
+       and never shows the 2 copies -> 1 shared copy change. */
   }
 </style>
 </head>
@@ -1791,7 +1792,7 @@
             <!-- Normal BeamNG: 2 copies (the same mod in 2 folders) -->
             <g class="mv-manual">
               <g transform="translate(71 41)"><g class="mv-copy"><rect width="46" height="18" rx="5"/><text x="23" y="12.6">MOD</text></g></g>
-              <g transform="translate(183 41)"><g class="mv-copy"><rect width="46" height="18" rx="5"/><text x="23" y="12.6">MOD</text></g></g>
+              <g transform="translate(183 41)"><g class="mv-copy mv-copy-late"><rect width="46" height="18" rx="5"/><text x="23" y="12.6">MOD</text></g></g>
               <text class="mv-caption" x="150" y="124">Normal BeamNG: 2 copies</text>
               <text class="mv-caption mv-caption-sub" x="150" y="137"><tspan class="mv-t-same">the same mod in 2 folders</tspan></text>
             </g>
