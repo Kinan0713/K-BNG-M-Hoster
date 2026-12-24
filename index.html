@@ -962,7 +962,7 @@
     text-align: center; margin-top: 20px;
   }
 
-  /* Mod manager: why mods use 50% less disk */
+  /* Mod manager: why mods use 67% less disk (3 copies to 1 = 33% disk used) */
   .mod-viz {
     margin-top: 16px;
     padding: 12px 12px 8px;
@@ -999,7 +999,7 @@
   .mv-meter-label { font-size: 10px; fill: var(--muted); letter-spacing: 0.1em; }
   .mv-pct { font-size: 12.5px; }
   .mv-pct-100 { fill: #ffb35c; animation: mvPct100 11s ease infinite both; }
-  .mv-pct-50 { fill: #3ddc97; opacity: 0; animation: mvPct50 11s ease infinite both; }
+  .mv-pct-33 { fill: #3ddc97; opacity: 0; animation: mvPct33 11s ease infinite both; }
   .mv-manual { animation: mvManual 11s ease infinite both; }
   .mv-hoster { opacity: 0; animation: mvHoster 11s ease infinite both; }
   .mv-copy { transform-box: fill-box; transform-origin: center; animation: mvChip 11s ease infinite both; }
@@ -1022,7 +1022,7 @@
   }
   @keyframes mvBar {
     0%, 34% { transform: scaleX(1); fill: #ff9e2c; }
-    42%, 90% { transform: scaleX(0.5); fill: #3ddc97; }
+    42%, 90% { transform: scaleX(0.3333); fill: #3ddc97; }
     100% { transform: scaleX(1); fill: #ff9e2c; }
   }
   @keyframes mvPct100 {
@@ -1030,7 +1030,7 @@
     38%, 94% { opacity: 0; }
     100% { opacity: 1; }
   }
-  @keyframes mvPct50 {
+  @keyframes mvPct33 {
     0%, 42% { opacity: 0; }
     45%, 90% { opacity: 1; }
     93%, 100% { opacity: 0; }
@@ -1475,8 +1475,8 @@
     .creator-ring { animation: none; }
     .mod-viz * { animation: none !important; }
     .mod-viz .mv-manual, .mod-viz .mv-pct-100 { opacity: 0; }
-    .mod-viz .mv-hoster, .mod-viz .mv-pct-50 { opacity: 1; }
-    .mod-viz .mv-bar { transform: scaleX(0.5); fill: #3ddc97; }
+    .mod-viz .mv-hoster, .mod-viz .mv-pct-33 { opacity: 1; }
+    .mod-viz .mv-bar { transform: scaleX(0.3333); fill: #3ddc97; }
     .mod-viz .mv-folder { stroke: rgba(61, 220, 151, 0.55); fill: rgba(61, 220, 151, 0.06); }
   }
 </style>
@@ -1660,11 +1660,11 @@
 
     <div class="stats reveal">
       <div class="stat"><div class="stat-num" data-count="4">0</div><div class="stat-label">Private VPN &amp; LAN routes</div></div>
-      <div class="stat"><div class="stat-num"><span data-count="50">0</span><span class="accent">%</span></div><div class="stat-label">Less mod disk usage*</div></div>
+      <div class="stat"><div class="stat-num"><span data-count="67">0</span><span class="accent">%</span></div><div class="stat-label">Less mod disk usage*</div></div>
       <div class="stat"><div class="stat-num" data-count="1">0</div><div class="stat-label">Click to host</div></div>
       <div class="stat"><div class="stat-num"><span class="accent">$</span><span data-count="0">0</span></div><div class="stat-label">Free forever</div></div>
     </div>
-    <p class="stats-note reveal">* Compared to manual BeamNG/BeamMP hosting, where each mod is copied into every folder. <a href="#mod-manager">See the Mod manager card</a> to watch how one shared copy saves the space.</p>
+    <p class="stats-note reveal">* Compared to manual BeamNG/BeamMP hosting, where each mod is copied into every folder: 3 folders hold 3 copies (100% disk), while K BNG M Hoster keeps 1 shared copy (33% disk) — 67% less. <a href="#mod-manager">See the Mod manager card</a> to watch how one shared copy saves the space.</p>
   </div>
 </section>
 
@@ -1775,8 +1775,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
         </div>
         <h3>Mod manager</h3>
-        <p>Enable BeamNG repository mods without copying files — about <strong>50% less disk usage</strong> compared to manual BeamNG/BeamMP hosting, where mods have to be duplicated between folders.</p>
-        <div class="mod-viz" role="img" aria-label="Animation: manual hosting keeps a copy of each mod in every folder and uses 100% disk. K BNG M Hoster keeps one copy and links each folder to it, so it uses 50% disk.">
+        <p>Enable BeamNG repository mods without copying files — about <strong>67% less disk usage</strong> compared to manual BeamNG/BeamMP hosting, where mods have to be duplicated between folders.</p>
+        <div class="mod-viz" role="img" aria-label="Animation: manual hosting keeps 3 copies of each mod, one in each folder, and uses 100% disk. K BNG M Hoster keeps 1 shared copy and links each folder to it, so it uses 33% disk — 67% less.">
           <svg viewBox="0 0 300 150" aria-hidden="true" focusable="false">
             <!-- Three folders -->
             <g transform="translate(19 12)"><path class="mv-folder" d="M4 46 H70 a4 4 0 0 0 4-4 V16 a4 4 0 0 0-4-4 H32 L27 5 H4 a4 4 0 0 0-4 4 V42 a4 4 0 0 0 4 4 Z"/></g>
@@ -1805,7 +1805,7 @@
             <rect class="mv-track" x="68" y="127" width="174" height="8" rx="4"/>
             <rect class="mv-bar" x="68" y="127" width="174" height="8" rx="4"/>
             <text class="mv-pct mv-pct-100" x="250" y="135.5">100%</text>
-            <text class="mv-pct mv-pct-50" x="250" y="135.5">50%</text>
+            <text class="mv-pct mv-pct-33" x="250" y="135.5">33%</text>
           </svg>
         </div>
       </div>
