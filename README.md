@@ -82,7 +82,7 @@ A one-click BeamMP server host for BeamNG.drive. No config files, no console com
 **Content Management**
 - **Mod Manager** `Ctrl+M` — drag-and-drop `.zip` mods, multi-select enable/disable, and safety scanning.
 - **Cloud Transfer** `Ctrl+U` — export server mods into cloud-sized chunks, install downloaded client mods, and selectively delete client mods.
-- **About 67% less disk used for mods** — mods are no longer duplicated into multiple folders around the install. One copy serves every place it's needed, so the mod footprint is about a third of what it used to be (3 copies become 1: 100% → 33% disk, 67% less).
+- **Around 50% less disk used for mods** — mods are no longer duplicated into multiple folders around the install. One copy serves every place it's needed, so the mod footprint is roughly half what it used to be.
 
 **Deployment**
 - **Custom file locations** — you choose where files are located. Point the install folder, server files, and server mods folder wherever you like, so the app never collides with another BeamMP server, an existing BeamNG install, or a second copy of the tool.
@@ -193,7 +193,7 @@ Other ways to help, at no cost:
 | **Delivery** | ZIP archive extracted by hand | Single **Windows installer** (`K BNG M Hoster Setup 0.8.0.exe`) — per-user install (no admin needed), Start Menu + Desktop shortcuts, registered uninstaller |
 | **Install location** | Wherever you unzipped it (fixed) | **You choose where files are located** during setup — install to any drive or folder |
 | **Updates** | Manual download of each new release | **Auto-update now works** — the app checks for and installs new versions on its own |
-| **Mod storage** | Mods duplicated across several folders | **About 67% less disk used** — a single copy serves every place it's needed |
+| **Mod storage** | Mods duplicated across several folders | **Around 50% less disk used** — a single copy serves every place it's needed |
 | **App shell** | PowerShell/WinForms scripts launched from `Start_Here.bat` | Packaged desktop application (Chromium/Electron shell `K BNG M Hoster.exe`) running the same PowerShell engine in the background |
 | **BeamMP server binary** | `BeamMP-Server.exe` tracked inside the repository | No longer tracked in the repo; ships inside the installer |
 | **FRP client** | Bundled `frp_0.70.1` zip tracked in the repo | Bundled in the packaged build; repo copy removed |
@@ -206,13 +206,13 @@ Other ways to help, at no cost:
 - **New app surface** — the desktop app hosts the server engine headlessly; all v0.7.1.1 features (dashboard, settings, scan & fix, network/VPN manager, mod manager, cloud transfer, guide) remain available.
 - **VPN detection rework** — install detection no longer scans Start-Menu shortcuts (slow); it uses a cached registry-only lookup with a `-Force` refresh option.
 - **VPN IP detection rework** — network adapters are enumerated via .NET APIs instead of PowerShell cmdlets, giving faster and more reliable IP lookups for Radmin, Hamachi, ZeroTier, and Tailscale.
-- **Mod storage deduplicated** — the app no longer copies mods into every folder that needs them. A single stored copy is referenced from each location, cutting mod disk usage by about two thirds (3 copies become 1) and speeding up enable/disable on large mod collections.
+- **Mod storage deduplicated** — the app no longer copies mods into every folder that needs them. A single stored copy is referenced from each location, cutting mod disk usage by roughly half and speeding up enable/disable on large mod collections.
 
 ### Requested by the Community
 
 - **Custom file locations** — you now choose where files are located. The app no longer assumes a single hard-coded path: the install folder, the server files, and the server mods folder can each live wherever you like. That means a second copy of the tool, an existing BeamMP server, or a shared BeamNG install no longer step on each other's files — no more "file already in use" or overwritten-config surprises when running more than one setup on the same machine.
 - **Force Mode** — forces the server to run with as little information as it has available. It's made for server use: on a dedicated machine, VPS, or spare always-on box there's nobody at the keyboard to answer prompts, so Force Mode starts the server with the minimum data it needs and keeps it running unattended and remote.
-- **About 67% less space used for mods** — mods are no longer duplicated all around the place. Every folder that needs a mod now points at the same stored copy instead of keeping its own, so the same mod collection takes about a third of the disk it used to (3 copies become 1).
+- **Around 50% less space used for mods** — mods are no longer duplicated all around the place. Every folder that needs a mod now points at the same stored copy instead of keeping its own, so the same mod collection takes roughly half the disk it used to.
 - **User-selectable install path** in the setup wizard — the installation-side half of the custom-locations request.
 
 ### Interface & Usability
