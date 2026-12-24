@@ -382,6 +382,12 @@
       padding: 10px var(--gutter) 16px;
       flex-direction: column; align-items: stretch; gap: 2px;
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+      /* Short screens (landscape phones): scroll the list instead of cutting it off. */
+      max-height: calc(100vh - var(--nav-h) - 1px);
+      max-height: calc(100dvh - var(--nav-h) - 1px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
     }
     .nav-links.open { display: flex; }
     .nav-links a { padding: 12px 14px; font-size: 14px; border-radius: 12px; }
@@ -540,6 +546,15 @@
     .hero { padding: 64px 0 56px; }
     .hero-eyebrow { margin-bottom: 18px; }
     h1 { font-size: clamp(2.8rem, 6.2vw, 5.2rem); margin-bottom: 16px; }
+    .hero-lead { margin-bottom: 18px; }
+    .stealth-line { margin-bottom: 20px; }
+  }
+
+  /* Short phone screens: keep the Download button above the fold. */
+  @media (max-width: 600px) and (max-height: 700px) {
+    .hero { padding-top: 44px; }
+    .hero-eyebrow { margin-bottom: 18px; }
+    h1 { margin-bottom: 16px; }
     .hero-lead { margin-bottom: 18px; }
     .stealth-line { margin-bottom: 20px; }
   }
@@ -1069,9 +1084,18 @@
   }
   @keyframes mvLinkFlow { to { stroke-dashoffset: -16; } }
 
+  /* Tablet and small laptop widths: let the Mod manager card span two columns
+     and cap its animation width, so the text in the diagram stays readable. */
+  @media (max-width: 1200px) {
+    .feature-grid { grid-auto-flow: dense; }
+    .feature.wide { grid-column: auto; }
+    #mod-manager { grid-column: span 2; }
+    #mod-manager p { max-width: 60ch; }
+    #mod-manager .mod-viz { width: 100%; max-width: 400px; margin-inline: auto; }
+  }
   @media (max-width: 900px) {
     .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .feature.wide { grid-column: auto; }
+    #mod-manager { grid-column: 1 / -1; }
   }
   @media (max-width: 560px) {
     .feature-grid { grid-template-columns: 1fr; }
