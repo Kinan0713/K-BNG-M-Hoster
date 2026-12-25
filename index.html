@@ -572,11 +572,16 @@
     .hero .btn { height: 42px; padding: 0 18px; font-size: 13.5px; }
   }
 
-  /* Small landscape screens (568x320): fit all three hero buttons on one row. */
+  /* Small landscape screens (568x320 and smaller): fit all three hero buttons
+     on one row. Sizes scale down with the screen width. */
   @media (max-width: 660px) and (max-height: 600px) and (min-width: 601px), (orientation: landscape) and (max-width: 660px) and (max-height: 520px) {
-    .hero .cta-row { gap: 6px; }
-    .hero .btn { padding: 0 12px; gap: 6px; font-size: 12.5px; }
-    .hero .btn svg { width: 14px; height: 14px; }
+    .hero .cta-row { gap: clamp(4px, 1vw, 6px); }
+    .hero .btn {
+      padding: 0 clamp(9px, 2.1vw, 12px);
+      gap: clamp(4px, 1vw, 6px);
+      font-size: clamp(10.5px, 2.2vw, 12.5px);
+    }
+    .hero .btn svg { width: clamp(12px, 2.5vw, 14px); height: clamp(12px, 2.5vw, 14px); }
   }
 
   /* ---------- PRODUCT SHOT ---------- */
