@@ -68,17 +68,17 @@
         {
           "@type": "Question",
           "name": "How do I host a BeamMP server without port forwarding?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Friends connect over a private VPN (Tailscale, ZeroTier, Radmin VPN, or Hamachi) or your local LAN, so a private lobby does not need open router ports. The tool sets up the server and the Windows Firewall rule for you. Adding a firewall rule needs admin permission, so Windows shows a security prompt — click Yes to allow it. If you click No, you can add the rule later from Fix Problems." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Friends connect over a private VPN (Tailscale, ZeroTier, Radmin VPN, or Hamachi), your local LAN, or the bundled FRP tunnel. A private lobby does not need open router ports. The tool sets up the server and the Windows Firewall rule for you. Adding a firewall rule needs admin permission, so Windows shows a security prompt — click Yes to allow it. If you click No, you can add the rule later from Fix Problems." }
         },
         {
           "@type": "Question",
           "name": "Which connection method is easiest?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Tailscale for friends on different networks, or Local LAN for the same house. ZeroTier, Radmin VPN, and Hamachi also work." }
+          "acceptedAnswer": { "@type": "Answer", "text": "The FRP tunnel works even behind CGNAT. Tailscale is easy for friends on other networks, and Local LAN is best for the same house. ZeroTier, Radmin VPN, and Hamachi also work." }
         },
         {
           "@type": "Question",
           "name": "Does it support mods?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes — enable repository mods without copying files, run safety scans, and export packs in cloud-sized chunks." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes — drag-and-drop .zip mods, enable or disable them in one click, run safety scans, and export server mods in cloud-sized chunks." }
         },
         {
           "@type": "Question",
@@ -1846,11 +1846,11 @@
       <div>
         <h3>What you need</h3>
         <ul class="req-list">
-          <li><strong>Windows 10 or Windows 11</strong> (64-bit).</li>
-          <li><strong>BeamNG.drive</strong> on each PC that will play.</li>
-          <li><strong>BeamMP account.</strong> A free AuthKey is needed only for a Public server.</li>
-          <li><strong>No admin rights needed to install.</strong> The installer is per-user. Windows may still ask to allow the firewall rule.</li>
-          <li><strong>Optional:</strong> Tailscale, ZeroTier, Radmin VPN, or Hamachi for friends on other networks.</li>
+          <li><strong>Windows 10 or Windows 11</strong> (64-bit). The installer download is about 124 MB.</li>
+          <li><strong>BeamNG.drive</strong> and the free BeamMP client on each PC that will play.</li>
+          <li><strong>BeamMP AuthKey (optional).</strong> Only needed for a Public server. Free from keymaster.beammp.com.</li>
+          <li><strong>No admin rights needed to install.</strong> The installer is per-user. Windows may still ask to allow the firewall rule or to run the app as administrator.</li>
+          <li><strong>Optional:</strong> Tailscale, ZeroTier, Radmin VPN, or Hamachi for friends on other networks. The FRP tunnel is bundled, so it needs no install.</li>
         </ul>
       </div>
       <div>
@@ -1947,7 +1947,7 @@
         <h3>One-click server start</h3>
         <p>
           Launch and manage a BeamMP server without touching config files or a console.
-          The app handles AuthKey, port, firewall, and protocol automatically.
+          The app handles keys, ports, firewall, and network routes automatically.
         </p>
       </div>
 
@@ -1956,7 +1956,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
         </div>
         <h3>Dashboard &amp; session view</h3>
-        <p>Server status, port, firewall rule, launcher detection, visibility, and copyable join addresses in one place.</p>
+        <p>Live status, port and protocol, visibility, reachability, AuthKey readiness, recommended friend route, and a copyable connection matrix.</p>
       </div>
 
       <div class="feature stealth-feature reveal">
@@ -1973,7 +1973,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
         </div>
         <h3>Mod manager</h3>
-        <p>Enable BeamNG repository mods without copying files — about <strong>50% less disk usage</strong> compared to manual BeamNG/BeamMP hosting, where mods have to be duplicated between folders.</p>
+        <p>Drag-and-drop .zip mods, enable or disable them in one click, and run safety scans. One stored copy serves every folder that needs it — about <strong>50% less disk usage</strong> than manual hosting, where mods are duplicated between folders.</p>
         <div class="mod-viz" role="img" aria-label="Animation: normal BeamNG keeps 2 copies of a mod: one in the main repo folder and one in the server folder. These 2 copies are the same and use 100% disk. K BNG M Hoster links the main repo and server folders to 1 shared copy, so it uses 50% less disk.">
           <svg viewBox="0 0 300 172" aria-hidden="true" focusable="false">
             <!-- Two folders: main repo folder and server folder -->
@@ -2022,7 +2022,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         </div>
         <h3>Network &amp; VPN tools</h3>
-        <p>Copy VPN/LAN addresses and start or stop Radmin VPN, Hamachi, ZeroTier, or Tailscale.</p>
+        <p>Copy VPN/LAN addresses, start or stop Radmin VPN, Hamachi, ZeroTier, or Tailscale, and run the bundled FRP tunnel.</p>
       </div>
 
       <div class="feature reveal">
@@ -2049,6 +2049,14 @@
         <div class="feature-tag" style="color:#ffb35c;background:rgba(255,122,0,.1);border-color:rgba(255,122,0,.24);">Unlike BeamMP</div>
         <h3>Choose your own file locations</h3>
         <p>BeamMP forces fixed folders. K BNG M Hoster lets you pick exactly where your server, configs, logs, and mods live.</p>
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+        </div>
+        <h3>Force Mode</h3>
+        <p>Starts the server with the minimum information it has, with no prompts. Made for a dedicated server or VPS with nobody at the keyboard.</p>
       </div>
 
       <!-- NEW: Star on GitHub -->
@@ -2084,8 +2092,8 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="eyebrow">Networking</div>
-      <h2>Play together over a private VPN or LAN.</h2>
-      <p>Clean routes for friends on different networks — no experimental tunnels or router surgery.</p>
+      <h2>Play together over a VPN, LAN, or tunnel.</h2>
+      <p>Clean routes for friends on different networks — private VPNs, Tailscale, LAN, or the bundled FRP tunnel.</p>
     </div>
 
     <div class="network-grid">
@@ -2119,6 +2127,28 @@
           <div class="route-body">
             <div class="route-name">Radmin VPN · Hamachi</div>
             <div class="route-desc">Classic P2P LAN routes with auto-detection</div>
+          </div>
+          <span class="route-tag">Private</span>
+        </div>
+
+        <div class="route">
+          <div class="route-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="m12 4 8 8-8 8"/></svg>
+          </div>
+          <div class="route-body">
+            <div class="route-name">FRP tunnel</div>
+            <div class="route-desc">Bundled and fast — works even behind CGNAT</div>
+          </div>
+          <span class="route-tag">Private</span>
+        </div>
+
+        <div class="route">
+          <div class="route-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="route-body">
+            <div class="route-name">Playit.gg</div>
+            <div class="route-desc">Tunnel helper with a copyable address</div>
           </div>
           <span class="route-tag">Private</span>
         </div>
@@ -2170,10 +2200,11 @@
           <tr><th scope="row">Firewall and port</th><td>Add the firewall rule and port forwarding by hand.</td><td>The app adds the firewall rule and checks port 30814 for you.</td></tr>
           <tr><th scope="row">AuthKey</th><td>Edit the config file before a Public server starts.</td><td>Stored locally on your PC and filled in only while hosting.</td></tr>
           <tr><th scope="row">Private lobby</th><td>Set up a VPN and share your IP or VPN address.</td><td>Copy the Tailscale, VPN, or LAN address from the Dashboard.</td></tr>
-          <tr><th scope="row">Mods</th><td>Copy each mod into the server and client folders.</td><td>Enable repository mods without copying. About 50% less disk used.</td></tr>
+          <tr><th scope="row">Mods</th><td>Copy each mod into the server and client folders.</td><td>Drop in .zip mods, toggle them in one click, and run safety scans. One stored copy — about 50% less disk used.</td></tr>
           <tr><th scope="row">File locations</th><td>Fixed folders that clash with a second server.</td><td>Choose your own folders during install and in the app.</td></tr>
           <tr><th scope="row">Updates</th><td>Download and extract every new build by hand.</td><td>The app updates itself.</td></tr>
           <tr><th scope="row">Diagnosis</th><td>Read logs and test ports one by one.</td><td>Scan &amp; Fix checks the key, port, firewall, and network with one-click repair.</td></tr>
+          <tr><th scope="row">Dedicated server</th><td>Someone must stay at the keyboard to answer prompts.</td><td>Force Mode starts the server with the minimum data and no prompts.</td></tr>
         </tbody>
       </table>
     </div>
@@ -2398,17 +2429,17 @@
 
       <details class="faq-item reveal">
         <summary><span>How do I host a BeamMP server without port forwarding?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-        <div class="faq-a">Friends connect over a private VPN (Tailscale, ZeroTier, Radmin VPN, or Hamachi) or your local LAN, so a private lobby does not need open router ports. The tool sets up the server and the Windows Firewall rule for you. Adding a firewall rule needs admin permission, so Windows shows a security prompt — click Yes to allow it. If you click No, you can add the rule later from Fix Problems.</div>
+        <div class="faq-a">Friends connect over a private VPN (Tailscale, ZeroTier, Radmin VPN, or Hamachi), your local LAN, or the bundled FRP tunnel. A private lobby does not need open router ports. The tool sets up the server and the Windows Firewall rule for you. Adding a firewall rule needs admin permission, so Windows shows a security prompt — click Yes to allow it. If you click No, you can add the rule later from Fix Problems.</div>
       </details>
 
       <details class="faq-item reveal">
         <summary><span>Which connection method is easiest?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-        <div class="faq-a">Tailscale for friends on different networks, or Local LAN for the same house. ZeroTier, Radmin VPN, and Hamachi also work.</div>
+        <div class="faq-a">The FRP tunnel works even behind CGNAT. Tailscale is easy for friends on other networks, and Local LAN is best for the same house. ZeroTier, Radmin VPN, and Hamachi also work.</div>
       </details>
 
       <details class="faq-item reveal">
         <summary><span>Does it support mods?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-        <div class="faq-a">Yes — enable repository mods without copying files, run safety scans, and export packs in cloud-sized chunks.</div>
+        <div class="faq-a">Yes — drag-and-drop .zip mods, enable or disable them in one click, run safety scans, and export server mods in cloud-sized chunks.</div>
       </details>
 
       <details class="faq-item reveal">
