@@ -47,7 +47,7 @@ A one-click BeamMP server host for BeamNG.drive. No config files, no console com
 
 ## Installation
 
-1. Download **`K BNG M Hoster Setup 0.8.0.exe`** from the [latest GitHub Release](https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest).
+1. Download **`K.BNG.M.Hoster.Setup.0.8.0.exe`** from the [latest GitHub Release](https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest).
 2. Run the installer. It installs per-user (no administrator rights required), creates Start Menu and Desktop shortcuts, and lets you **choose where the files are installed** instead of accepting the default folder — useful if you keep games and tools on a different drive.
 3. Launch **K BNG M Hoster** from the desktop or Start Menu.
 4. **(Public servers only)** If your server will be **Public**, enter your free BeamMP AuthKey from [keymaster.beammp.com](https://keymaster.beammp.com) when prompted. It's stored privately on your PC and injected only while hosting. Private servers can skip this step.
@@ -188,7 +188,7 @@ Other ways to help, at no cost:
 
 | Area | v0.7.1.1 | v0.8.0 |
 |---|---|---|
-| **Delivery** | ZIP archive extracted by hand | Single **Windows installer** (`K BNG M Hoster Setup 0.8.0.exe`) — per-user install (no admin needed), Start Menu + Desktop shortcuts, registered uninstaller |
+| **Delivery** | ZIP archive extracted by hand | Single **Windows installer** (`K.BNG.M.Hoster.Setup.0.8.0.exe`) — per-user install (no admin needed), Start Menu + Desktop shortcuts, registered uninstaller |
 | **Install location** | Wherever you unzipped it (fixed) | **You choose where files are located** during setup — install to any drive or folder |
 | **Updates** | Manual download of each new release | **Auto-update now works** — the app checks for and installs new versions on its own |
 | **Mod storage** | Mods duplicated across several folders | **Around 50% less disk used** — a single copy serves every place it's needed |
