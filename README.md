@@ -254,3 +254,5 @@ Released under the **MIT License**. See [LICENSE](LICENSE) for details.
 ## Credits
 
 **Made by Kinan** — [github.com/Kinan0713](https://github.com/Kinan0713)
+
+**Website fonts** — Inter and JetBrains Mono, self-hosted under the SIL Open Font License 1.1 (see `assets/fonts/LICENSE.txt`).

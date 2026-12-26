@@ -89,6 +89,16 @@
           "@type": "Question",
           "name": "Is it affiliated with BeamNG or BeamMP?",
           "acceptedAnswer": { "@type": "Answer", "text": "No — it’s an independent community tool by Kinan." }
+        },
+        {
+          "@type": "Question",
+          "name": "Windows blocked the installer or Defender removed it. What do I do?",
+          "acceptedAnswer": { "@type": "Answer", "text": "This is a false positive: the app is unsigned. On the SmartScreen prompt, click More info → Run anyway. If Windows Defender removed the file, open Windows Security → Virus & threat protection → Protection history, then choose Restore or Allow on device. Only download from the official GitHub Releases page." }
+        },
+        {
+          "@type": "Question",
+          "name": "Auto-update did not find a new version. What can I do?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Auto-update needs a connection to GitHub. Behind a strict firewall, proxy, or VPN that blocks GitHub, the check can fail. Download the latest release manually from the GitHub Releases page." }
         }
       ]
     },
@@ -144,11 +154,25 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="apple-mobile-web-app-title" content="K BNG M Hoster" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
+  /* Self-hosted fonts (SIL Open Font License 1.1): no third-party font requests. */
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url("assets/fonts/inter-latin-var.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url("assets/fonts/jetbrains-mono-latin-var.woff2") format("woff2");
+  }
+
   :root {
     --bg: #050403;
     --bg-2: #0a0705;
@@ -976,6 +1000,7 @@
   .feature p {
     font-size: 13.8px; color: var(--text-2); line-height: 1.55;
   }
+  .feature p + p { margin-top: 8px; }
   .feature.stealth-feature {
     border-color: rgba(61, 220, 151, 0.26);
     background: linear-gradient(180deg, rgba(17, 23, 19, 0.9), rgba(11, 14, 12, 0.9));
@@ -1368,6 +1393,71 @@
     .creator-stage { order: -1; }
   }
 
+  /* ---------- REQUIREMENTS ---------- */
+  .req-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 36px);
+    max-width: 960px;
+    margin: 0 auto;
+    padding: clamp(22px, 3vw, 32px);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .req-panel h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.015em; }
+  .req-list, .req-steps { list-style: none; display: grid; gap: 10px; margin-top: 14px; }
+  .req-list li, .req-steps li {
+    position: relative; padding-left: 28px;
+    font-size: 13.8px; color: var(--text-2); line-height: 1.5;
+  }
+  .req-list li::before {
+    content: ""; position: absolute; left: 2px; top: 6px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(255, 122, 0, 0.22); border: 1px solid rgba(255, 122, 0, 0.55);
+  }
+  .req-steps { counter-reset: step; }
+  .req-steps li { counter-increment: step; }
+  .req-steps li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 1px;
+    width: 20px; height: 20px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+    color: var(--accent-light);
+    background: rgba(255, 122, 0, 0.14); border: 1px solid rgba(255, 122, 0, 0.34);
+  }
+  .req-list strong, .req-steps strong { color: var(--text); }
+  @media (max-width: 700px) { .req-panel { grid-template-columns: 1fr; } }
+
+  /* ---------- COMPARISON TABLE ---------- */
+  .compare-wrap {
+    max-width: 920px; margin: 0 auto;
+    overflow-x: auto;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .compare { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 13.8px; }
+  .compare th, .compare td {
+    text-align: left; vertical-align: top;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .compare thead th {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .compare thead th:last-child { color: var(--accent-light); }
+  .compare tbody th { font-weight: 600; color: var(--text); width: 26%; }
+  .compare td { color: var(--text-2); line-height: 1.5; }
+  .compare td:last-child { color: var(--text); background: rgba(255, 122, 0, 0.05); }
+  .compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: none; }
+  .compare-note {
+    max-width: 920px; margin: 14px auto 0;
+    text-align: center; font-size: 12px; color: var(--muted); line-height: 1.6;
+  }
+
   /* ---------- FAQ ---------- */
   .faq-list { max-width: 760px; margin: 0 auto; display: grid; gap: 8px; }
   .faq-item {
@@ -1458,6 +1548,12 @@
     padding-top: 20px;
     display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     font-size: 11.8px;
+  }
+  .footer-privacy {
+    margin-top: 14px;
+    font-size: 11.5px; line-height: 1.6;
+    color: var(--muted);
+    max-width: 78ch;
   }
   @media (max-width: 760px) {
     .footer-top { grid-template-columns: repeat(2, 1fr); }
@@ -1690,7 +1786,7 @@
         </div>
 
         <div class="shot-viewport" id="shotViewport" role="button" tabindex="0" aria-label="Enlarge Command Center screenshot">
-          <img id="uiShot" alt="K BNG M Hoster v0.8.0 Command Center preview picture: the dashboard with the server stopped, join addresses, session details, diagnosis, and server log" />
+          <img id="uiShot" src="assets/command-center.svg" width="1324" height="864" alt="K BNG M Hoster v0.8.0 Command Center preview picture: the dashboard with the server stopped, join addresses, session details, diagnosis, and server log" />
           <span class="shot-zoom">Click to enlarge</span>
         </div>
       </div>
@@ -1735,6 +1831,38 @@
       <div class="stat"><div class="stat-num"><span class="accent">$</span><span data-count="0">0</span></div><div class="stat-label">Free forever</div></div>
     </div>
     <p class="stats-note reveal">* Compared to manual BeamNG/BeamMP hosting, where each mod is copied into every folder. <a href="#mod-manager">See the Mod manager card</a> to watch how one shared copy saves the space.</p>
+  </div>
+</section>
+
+<!-- ============ REQUIREMENTS ============ -->
+<section class="section" id="requirements" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Before you install</div>
+      <h2>System requirements.</h2>
+      <p>Check this short list first. It takes under a minute to get a server running.</p>
+    </div>
+    <div class="req-panel reveal">
+      <div>
+        <h3>What you need</h3>
+        <ul class="req-list">
+          <li><strong>Windows 10 or Windows 11</strong> (64-bit).</li>
+          <li><strong>BeamNG.drive</strong> on each PC that will play.</li>
+          <li><strong>BeamMP account.</strong> A free AuthKey is needed only for a Public server.</li>
+          <li><strong>No admin rights needed to install.</strong> The installer is per-user. Windows may still ask to allow the firewall rule.</li>
+          <li><strong>Optional:</strong> Tailscale, ZeroTier, Radmin VPN, or Hamachi for friends on other networks.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>First run</h3>
+        <ol class="req-steps">
+          <li>Download the installer and run it. Pick where the files go.</li>
+          <li>Open K BNG M Hoster and press <strong>Start Server</strong>.</li>
+          <li>Let Windows allow the firewall rule when it asks.</li>
+          <li>Share the join address from the Dashboard. Friends paste it into BeamMP → Direct Connect.</li>
+        </ol>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -2024,6 +2152,35 @@
   </div>
 </section>
 
+<!-- ============ COMPARE ============ -->
+<section class="section" id="compare" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Compare</div>
+      <h2>Manual BeamMP setup vs one click.</h2>
+      <p>Both are free. The difference is how much work sits between you and a game night.</p>
+    </div>
+    <div class="compare-wrap reveal">
+      <table class="compare">
+        <thead>
+          <tr><th scope="col">Area</th><th scope="col">Manual BeamMP server</th><th scope="col">K BNG M Hoster</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Setup</th><td>Download the server, edit TOML files, and start it from a console.</td><td>Run the installer and press <strong>Start Server</strong>.</td></tr>
+          <tr><th scope="row">Firewall and port</th><td>Add the firewall rule and port forwarding by hand.</td><td>The app adds the firewall rule and checks port 30814 for you.</td></tr>
+          <tr><th scope="row">AuthKey</th><td>Edit the config file before a Public server starts.</td><td>Stored locally on your PC and filled in only while hosting.</td></tr>
+          <tr><th scope="row">Private lobby</th><td>Set up a VPN and share your IP or VPN address.</td><td>Copy the Tailscale, VPN, or LAN address from the Dashboard.</td></tr>
+          <tr><th scope="row">Mods</th><td>Copy each mod into the server and client folders.</td><td>Enable repository mods without copying. About 50% less disk used.</td></tr>
+          <tr><th scope="row">File locations</th><td>Fixed folders that clash with a second server.</td><td>Choose your own folders during install and in the app.</td></tr>
+          <tr><th scope="row">Updates</th><td>Download and extract every new build by hand.</td><td>The app updates itself.</td></tr>
+          <tr><th scope="row">Diagnosis</th><td>Read logs and test ports one by one.</td><td>Scan &amp; Fix checks the key, port, firewall, and network with one-click repair.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-note reveal">Manual BeamMP is free and open source too. This table lists the steps it asks you to do by hand.</p>
+  </div>
+</section>
+
 <!-- ============ COMMUNITY ============ -->
 <section class="section" id="community" style="padding-top:0;">
   <div class="wrap">
@@ -2069,7 +2226,7 @@
             <span data-release-version>v0.8.0</span>
             <span class="latest-badge">Latest</span>
           </div>
-          <div class="release-date" data-release-date>Syncing from GitHub…</div>
+          <div class="release-date"><span data-release-date>Syncing from GitHub…</span><span data-release-downloads hidden></span></div>
         </div>
         <div>
           <h3 data-release-title>Command Center v0.8.0</h3>
@@ -2086,6 +2243,24 @@
         </div>
       </div>
     </div>
+
+    <div class="compare-wrap reveal" style="margin-top: 28px;">
+      <table class="compare">
+        <thead>
+          <tr><th scope="col">Area</th><th scope="col">v0.7.1.1</th><th scope="col">v0.8.0</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Delivery</th><td>ZIP archive extracted by hand</td><td>Single Windows installer with Start Menu and Desktop shortcuts</td></tr>
+          <tr><th scope="row">Install location</th><td>Wherever you unzipped it</td><td>You choose where files are located</td></tr>
+          <tr><th scope="row">Updates</th><td>Manual download of each new release</td><td>Auto-update now works</td></tr>
+          <tr><th scope="row">Mod storage</th><td>Mods duplicated across several folders</td><td>One shared copy — around 50% less disk used</td></tr>
+          <tr><th scope="row">App shell</th><td>PowerShell/WinForms scripts launched from Start_Here.bat</td><td>Packaged desktop app running the same engine</td></tr>
+          <tr><th scope="row">License</th><td>Proprietary EULA</td><td>MIT License</td></tr>
+          <tr><th scope="row">Code signing</th><td>Unsigned</td><td>Unsigned (unchanged) — Windows may flag it, see Common problems</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-note reveal">v0.8.0 brings the installer, auto-update, and custom file locations. See the <a href="https://github.com/Kinan0713/K-BNG-M-Hoster#whats-new-in-080" target="_blank" rel="noopener">README</a> for the full list.</p>
   </div>
 </section>
 
@@ -2155,6 +2330,38 @@
   </div>
 </section>
 
+<!-- ============ COMMON PROBLEMS ============ -->
+<section class="section" id="help" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Common problems</div>
+      <h2>Stuck? Start here.</h2>
+      <p>Short fixes for the three questions people ask most.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature reveal">
+        <h3>Windows warns or blocks the installer</h3>
+        <p>The app is unsigned, so this is a false positive. On the SmartScreen prompt, click <strong>More info → Run anyway</strong>.</p>
+        <p>If Windows Defender removed the file, open <strong>Windows Security → Virus &amp; threat protection → Protection history</strong>, then choose <strong>Restore</strong> or <strong>Allow on device</strong>.</p>
+        <a class="release-link" href="#faq">Read the FAQ →</a>
+      </div>
+      <div class="feature reveal">
+        <h3>Auto-update did not find a version</h3>
+        <p>Auto-update needs a connection to GitHub. A strict firewall, proxy, or VPN can block the check.</p>
+        <p>The newest installer is always on the official Releases page.</p>
+        <a class="release-link" data-release-link href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener">Open GitHub Releases →</a>
+      </div>
+      <div class="feature reveal">
+        <h3>Friends cannot join</h3>
+        <p>Run <strong>Scan &amp; Fix</strong> in the app first. It checks the server files, port 30814, firewall rule, and network state.</p>
+        <p>For a private lobby, share the Tailscale, VPN, or LAN address from the Dashboard.</p>
+        <a class="release-link" data-discord-link href="https://discord.gg/RGuTCDPJhH" target="_blank" rel="noopener">Ask on Discord →</a>
+      </div>
+    </div>
+    <p class="feature-note reveal">Still stuck? Open an <a href="https://github.com/Kinan0713/K-BNG-M-Hoster/issues" target="_blank" rel="noopener">issue on GitHub</a> and attach your log.</p>
+  </div>
+</section>
+
 <!-- ============ FAQ ============ -->
 <section class="section" id="faq" style="padding-top:0;">
   <div class="wrap">
@@ -2212,6 +2419,16 @@
       <details class="faq-item reveal">
         <summary><span>Is it affiliated with BeamNG or BeamMP?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
         <div class="faq-a">No — it’s an independent community tool by Kinan.</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary><span>Windows blocked the installer or Defender removed it. What do I do?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">This is a false positive: the app is unsigned. On the SmartScreen prompt, click More info → Run anyway. If Windows Defender removed the file, open Windows Security → Virus &amp; threat protection → Protection history, then choose Restore or Allow on device. Only download from the official GitHub Releases page.</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary><span>Auto-update did not find a new version. What can I do?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">Auto-update needs a connection to GitHub. Behind a strict firewall, proxy, or VPN that blocks GitHub, the check can fail. Download the latest release manually from the GitHub Releases page.</div>
       </details>
     </div>
   </div>
@@ -2284,13 +2501,14 @@
       <span>© <span id="year"></span> K BNG M Hoster · MIT License · Kinan (@Kinan0713) · <span data-release-version>v0.8.0</span></span>
       <span>Not affiliated with BeamNG GmbH or BeamMP.</span>
     </div>
+    <p class="footer-privacy">No analytics and no tracking. This page loads the GitHub API for release and star counts, and YouTube for the tutorial video.</p>
   </div>
 </footer>
 
 <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
 
 <!-- ============ LIGHTBOX ============ -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Screenshot viewer" inert>
   <div class="lightbox-inner">
     <div class="lightbox-bar">
       <strong>K BNG M Hoster — Command Center</strong>
@@ -2303,172 +2521,6 @@
 </div>
 
 <script>
-const EMBEDDED_UI_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1324" height="864" viewBox="0 0 1324 864">
-  <defs>
-    <style>
-      .t { font-family: 'Segoe UI', Inter, system-ui, sans-serif; fill: #e6e7ea; }
-      .ts { font-family: 'Segoe UI', Inter, system-ui, sans-serif; fill: #8e9098; }
-      .tb { font-family: 'Segoe UI', Inter, system-ui, sans-serif; fill: #e6e7ea; font-weight: 700; }
-      .th { font-family: 'Segoe UI', Inter, system-ui, sans-serif; fill: #f0f1f3; font-weight: 700; }
-      .m { font-family: 'Consolas', 'JetBrains Mono', monospace; }
-    </style>
-  </defs>
-
-  <rect width="1324" height="864" fill="#17181c"/>
-  <rect x="0" y="0" width="1324" height="2" fill="#c86b1f"/>
-  <rect x="0" y="2" width="1324" height="42" fill="#18191d"/>
-  <line x1="0" y1="44" x2="1324" y2="44" stroke="#282a30" stroke-width="1"/>
-
-  <g transform="translate(14 13) scale(0.045)">
-    <rect width="400" height="400" rx="66" fill="#df8e2b"/>
-    <path d="M186 114 L172 76 M192 110 L190 66 M203 112 L209 78" fill="none" stroke="#0B0B0B" stroke-width="10" stroke-linecap="round"/>
-    <path d="M124 34 L140 150 L182 114 Z" fill="#CE564B" stroke="#0B0B0B" stroke-width="18" stroke-linejoin="round"/>
-    <path d="M168 252 L222 252 L256 342 L136 342 Z" fill="#CE564B" stroke="#0B0B0B" stroke-width="18" stroke-linejoin="round"/>
-    <ellipse cx="196" cy="180" rx="82" ry="85" fill="#fff" stroke="#0B0B0B" stroke-width="18"/>
-    <ellipse cx="164" cy="182" rx="26" ry="36" fill="#fff" stroke="#0B0B0B" stroke-width="15"/>
-    <ellipse cx="228" cy="182" rx="26" ry="36" fill="#fff" stroke="#0B0B0B" stroke-width="15"/>
-  </g>
-  <text x="40" y="27" class="tb" font-size="11" letter-spacing="0.4">K BNG M HOSTER</text>
-
-  <rect x="150" y="14" width="38" height="16" rx="3" fill="#2a1c12" stroke="#874d1d" stroke-width="1"/>
-  <text x="169" y="25.5" text-anchor="middle" class="m" font-size="9" fill="#f09a45">v0.8.0</text>
-
-  <text x="198" y="26.5" class="ts" font-size="10.5">Server Command Center  •  by K BNG M Hoster Team (@Kinan0713)</text>
-
-  <rect x="646" y="13" width="62" height="18" rx="4" fill="#132c23" stroke="#275f4c" stroke-width="1"/>
-  <circle cx="656" cy="22" r="2.5" fill="#3ddc97"/>
-  <text x="663" y="25" class="tb" font-size="9" fill="#4cd49c">Stealth</text>
-
-  <g stroke="#8e9098" stroke-width="1.2">
-    <line x1="1214" y1="22" x2="1224" y2="22"/>
-    <rect x="1244" y="17" width="10" height="10" fill="none"/>
-    <path d="M1274 17 L1284 27 M1284 17 L1274 27"/>
-  </g>
-
-  <rect x="0" y="45" width="226" height="819" fill="#141519"/>
-  <line x1="226" y1="45" x2="226" y2="864" stroke="#25272d" stroke-width="1"/>
-
-  <text x="14" y="72" class="m" font-size="8.5" fill="#7c7e86" letter-spacing="1">BEAMMP SERVER</text>
-
-  <rect x="8" y="80" width="206" height="32" rx="5" fill="#251b14" stroke="#c96d21" stroke-width="1.2"/>
-  <rect x="12" y="88" width="3" height="16" rx="1.5" fill="#f08a32"/>
-  <text x="44" y="100" class="tb" font-size="11.5" fill="#f3e8dc">Dashboard</text>
-  <rect x="192" y="88" width="18" height="15" rx="3" fill="#2a1e15" stroke="#6e431e"/>
-  <text x="201" y="99" text-anchor="middle" class="m" font-size="8" fill="#d88d4a">H</text>
-
-  <text x="14" y="140" class="m" font-size="8.5" fill="#7c7e86" letter-spacing="1">CONFIGURATION</text>
-  <text x="44" y="168" class="t" font-size="11.5">Server Settings</text>
-  <text x="44" y="202" class="t" font-size="11.5">Mod Manager</text>
-  <text x="44" y="236" class="t" font-size="11.5">Network &amp; Tunnels</text>
-  <text x="44" y="270" class="t" font-size="11.5">Cloud Transfer</text>
-
-  <text x="14" y="312" class="m" font-size="8.5" fill="#7c7e86" letter-spacing="1">DIAGNOSTICS</text>
-  <text x="44" y="340" class="t" font-size="11.5">Scan &amp; Fix</text>
-
-  <text x="14" y="382" class="m" font-size="8.5" fill="#7c7e86" letter-spacing="1">APP</text>
-  <text x="44" y="410" class="t" font-size="11.5">More Tools</text>
-
-  <circle cx="16" cy="778" r="3.5" fill="#6b6e76"/>
-  <text x="26" y="782" class="ts" font-size="10.5">Server stopped</text>
-
-  <rect x="10" y="794" width="206" height="30" rx="5" fill="#1b6b4d" stroke="#28946c" stroke-width="1"/>
-  <text x="113" y="813" text-anchor="middle" class="tb" font-size="11.5" fill="#eafff5">Start Server</text>
-
-  <rect x="10" y="830" width="206" height="26" rx="5" fill="#3b2326" stroke="#543034" stroke-width="1"/>
-  <text x="113" y="847" text-anchor="middle" class="tb" font-size="11" fill="#b37c82">Stop Server</text>
-
-  <rect x="227" y="45" width="1097" height="819" fill="#1a1b1f"/>
-  <text x="252" y="78" class="th" font-size="18">Dashboard</text>
-  <text x="252" y="96" class="ts" font-size="10.5">Server status and the addresses your friends use to join.</text>
-
-  <rect x="252" y="114" width="1046" height="90" rx="6" fill="#202226" stroke="#2e3037" stroke-width="1"/>
-  <rect x="252" y="114" width="1046" height="2" fill="#d47a2c"/>
-  <circle cx="280" cy="154" r="4.5" fill="#7e8189"/>
-  <text x="304" y="153" class="th" font-size="20">Server stopped</text>
-  <text x="304" y="174" class="ts" font-size="10.5">Start the server when your key and map are ready.</text>
-
-  <rect x="988" y="140" width="72" height="22" rx="11" fill="#23252b" stroke="#353840"/>
-  <text x="1024" y="154.5" text-anchor="middle" class="t" font-size="9.5">Gridmap v2</text>
-
-  <rect x="1068" y="140" width="50" height="22" rx="11" fill="#382d12" stroke="#7a5d1d"/>
-  <text x="1093" y="154.5" text-anchor="middle" class="tb" font-size="9.5" fill="#e5b53a">Private</text>
-
-  <rect x="1126" y="140" width="66" height="22" rx="11" fill="#142e25" stroke="#26614d"/>
-  <text x="1159" y="154.5" text-anchor="middle" class="tb" font-size="9.5" fill="#46d49b">Key ready</text>
-
-  <rect x="1200" y="140" width="76" height="22" rx="11" fill="#23252b" stroke="#353840"/>
-  <text x="1238" y="154.5" text-anchor="middle" class="t" font-size="9.5">0 player(s)</text>
-
-  <rect x="252" y="216" width="508" height="316" rx="6" fill="#202226" stroke="#2e3037"/>
-  <text x="268" y="240" class="th" font-size="12.5">Join addresses</text>
-  <rect x="684" y="226" width="60" height="22" rx="4" fill="#25272d" stroke="#373a42"/>
-  <text x="714" y="240.5" text-anchor="middle" class="t" font-size="9.5">Refresh</text>
-
-  <rect x="266" y="262" width="480" height="44" rx="5" fill="#181a1e" stroke="#2a2c33"/>
-  <text x="280" y="288" class="ts" font-size="10">VPN</text>
-  <text x="322" y="288" class="m" font-size="11" fill="#e49a47">•••:30814</text>
-  <text x="612" y="288" class="ts" font-size="10">Radmin VPN</text>
-  <rect x="690" y="272" width="46" height="24" rx="4" fill="#23252b" stroke="#363941"/>
-  <text x="713" y="288" text-anchor="middle" class="t" font-size="9.5">Copy</text>
-
-  <rect x="266" y="314" width="480" height="44" rx="5" fill="#181a1e" stroke="#2a2c33"/>
-  <text x="280" y="340" class="ts" font-size="10">LAN</text>
-  <text x="322" y="340" class="m" font-size="11" fill="#e49a47">•••:30814</text>
-  <text x="628" y="340" class="ts" font-size="10">Ethernet</text>
-  <rect x="690" y="324" width="46" height="24" rx="4" fill="#23252b" stroke="#363941"/>
-  <text x="713" y="340" text-anchor="middle" class="t" font-size="9.5">Copy</text>
-
-  <rect x="266" y="366" width="480" height="44" rx="5" fill="#181a1e" stroke="#2a2c33"/>
-  <text x="280" y="392" class="ts" font-size="10">LAN</text>
-  <text x="322" y="392" class="m" font-size="11" fill="#e49a47">•••:30814</text>
-  <text x="618" y="392" class="ts" font-size="10">Ethernet 2</text>
-  <rect x="690" y="376" width="46" height="24" rx="4" fill="#23252b" stroke="#363941"/>
-  <text x="713" y="392" text-anchor="middle" class="t" font-size="9.5">Copy</text>
-
-  <text x="266" y="438" class="ts" font-size="10">Friends paste one of these into BeamMP → Direct Connect, together with the port.</text>
-
-  <rect x="776" y="216" width="522" height="316" rx="6" fill="#202226" stroke="#2e3037"/>
-  <text x="792" y="240" class="th" font-size="12.5">This session</text>
-
-  <rect x="790" y="256" width="494" height="52" rx="5" fill="#181a1e" stroke="#2a2c33"/>
-  <text x="804" y="276" class="tb" font-size="10.5">Server name</text>
-  <text x="804" y="294" class="ts" font-size="9.5">K BNG M Server</text>
-
-  <rect x="790" y="316" width="494" height="52" rx="5" fill="#181a1e" stroke="#2a2c33"/>
-  <text x="804" y="336" class="tb" font-size="10.5">Port</text>
-  <text x="804" y="354" class="ts" font-size="9.5">30814 (TCP + UDP)</text>
-
-  <rect x="790" y="376" width="494" height="52" rx="5" fill="#181a1e" stroke="#2a2c33"/>
-  <text x="804" y="396" class="tb" font-size="10.5">Windows Firewall</text>
-  <text x="804" y="414" class="ts" font-size="9.5">Windows Firewall allows inbound port 30814 (K BNG M Hoster TCP 30814).</text>
-  <rect x="1218" y="390" width="50" height="20" rx="10" fill="#142e25" stroke="#26614d"/>
-  <text x="1243" y="403.5" text-anchor="middle" class="tb" font-size="9" fill="#46d49b">Open</text>
-
-  <rect x="790" y="436" width="494" height="48" rx="5" fill="#181a1e" stroke="#2a2c33"/>
-  <text x="804" y="455" class="tb" font-size="10.5">BeamMP Launcher</text>
-  <text x="804" y="471" class="ts" font-size="9.5">Detected</text>
-  <rect x="1230" y="448" width="36" height="20" rx="10" fill="#142e25" stroke="#26614d"/>
-  <text x="1248" y="461.5" text-anchor="middle" class="tb" font-size="9" fill="#46d49b">OK</text>
-
-  <rect x="790" y="492" width="494" height="30" rx="5" fill="#181a1e" stroke="#2a2c33"/>
-  <text x="804" y="505" class="tb" font-size="10.5">Visibility</text>
-  <text x="804" y="517" class="ts" font-size="9.5">Hidden from the server list</text>
-
-  <rect x="252" y="544" width="1046" height="94" rx="6" fill="#202226" stroke="#2e3037"/>
-  <text x="268" y="568" class="th" font-size="12.5">Diagnosis</text>
-  <rect x="1182" y="554" width="100" height="22" rx="4" fill="#25272d" stroke="#373a42"/>
-  <text x="1232" y="568.5" text-anchor="middle" class="t" font-size="9.5">Run diagnosis</text>
-  <rect x="266" y="582" width="1018" height="42" rx="4" fill="#1b1c20" stroke="#2c2e35" stroke-dasharray="3 3"/>
-  <text x="775" y="607" text-anchor="middle" class="ts" font-size="10.5">Run a diagnosis for the server log, loopback, public IP and CGNAT state.</text>
-
-  <rect x="252" y="652" width="1046" height="188" rx="6" fill="#202226" stroke="#2e3037"/>
-  <text x="268" y="676" class="th" font-size="12.5">Server log</text>
-  <rect x="1216" y="662" width="66" height="22" rx="4" fill="#25272d" stroke="#373a42"/>
-  <text x="1249" y="676.5" text-anchor="middle" class="t" font-size="9.5">Refresh</text>
-  <rect x="266" y="692" width="1018" height="132" rx="4" fill="#17181c" stroke="#2a2c33"/>
-  <text x="282" y="714" class="m" font-size="10.5" fill="#8e9098">No log output yet.</text>
-</svg>`;
-
 /* ==========================================================================
    SITE CONFIG — ALL DISCORD LINKS → https://discord.gg/RGuTCDPJhH
    ========================================================================== */
@@ -2490,10 +2542,15 @@ const SITE_CONFIG = {
   fallbackRelease: {
     tag_name: 'v0.8.0',
     name: 'Command Center v0.8.0',
-    published_at: null,
+    published_at: '2026-12-18T17:19:17Z',
     html_url: 'https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest',
     body: '- New v0.8.0 Server Command Center interface\n- Stealth mode toggle in the title bar to hide your IP\n- Cloud Transfer with chunked mod export & install\n- Scan & Fix diagnostics with one-click repair\n- Mod Manager with repository detection and dedupe',
-    assets: []
+    assets: [
+      {
+        name: 'K.BNG.M.Hoster.Setup.0.8.0.exe',
+        browser_download_url: 'https://github.com/Kinan0713/K-BNG-M-Hoster/releases/download/v0.8.0/K.BNG.M.Hoster.Setup.0.8.0.exe'
+      }
+    ]
   }
 };
 
@@ -2588,19 +2645,27 @@ function applyConfigText() {
   const lightbox = $('#lightbox');
   const lbImg = $('#lbImg');
   const lbClose = $('#lbClose');
+  let lastFocus = null;
 
-  const embeddedDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(EMBEDDED_UI_SVG);
-  if (img) img.src = embeddedDataUri;
+  function isOpen() { return lightbox.classList.contains('open'); }
 
   function openLightbox() {
     if (lbImg && img) lbImg.src = img.currentSrc || img.src;
+    lastFocus = document.activeElement;
     lightbox.classList.add('open');
+    lightbox.removeAttribute('inert');
+    lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    lbClose.focus();
+    if (lbClose) lbClose.focus();
   }
-  function closeLightbox() {
+  function closeLightbox(restoreFocus = true) {
+    if (!isOpen()) return;
     lightbox.classList.remove('open');
+    lightbox.setAttribute('inert', '');
+    lightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (restoreFocus && lastFocus && lastFocus.focus) lastFocus.focus();
+    lastFocus = null;
   }
 
   if (viewport) {
@@ -2609,9 +2674,20 @@ function applyConfigText() {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(); }
     });
   }
-  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lbClose) lbClose.addEventListener('click', () => closeLightbox());
   if (lightbox) lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && isOpen()) { closeLightbox(); return; }
+    if (e.key === 'Tab' && isOpen()) {
+      // Keep keyboard focus inside the open lightbox.
+      const focusables = $$('button, [href], [tabindex]:not([tabindex="-1"])', lightbox);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 })();
 
 /* ==========================================================================
@@ -2619,10 +2695,11 @@ function applyConfigText() {
    ========================================================================== */
 (function initReleaseSync() {
   const API = `https://api.github.com/repos/${REPO}/releases/latest`;
-  const CACHE_KEY = 'kbngm_release_v17';
+  const CACHE_KEY = 'kbngm_release_v18';
   const TTL = 10 * 60 * 1000;
   const pill = $('#livePill');
   const pillText = $('#pillText');
+  let shownVersion = null;
 
   function setPill(state, text) {
     if (!pill) return;
@@ -2643,26 +2720,48 @@ function applyConfigText() {
     return line.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_`~]/g, '').trim();
   }
 
+  function pickAsset(rel) {
+    if (!Array.isArray(rel.assets) || !rel.assets.length) return null;
+    return (
+      rel.assets.find(a => /\.exe$/i.test(a.name || '') && /setup/i.test(a.name || '')) ||
+      rel.assets.find(a => /\.exe$/i.test(a.name || '')) ||
+      rel.assets.find(a => /\.(msi|zip)$/i.test(a.name || '')) ||
+      null
+    );
+  }
+
+  function fmtCount(n) {
+    try { return n.toLocaleString('en-US'); } catch { return String(n); }
+  }
+
   function applyRelease(rel, sourceLabel) {
     if (!rel || !rel.tag_name) return;
     const version = rel.tag_name;
     const url = rel.html_url || RELEASE_URL;
-
-    let assetUrl = url;
-    if (Array.isArray(rel.assets) && rel.assets.length) {
-      const asset =
-        rel.assets.find(a => /\.exe$/i.test(a.name || '')) ||
-        rel.assets.find(a => /\.(msi|zip)$/i.test(a.name || ''));
-      if (asset && asset.browser_download_url) assetUrl = asset.browser_download_url;
-    }
+    const asset = pickAsset(rel);
+    const assetUrl = asset && asset.browser_download_url ? asset.browser_download_url : url;
 
     $$('[data-release-version]').forEach(el => { el.textContent = version; });
     $$('[data-release-link]').forEach(el => { el.setAttribute('href', url); });
-    $$('.btn-primary[data-release-link]').forEach(el => { el.setAttribute('href', assetUrl); });
+    // Primary buttons go straight to the installer file; the release page is the fallback.
+    $$('.btn-primary[data-release-link], .nav-cta[data-release-link]').forEach(el => { el.setAttribute('href', assetUrl); });
 
     const published = fmtDate(rel.published_at);
     $$('[data-release-date]').forEach(el => {
       el.textContent = published ? `Released ${published}` : sourceLabel;
+    });
+
+    const totalDownloads = Array.isArray(rel.assets)
+      ? rel.assets.reduce((sum, a) => sum + (typeof a.download_count === 'number' ? a.download_count : 0), 0)
+      : 0;
+    $$('[data-release-downloads]').forEach(el => {
+      if (totalDownloads > 0) {
+        el.textContent = ` · ${fmtCount(totalDownloads)} downloads`;
+        el.hidden = false;
+      } else {
+        el.textContent = '';
+        el.hidden = true;
+      }
     });
 
     if (rel.name) $$('[data-release-title]').forEach(el => { el.textContent = rel.name; });
@@ -2687,17 +2786,22 @@ function applyConfigText() {
       });
     }
 
+    shownVersion = version;
     setPill('live', `Live · ${version}`);
     requestAnimationFrame(measureSections);
   }
 
+  // Show cached release data right away, even when it is old, so the direct
+  // installer link works before the API answers.
+  let hasCache = false;
   try {
     const raw = localStorage.getItem(CACHE_KEY);
     if (raw) {
       const cached = JSON.parse(raw);
-      if (cached && cached.data && Date.now() - cached.ts < TTL) {
+      if (cached && cached.data) {
         applyRelease(cached.data, 'Latest release on GitHub');
-        return;
+        hasCache = true;
+        if (Date.now() - cached.ts < TTL) return;
       }
     }
   } catch (_) {}
@@ -2711,6 +2815,10 @@ function applyConfigText() {
       try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch (_) {}
     })
     .catch(() => {
+      if (hasCache) {
+        setPill('offline', `Cached · ${shownVersion}`);
+        return;
+      }
       applyRelease(SITE_CONFIG.fallbackRelease, 'Release date on GitHub');
       setPill('offline', `Cached · ${SITE_CONFIG.fallbackRelease.tag_name}`);
     });
@@ -2901,20 +3009,30 @@ addEventListener('resize', () => { measureSections(); onScroll(); closeMenu(); }
 
 if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-function closeMenu() {
-  if (!menuBtn || !navLinks) return;
+function closeMenu(restoreFocus = false) {
+  if (!menuBtn || !navLinks || !navLinks.classList.contains('open')) return;
   navLinks.classList.remove('open');
   menuBtn.setAttribute('aria-expanded', 'false');
+  if (restoreFocus) menuBtn.focus();
+}
+function openMenu() {
+  navLinks.classList.add('open');
+  menuBtn.setAttribute('aria-expanded', 'true');
+  const first = navLinks.querySelector('a');
+  if (first) first.focus();
 }
 if (menuBtn && navLinks) {
   menuBtn.addEventListener('click', e => {
     e.stopPropagation();
-    const open = navLinks.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', String(open));
+    if (navLinks.classList.contains('open')) closeMenu();
+    else openMenu();
   });
   navLinks.addEventListener('click', e => { if (e.target.tagName === 'A') closeMenu(); });
   document.addEventListener('click', e => {
     if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navLinks.classList.contains('open')) closeMenu(true);
   });
 }
 
