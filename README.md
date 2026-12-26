@@ -60,7 +60,7 @@ A one-click BeamMP server host for BeamNG.drive. No config files, no console com
 
 > **Windows may warn you about the app.** The installer is unsigned, so Windows Defender and SmartScreen sometimes flag it as a false positive. See [Troubleshooting](#troubleshooting--known-issues) for how to get past it.
 
-> **Hosting on a dedicated server or VPS?** Turn on **Force Mode** so the app starts the server with the minimum information it has, instead of waiting on input from someone sitting at the machine.
+> **Hosting on a dedicated server or VPS?** Turn on **Force Mode** on a PC that only hosts. The server starts without BeamNG.drive or the BeamMP Launcher, and BeamNG checks no longer hold it back.
 
 > **Legacy script edition (optional, unsupported).** The repository still contains the original script-based edition — double-click `Start_Here.bat`, or run `Server\Play_BeamMP.bat`. See `Server\README.txt`. New users should use the installer.
 
@@ -70,14 +70,14 @@ A one-click BeamMP server host for BeamNG.drive. No config files, no console com
 
 **Hosting**
 - **One-click server start** — launches and manages your BeamMP server with no config files or console commands.
-- **Dashboard** `Ctrl+H` — live telemetry (server state, port and protocol, visibility, reachability), AuthKey readiness, recommended friend route, and a connection matrix with one-click copy buttons.
+- **Dashboard** `Ctrl+H` — server state, copyable join addresses, port (TCP + UDP), visibility, AuthKey readiness, firewall state, BeamMP Launcher state, and a one-click diagnosis for the server log, loopback, public IP and CGNAT.
 - **Server Settings** `Ctrl+T` — server name, max players, max cars, port, IP lock, server key, searchable map picker, Public/Private visibility, and saved presets. *Private servers don't require an AuthKey.*
 
 **Diagnostics**
-- **Scan & Fix** `Ctrl+F` — checks key, port, firewall, VPNs, maps, CGNAT, and external reachability. Each check has its own one-click **Fix**, plus **Fix All Possible**.
+- **Scan & Fix** `Ctrl+F` — checks the server key, BeamMP Launcher, BeamNG.drive, server port, Visual C++ runtime, map, server and game firewall rules, Tailscale, Teredo, VPNs, mods, disk space, and CGNAT. Each fixable check has its own **Fix**, plus **Fix all possible**.
 
 **Networking**
-- **Network & Tunnels** `Ctrl+V` — helpers for Radmin VPN, Hamachi, ZeroTier, Tailscale, and Playit.gg, plus a bundled **FRP tunnel** (no router port forwarding, works behind CGNAT).
+- **Network & Tunnels** `Ctrl+N` — copy the addresses friends can use, start or stop Radmin VPN, Hamachi, ZeroTier and Tailscale, see Playit.gg, and manage the FRP tunnel. The FRP client is bundled, but it needs your own relay server, costs money to run, and the app marks it as very experimental.
 
 **Content Management**
 - **Mod Manager** `Ctrl+M` — drag-and-drop `.zip` mods, multi-select enable/disable, and safety scanning.
@@ -86,7 +86,7 @@ A one-click BeamMP server host for BeamNG.drive. No config files, no console com
 
 **Deployment**
 - **Custom file locations** — you choose where files are located. Point the install folder, server files, and server mods folder wherever you like, so the app never collides with another BeamMP server, an existing BeamNG install, or a second copy of the tool.
-- **Force Mode** — forces the server to start with as little information as it has available. Built for server use: on a dedicated machine or VPS there's nobody at the keyboard to answer prompts, so Force Mode skips them and brings the server up with the minimum data it needs.
+- **Force Mode** — built for a PC that only hosts. The server starts without BeamNG.drive or the BeamMP Launcher, and BeamNG checks no longer hold it back. Turning it on points the Mod Manager at the server's own mods folder.
 
 **Interface**
 - **Redesigned UI** — a new look with animations and visual effects throughout the app.
@@ -95,8 +95,6 @@ A one-click BeamMP server host for BeamNG.drive. No config files, no console com
 **Updates**
 - **Automatic updates** — the app checks for new releases and installs them on its own, so you stay on the latest version without re-downloading the installer each time.
 
-**Help**
-- **Built-in Guide** `Ctrl+G` — a step-by-step interactive walkthrough.
 
 ---
 
@@ -106,7 +104,7 @@ The [video tutorial](https://youtu.be/lfS44IkpkBo) covers the full flow from sta
 
 | Method | When to use it | What friends do |
 |---|---|---|
-| **FRP tunnel** | Anywhere, even behind CGNAT — requires a shared frps server | Direct Connect to the FRP server address shown on your Stats page |
+| **FRP tunnel** | Anywhere, even behind CGNAT — requires a shared frps server (usually a paid VPS). The app marks it as very experimental. | Direct Connect to the FRP server address shown in the app |
 | **Tailscale** | Easy, no router changes, private group | Join your Tailscale network, then Direct Connect to your Tailscale IP |
 | **Port forwarding** *(Public)* | You want anyone to find your server in the BeamMP list | Search your server name in the BeamMP browser, or Direct Connect to your public IP |
 | **P2P VPN** *(Radmin / Hamachi / ZeroTier)* | Your ISP blocks port forwarding (CGNAT) | Install the same VPN app, join your network, then Direct Connect to your VPN IP |
@@ -203,7 +201,7 @@ Other ways to help, at no cost:
 ### Features
 
 - **Installer** — automatic per-user installation, shortcuts, and uninstaller.
-- **New app surface** — the desktop app hosts the server engine headlessly; all v0.7.1.1 features (dashboard, settings, scan & fix, network/VPN manager, mod manager, cloud transfer, guide) remain available.
+- **New app surface** — the desktop app hosts the server engine headlessly; the dashboard, settings, scan & fix, network/VPN manager, mod manager and cloud transfer remain available.
 - **VPN detection rework** — install detection no longer scans Start-Menu shortcuts (slow); it uses a cached registry-only lookup with a `-Force` refresh option.
 - **VPN IP detection rework** — network adapters are enumerated via .NET APIs instead of PowerShell cmdlets, giving faster and more reliable IP lookups for Radmin, Hamachi, ZeroTier, and Tailscale.
 - **Mod storage deduplicated** — the app no longer copies mods into every folder that needs them. A single stored copy is referenced from each location, cutting mod disk usage by roughly half and speeding up enable/disable on large mod collections.
@@ -211,7 +209,7 @@ Other ways to help, at no cost:
 ### Requested by the Community
 
 - **Custom file locations** — you now choose where files are located. The app no longer assumes a single hard-coded path: the install folder, the server files, and the server mods folder can each live wherever you like. That means a second copy of the tool, an existing BeamMP server, or a shared BeamNG install no longer step on each other's files — no more "file already in use" or overwritten-config surprises when running more than one setup on the same machine.
-- **Force Mode** — forces the server to run with as little information as it has available. It's made for server use: on a dedicated machine, VPS, or spare always-on box there's nobody at the keyboard to answer prompts, so Force Mode starts the server with the minimum data it needs and keeps it running unattended and remote.
+- **Force Mode** — built for a PC that only hosts, such as a dedicated machine or VPS. The server starts without BeamNG.drive or the BeamMP Launcher, and BeamNG checks no longer hold it back. It also points the Mod Manager at the server's own mods folder.
 - **Around 50% less space used for mods** — mods are no longer duplicated all around the place. Every folder that needs a mod now points at the same stored copy instead of keeping its own, so the same mod collection takes roughly half the disk it used to.
 - **User-selectable install path** in the setup wizard — the installation-side half of the custom-locations request.
 
