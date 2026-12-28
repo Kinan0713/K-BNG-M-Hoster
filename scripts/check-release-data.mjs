@@ -1,0 +1,76 @@
+#!/usr/bin/env node
+// Check that the release version and fallback release data agree across the
+// site files: index.html (markup, schema, fallbackRelease) and README.md.
+// Run: node scripts/check-release-data.mjs
+
+import { readFileSync } from 'node:fs';
+
+const root = new URL('..', import.meta.url);
+const html = readFileSync(new URL('index.html', root), 'utf8');
+const readme = readFileSync(new URL('README.md', root), 'utf8');
+
+const errors = [];
+const grab = (re, text, label) => {
+  const m = text.match(re);
+  if (!m) errors.push(`Missing ${label}`);
+  return m ? m[1].trim() : null;
+};
+
+const fallbackBlock = html.match(/fallbackRelease:\s*\{[\s\S]*?\n  \}\n\};/);
+if (!fallbackBlock) errors.push('Missing fallbackRelease block');
+const fallback = fallbackBlock ? fallbackBlock[0] : '';
+
+const tag = grab(/tag_name:\s*'([^']+)'/, fallback, 'fallbackRelease.tag_name');
+const version = tag ? tag.replace(/^v/, '') : null;
+const schemaVersion = grab(/"softwareVersion":\s*"([^"]+)"/, html, 'softwareVersion');
+const readmeBadge = grab(/badge\/version-([0-9.]+)-blue/, readme, 'README version badge');
+const readmeInstall = grab(/\*v([0-9.]+) \(Installer Edition\)\*/, readme, 'README title version');
+const readmeChangelog = grab(/## What's New in ([0-9.]+)/, readme, "README What's New version");
+
+const releaseName = grab(/name:\s*'([^']+)'/, fallback, 'fallbackRelease.name');
+if (version && releaseName && !releaseName.includes(version)) {
+  errors.push(`fallbackRelease.name "${releaseName}" does not include version ${version}`);
+}
+
+for (const [label, value] of [
+  ['softwareVersion', schemaVersion],
+  ['README version badge', readmeBadge],
+  ['README title', readmeInstall],
+  ["README What's New", readmeChangelog],
+]) {
+  if (version && value && value !== version) {
+    errors.push(`${label} is ${value}, fallbackRelease tag is ${tag}`);
+  }
+}
+
+const publishedAt = grab(/published_at:\s*'([^']+)'/, fallback, 'fallbackRelease.published_at');
+if (publishedAt && Number.isNaN(Date.parse(publishedAt))) {
+  errors.push(`fallbackRelease.published_at "${publishedAt}" is not a valid date`);
+}
+
+const assetUrl = grab(/browser_download_url:\s*'([^']+)'/, fallback, 'fallbackRelease asset URL');
+if (assetUrl && version) {
+  if (!assetUrl.includes(`/releases/download/${tag}/`)) {
+    errors.push(`Fallback asset URL does not use tag ${tag}: ${assetUrl}`);
+  }
+  if (!/\.exe$/i.test(assetUrl)) {
+    errors.push(`Fallback asset URL is not an installer: ${assetUrl}`);
+  }
+}
+
+const titleVersion = grab(/<h3 data-release-title>([^<]+)</, html, 'changelog title');
+if (version && titleVersion && !titleVersion.includes(version)) {
+  errors.push(`Changelog title "${titleVersion}" does not include version ${version}`);
+}
+
+const staticVersions = [...html.matchAll(/data-release-version>([^<]+)</g)].map(m => m[1].trim());
+for (const v of staticVersions) {
+  if (tag && v !== tag) errors.push(`Static version label "${v}" does not match ${tag}`);
+}
+
+if (errors.length) {
+  console.error('Release data check failed:');
+  for (const e of errors) console.error(' - ' + e);
+  process.exit(1);
+}
+console.log(`Release data OK: ${tag}, ${staticVersions.length} static labels, README and schema match.`);

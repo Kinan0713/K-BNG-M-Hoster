@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1324" height="864" viewBox="0 0 1324 864">
+  <defs>
+    <style>
+      .t { font-family: 'Segoe UI', Inter, system-ui, sans-serif; fill: #e6e7ea; }
+      .ts { font-family: 'Segoe UI', Inter, system-ui, sans-serif; fill: #8e9098; }
+      .tb { font-family: 'Segoe UI', Inter, system-ui, sans-serif; fill: #e6e7ea; font-weight: 700; }
+      .th { font-family: 'Segoe UI', Inter, system-ui, sans-serif; fill: #f0f1f3; font-weight: 700; }
+      .m { font-family: 'Consolas', 'JetBrains Mono', monospace; }
+    </style>
+  </defs>
+
+  <rect width="1324" height="864" fill="#17181c"/>
+  <rect x="0" y="0" width="1324" height="2" fill="#c86b1f"/>
+  <rect x="0" y="2" width="1324" height="42" fill="#18191d"/>
+  <line x1="0" y1="44" x2="1324" y2="44" stroke="#282a30" stroke-width="1"/>
+
+  <g transform="translate(14 13) scale(0.045)">
+    <rect width="400" height="400" rx="66" fill="#df8e2b"/>
+    <path d="M186 114 L172 76 M192 110 L190 66 M203 112 L209 78" fill="none" stroke="#0B0B0B" stroke-width="10" stroke-linecap="round"/>
+    <path d="M124 34 L140 150 L182 114 Z" fill="#CE564B" stroke="#0B0B0B" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M168 252 L222 252 L256 342 L136 342 Z" fill="#CE564B" stroke="#0B0B0B" stroke-width="18" stroke-linejoin="round"/>
+    <ellipse cx="196" cy="180" rx="82" ry="85" fill="#fff" stroke="#0B0B0B" stroke-width="18"/>
+    <ellipse cx="164" cy="182" rx="26" ry="36" fill="#fff" stroke="#0B0B0B" stroke-width="15"/>
+    <ellipse cx="228" cy="182" rx="26" ry="36" fill="#fff" stroke="#0B0B0B" stroke-width="15"/>
+  </g>
+  <text x="40" y="27" class="tb" font-size="11" letter-spacing="0.4">K BNG M HOSTER</text>
+
+  <rect x="150" y="14" width="38" height="16" rx="3" fill="#2a1c12" stroke="#874d1d" stroke-width="1"/>
+  <text x="169" y="25.5" text-anchor="middle" class="m" font-size="9" fill="#f09a45">v0.8.0</text>
+
+  <text x="198" y="26.5" class="ts" font-size="10.5">Server Command Center  •  by K BNG M Hoster Team (@Kinan0713)</text>
+
+  <rect x="646" y="13" width="62" height="18" rx="4" fill="#132c23" stroke="#275f4c" stroke-width="1"/>
+  <circle cx="656" cy="22" r="2.5" fill="#3ddc97"/>
+  <text x="663" y="25" class="tb" font-size="9" fill="#4cd49c">Stealth</text>
+
+  <g stroke="#8e9098" stroke-width="1.2">
+    <line x1="1214" y1="22" x2="1224" y2="22"/>
+    <rect x="1244" y="17" width="10" height="10" fill="none"/>
+    <path d="M1274 17 L1284 27 M1284 17 L1274 27"/>
+  </g>
+
+  <rect x="0" y="45" width="226" height="819" fill="#141519"/>
+  <line x1="226" y1="45" x2="226" y2="864" stroke="#25272d" stroke-width="1"/>
+
+  <text x="14" y="72" class="m" font-size="8.5" fill="#7c7e86" letter-spacing="1">BEAMMP SERVER</text>
+
+  <rect x="8" y="80" width="206" height="32" rx="5" fill="#251b14" stroke="#c96d21" stroke-width="1.2"/>
+  <rect x="12" y="88" width="3" height="16" rx="1.5" fill="#f08a32"/>
+  <text x="44" y="100" class="tb" font-size="11.5" fill="#f3e8dc">Dashboard</text>
+  <rect x="192" y="88" width="18" height="15" rx="3" fill="#2a1e15" stroke="#6e431e"/>
+  <text x="201" y="99" text-anchor="middle" class="m" font-size="8" fill="#d88d4a">H</text>
+
+  <text x="14" y="140" class="m" font-size="8.5" fill="#7c7e86" letter-spacing="1">CONFIGURATION</text>
+  <text x="44" y="168" class="t" font-size="11.5">Server Settings</text>
+  <text x="44" y="202" class="t" font-size="11.5">Mod Manager</text>
+  <text x="44" y="236" class="t" font-size="11.5">Network &amp; Tunnels</text>
+  <text x="44" y="270" class="t" font-size="11.5">Cloud Transfer</text>
+
+  <text x="14" y="312" class="m" font-size="8.5" fill="#7c7e86" letter-spacing="1">DIAGNOSTICS</text>
+  <text x="44" y="340" class="t" font-size="11.5">Scan &amp; Fix</text>
+
+  <text x="14" y="382" class="m" font-size="8.5" fill="#7c7e86" letter-spacing="1">APP</text>
+  <text x="44" y="410" class="t" font-size="11.5">More Tools</text>
+
+  <circle cx="16" cy="778" r="3.5" fill="#6b6e76"/>
+  <text x="26" y="782" class="ts" font-size="10.5">Server stopped</text>
+
+  <rect x="10" y="794" width="206" height="30" rx="5" fill="#1b6b4d" stroke="#28946c" stroke-width="1"/>
+  <text x="113" y="813" text-anchor="middle" class="tb" font-size="11.5" fill="#eafff5">Start Server</text>
+
+  <rect x="10" y="830" width="206" height="26" rx="5" fill="#3b2326" stroke="#543034" stroke-width="1"/>
+  <text x="113" y="847" text-anchor="middle" class="tb" font-size="11" fill="#b37c82">Stop Server</text>
+
+  <rect x="227" y="45" width="1097" height="819" fill="#1a1b1f"/>
+  <text x="252" y="78" class="th" font-size="18">Dashboard</text>
+  <text x="252" y="96" class="ts" font-size="10.5">Server status and the addresses your friends use to join.</text>
+
+  <rect x="252" y="114" width="1046" height="90" rx="6" fill="#202226" stroke="#2e3037" stroke-width="1"/>
+  <rect x="252" y="114" width="1046" height="2" fill="#d47a2c"/>
+  <circle cx="280" cy="154" r="4.5" fill="#7e8189"/>
+  <text x="304" y="153" class="th" font-size="20">Server stopped</text>
+  <text x="304" y="174" class="ts" font-size="10.5">Start the server when your key and map are ready.</text>
+
+  <rect x="988" y="140" width="72" height="22" rx="11" fill="#23252b" stroke="#353840"/>
+  <text x="1024" y="154.5" text-anchor="middle" class="t" font-size="9.5">Gridmap v2</text>
+
+  <rect x="1068" y="140" width="50" height="22" rx="11" fill="#382d12" stroke="#7a5d1d"/>
+  <text x="1093" y="154.5" text-anchor="middle" class="tb" font-size="9.5" fill="#e5b53a">Private</text>
+
+  <rect x="1126" y="140" width="66" height="22" rx="11" fill="#142e25" stroke="#26614d"/>
+  <text x="1159" y="154.5" text-anchor="middle" class="tb" font-size="9.5" fill="#46d49b">Key ready</text>
+
+  <rect x="1200" y="140" width="76" height="22" rx="11" fill="#23252b" stroke="#353840"/>
+  <text x="1238" y="154.5" text-anchor="middle" class="t" font-size="9.5">0 player(s)</text>
+
+  <rect x="252" y="216" width="508" height="316" rx="6" fill="#202226" stroke="#2e3037"/>
+  <text x="268" y="240" class="th" font-size="12.5">Join addresses</text>
+  <rect x="684" y="226" width="60" height="22" rx="4" fill="#25272d" stroke="#373a42"/>
+  <text x="714" y="240.5" text-anchor="middle" class="t" font-size="9.5">Refresh</text>
+
+  <rect x="266" y="262" width="480" height="44" rx="5" fill="#181a1e" stroke="#2a2c33"/>
+  <text x="280" y="288" class="ts" font-size="10">VPN</text>
+  <text x="322" y="288" class="m" font-size="11" fill="#e49a47">•••:30814</text>
+  <text x="612" y="288" class="ts" font-size="10">Radmin VPN</text>
+  <rect x="690" y="272" width="46" height="24" rx="4" fill="#23252b" stroke="#363941"/>
+  <text x="713" y="288" text-anchor="middle" class="t" font-size="9.5">Copy</text>
+
+  <rect x="266" y="314" width="480" height="44" rx="5" fill="#181a1e" stroke="#2a2c33"/>
+  <text x="280" y="340" class="ts" font-size="10">LAN</text>
+  <text x="322" y="340" class="m" font-size="11" fill="#e49a47">•••:30814</text>
+  <text x="628" y="340" class="ts" font-size="10">Ethernet</text>
+  <rect x="690" y="324" width="46" height="24" rx="4" fill="#23252b" stroke="#363941"/>
+  <text x="713" y="340" text-anchor="middle" class="t" font-size="9.5">Copy</text>
+
+  <rect x="266" y="366" width="480" height="44" rx="5" fill="#181a1e" stroke="#2a2c33"/>
+  <text x="280" y="392" class="ts" font-size="10">LAN</text>
+  <text x="322" y="392" class="m" font-size="11" fill="#e49a47">•••:30814</text>
+  <text x="618" y="392" class="ts" font-size="10">Ethernet 2</text>
+  <rect x="690" y="376" width="46" height="24" rx="4" fill="#23252b" stroke="#363941"/>
+  <text x="713" y="392" text-anchor="middle" class="t" font-size="9.5">Copy</text>
+
+  <text x="266" y="438" class="ts" font-size="10">Friends paste one of these into BeamMP → Direct Connect, together with the port.</text>
+
+  <rect x="776" y="216" width="522" height="316" rx="6" fill="#202226" stroke="#2e3037"/>
+  <text x="792" y="240" class="th" font-size="12.5">This session</text>
+
+  <rect x="790" y="256" width="494" height="52" rx="5" fill="#181a1e" stroke="#2a2c33"/>
+  <text x="804" y="276" class="tb" font-size="10.5">Server name</text>
+  <text x="804" y="294" class="ts" font-size="9.5">K BNG M Server</text>
+
+  <rect x="790" y="316" width="494" height="52" rx="5" fill="#181a1e" stroke="#2a2c33"/>
+  <text x="804" y="336" class="tb" font-size="10.5">Port</text>
+  <text x="804" y="354" class="ts" font-size="9.5">30814 (TCP + UDP)</text>
+
+  <rect x="790" y="376" width="494" height="52" rx="5" fill="#181a1e" stroke="#2a2c33"/>
+  <text x="804" y="396" class="tb" font-size="10.5">Windows Firewall</text>
+  <text x="804" y="414" class="ts" font-size="9.5">Windows Firewall allows inbound port 30814 (K BNG M Hoster TCP 30814).</text>
+  <rect x="1218" y="390" width="50" height="20" rx="10" fill="#142e25" stroke="#26614d"/>
+  <text x="1243" y="403.5" text-anchor="middle" class="tb" font-size="9" fill="#46d49b">Open</text>
+
+  <rect x="790" y="436" width="494" height="48" rx="5" fill="#181a1e" stroke="#2a2c33"/>
+  <text x="804" y="455" class="tb" font-size="10.5">BeamMP Launcher</text>
+  <text x="804" y="471" class="ts" font-size="9.5">Detected</text>
+  <rect x="1230" y="448" width="36" height="20" rx="10" fill="#142e25" stroke="#26614d"/>
+  <text x="1248" y="461.5" text-anchor="middle" class="tb" font-size="9" fill="#46d49b">OK</text>
+
+  <rect x="790" y="492" width="494" height="30" rx="5" fill="#181a1e" stroke="#2a2c33"/>
+  <text x="804" y="505" class="tb" font-size="10.5">Visibility</text>
+  <text x="804" y="517" class="ts" font-size="9.5">Hidden from the server list</text>
+
+  <rect x="252" y="544" width="1046" height="94" rx="6" fill="#202226" stroke="#2e3037"/>
+  <text x="268" y="568" class="th" font-size="12.5">Diagnosis</text>
+  <rect x="1182" y="554" width="100" height="22" rx="4" fill="#25272d" stroke="#373a42"/>
+  <text x="1232" y="568.5" text-anchor="middle" class="t" font-size="9.5">Run diagnosis</text>
+  <rect x="266" y="582" width="1018" height="42" rx="4" fill="#1b1c20" stroke="#2c2e35" stroke-dasharray="3 3"/>
+  <text x="775" y="607" text-anchor="middle" class="ts" font-size="10.5">Run a diagnosis for the server log, loopback, public IP and CGNAT state.</text>
+
+  <rect x="252" y="652" width="1046" height="188" rx="6" fill="#202226" stroke="#2e3037"/>
+  <text x="268" y="676" class="th" font-size="12.5">Server log</text>
+  <rect x="1216" y="662" width="66" height="22" rx="4" fill="#25272d" stroke="#373a42"/>
+  <text x="1249" y="676.5" text-anchor="middle" class="t" font-size="9.5">Refresh</text>
+  <rect x="266" y="692" width="1018" height="132" rx="4" fill="#17181c" stroke="#2a2c33"/>
+  <text x="282" y="714" class="m" font-size="10.5" fill="#8e9098">No log output yet.</text>
+</svg>

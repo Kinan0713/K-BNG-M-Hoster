@@ -1,0 +1,5 @@
+Inter and JetBrains Mono are self-hosted for this site (latin subset, variable woff2).
+Both fonts are licensed under the SIL Open Font License, Version 1.1.
+
+- Inter — https://github.com/rsms/inter — https://openfontlicense.org
+- JetBrains Mono — https://github.com/JetBrains/JetBrainsMono — https://openfontlicense.org

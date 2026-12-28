@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kinan0713.github.io/K-BNG-M-Hoster/sitemap.xml
