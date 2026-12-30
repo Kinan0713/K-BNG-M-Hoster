@@ -246,7 +246,7 @@ To load custom vehicles, maps, or physics mods onto your server:
 - **Community contributor** - v0.7.1 Command Center UI/UX Redesign & Performance Engineering:
   - Frameless dark Command Center layout with custom Win32/DWM window chrome and left sidebar navigation
   - BeamNG Carbon & Racing Orange (`#FF731D`) 5-tier surface hierarchy and custom owner-drawn controls
-  - 4-Pill Telemetry KPI Strip, AuthKey readiness banner, Recommended Friend Route badge, and 5-row Connection Matrix
+  - 4-Pill Telemetry KPI Strip, AuthKey readiness banner, Recommended Friend Route badge, and endpoint address rows
   - Rebuilt Guide & Walkthrough (`Ctrl+G`) with structured typography, callout badges, and quick-jump buttons
   - Zero-allocation GDI+ resource caching, hardware double-buffering, cached page trees (`< 1ms` switching), dirty-checked telemetry updates, and batched log rendering
 - **Community contributor** - early co-development of the launcher:

@@ -77,7 +77,7 @@ A one-click BeamMP server host for BeamNG.drive. No config files, no console com
 - **Scan & Fix** `Ctrl+F` — checks the server key, BeamMP Launcher, BeamNG.drive, server port, Visual C++ runtime, map, server and game firewall rules, Tailscale, Teredo, VPNs, mods, disk space, and CGNAT. Each fixable check has its own **Fix**, plus **Fix all possible**.
 
 **Networking**
-- **Network & Tunnels** `Ctrl+N` — copy the addresses friends can use, start or stop Radmin VPN, Hamachi, ZeroTier and Tailscale, see Playit.gg, and manage the FRP tunnel. The FRP client is bundled, but it needs your own relay server, costs money to run, and the app marks it as very experimental.
+- **Network & Tunnels** `Ctrl+V` — copy the addresses friends can use, start or stop Radmin VPN, Hamachi, ZeroTier and Tailscale, see Playit.gg, and manage the FRP tunnel. The FRP client is bundled, but it needs your own relay server, which costs money to run.
 
 **Content Management**
 - **Mod Manager** `Ctrl+M` — drag-and-drop `.zip` mods, multi-select enable/disable, and safety scanning.
@@ -104,7 +104,7 @@ The [video tutorial](https://youtu.be/lfS44IkpkBo) covers the full flow from sta
 
 | Method | When to use it | What friends do |
 |---|---|---|
-| **FRP tunnel** | Anywhere, even behind CGNAT — requires a shared frps server (usually a paid VPS). The app marks it as very experimental. | Direct Connect to the FRP server address shown in the app |
+| **FRP tunnel** | Anywhere, even behind CGNAT — requires a shared frps server (usually a paid VPS). | Direct Connect to the FRP server address shown in the app |
 | **Tailscale** | Easy, no router changes, private group | Join your Tailscale network, then Direct Connect to your Tailscale IP |
 | **Port forwarding** *(Public)* | You want anyone to find your server in the BeamMP list | Search your server name in the BeamMP browser, or Direct Connect to your public IP |
 | **P2P VPN** *(Radmin / Hamachi / ZeroTier)* | Your ISP blocks port forwarding (CGNAT) | Install the same VPN app, join your network, then Direct Connect to your VPN IP |
