@@ -640,7 +640,6 @@
     background: rgba(255, 122, 0, 0.09); border: 1px solid rgba(255, 122, 0, 0.32);
     font-size: 13px; line-height: 1.5; color: var(--text);
   }
-  .os-note[hidden] { display: none; }
   .hero-meta {
     display: flex; justify-content: center; flex-wrap: wrap;
     gap: 6px 18px; font-size: 12px; color: var(--muted);
@@ -1619,8 +1618,8 @@
   }
   .trust-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
   .trust-actions .release-link { margin-top: 0; }
-  .trust-copy-cmd { margin-top: 10px; }
-  .trust-hash [hidden], .trust-panel [hidden] { display: none !important; }
+  #copyCmd { margin-top: 10px; }
+  .trust-panel [hidden] { display: none !important; }
   .trust-missing .release-link { margin-top: 0; }
   .trust-copy {
     display: inline-flex; align-items: center; height: 30px; padding: 0 12px;
@@ -2648,7 +2647,7 @@
         <h3>Is the download safe?</h3>
         <p>The app is open source, and the installer is unsigned. That is why Windows can warn about it. <span data-hash-only>To check that you have the official file, compare its SHA-256 hash with the one here. The hash comes from the GitHub release.</span><span data-hash-missing hidden>To check that you have the official file, open the GitHub release page and compare the hash there.</span></p>
         <p class="trust-cmd">Open Command Prompt in your Downloads folder and run:<br><span id="certutilCmd">certutil -hashfile <span data-installer-name>K.BNG.M.Hoster.Setup.0.8.0.exe</span> SHA256</span></p>
-        <button type="button" class="trust-copy trust-copy-cmd" id="copyCmd">Copy command</button>
+        <button type="button" class="trust-copy" id="copyCmd">Copy command</button>
       </div>
       <div class="trust-hash">
         <span class="trust-label" data-hash-only>SHA-256 · <span data-installer-name>K.BNG.M.Hoster.Setup.0.8.0.exe</span></span>
@@ -3040,9 +3039,15 @@ function applyConfigText() {
     try { return n.toLocaleString('en-US'); } catch { return String(n); }
   }
 
-  function reportIssueHref(version) {
-    const body = `**What happened?**\n\n\n**Steps to reproduce**\n1. \n2. \n\n**App version:** ${version}\n**Windows version:** \n**Log or screenshot:** attach your log file here.\n`;
-    return `${REPO_URL}/issues/new?title=${encodeURIComponent('[Bug] ')}&body=${encodeURIComponent(body)}`;
+  function reportIssueHref(baseHref, version) {
+    try {
+      const url = new URL(baseHref, location.href);
+      const body = (url.searchParams.get('body') || '').replace(/\*\*App version:\*\*[^\n]*/, `**App version:** ${version}`);
+      url.searchParams.set('body', body);
+      return url.toString();
+    } catch (_) {
+      return baseHref;
+    }
   }
 
   function applyRelease(rel, sourceLabel) {
@@ -3060,7 +3065,7 @@ function applyConfigText() {
       ? asset.digest.slice(7).toLowerCase()
       : '';
     // Keep the pre-filled issue form in step with the shown version.
-    $$('[data-report-link]').forEach(el => { el.setAttribute('href', reportIssueHref(version)); });
+    $$('[data-report-link]').forEach(el => { el.setAttribute('href', reportIssueHref(el.getAttribute('href') || '', version)); });
 
     // Never show an old hash for a release that has no hash. Hide the hash
     // block and point to the release page instead.
@@ -3498,24 +3503,19 @@ if (menuBtn && navLinks) {
       } catch (_) { return false; }
     }
   }
-  const hashBtn = $('#copyHash');
-  if (hashBtn) {
-    hashBtn.addEventListener('click', async () => {
-      const hashEl = $('[data-installer-hash]');
-      const hash = hashEl ? hashEl.textContent.trim() : '';
-      const ok = hash ? await copyText(hash, hashEl) : false;
-      showNote(ok ? 'Hash copied.' : 'Could not copy. Select the hash and copy it by hand.');
+  [
+    ['#copyHash', '[data-installer-hash]', 'Hash'],
+    ['#copyCmd', '#certutilCmd', 'Command'],
+  ].forEach(([btnSel, elSel, name]) => {
+    const btn = $(btnSel);
+    if (!btn) return;
+    btn.addEventListener('click', async () => {
+      const el = $(elSel);
+      const text = el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+      const ok = text ? await copyText(text, el) : false;
+      showNote(ok ? `${name} copied.` : `Could not copy. Select the ${name.toLowerCase()} and copy it by hand.`);
     });
-  }
-  const cmdBtn = $('#copyCmd');
-  if (cmdBtn) {
-    cmdBtn.addEventListener('click', async () => {
-      const cmdEl = $('#certutilCmd');
-      const cmd = cmdEl ? cmdEl.textContent.replace(/\s+/g, ' ').trim() : '';
-      const ok = cmd ? await copyText(cmd, cmdEl) : false;
-      showNote(ok ? 'Command copied.' : 'Could not copy. Select the command and copy it by hand.');
-    });
-  }
+  });
 })();
 
 /* ==========================================================================
