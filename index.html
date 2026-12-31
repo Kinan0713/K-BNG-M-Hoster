@@ -124,6 +124,7 @@
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows 10, Windows 11",
       "softwareVersion": "0.8.0",
+      "datePublished": "2026-12-18",
       "downloadUrl": "https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest",
       "license": "https://github.com/Kinan0713/K-BNG-M-Hoster/blob/main/LICENSE",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -809,6 +810,34 @@
   }
   .video-link a { color: var(--accent-light); }
   .video-link a:hover { text-decoration: underline; }
+  .video-facade {
+    position: relative; display: block; width: 100%; padding: 0;
+    aspect-ratio: 16 / 9; overflow: hidden; cursor: pointer;
+    border: 0; border-radius: 16px; background: #000;
+  }
+  .video-facade img {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0.82; transition: opacity .3s, transform .5s var(--ease);
+  }
+  .video-facade:hover img, .video-facade:focus-visible img { opacity: 1; transform: scale(1.02); }
+  .video-play {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255, 122, 0, 0.95); color: #180c02;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+    transition: transform .3s var(--ease-spring);
+  }
+  .video-play svg { width: 30px; height: 30px; margin-left: 3px; }
+  .video-facade:hover .video-play, .video-facade:focus-visible .video-play { transform: translate(-50%, -50%) scale(1.08); }
+  .video-note {
+    position: absolute; left: 14px; bottom: 14px;
+    padding: 6px 11px; border-radius: 999px;
+    background: rgba(5, 4, 3, 0.78); border: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(251, 247, 241, 0.82);
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .video-facade:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 3px; }
 
   /* Floating character chip */
   .mascot-chip {
@@ -1416,6 +1445,7 @@
     margin-top: 14px; font-size: 13px; font-weight: 600;
     color: var(--accent-light);
   }
+  .release-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
   @media (max-width: 620px) {
     .release { grid-template-columns: 1fr; gap: 10px; }
   }
@@ -1553,6 +1583,51 @@
   }
   .req-list strong, .req-steps strong { color: var(--text); }
   @media (max-width: 700px) { .req-panel { grid-template-columns: 1fr; } }
+
+  /* ---------- DOWNLOAD TRUST ---------- */
+  .trust-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(20px, 3vw, 36px);
+    max-width: 960px;
+    margin: 28px auto 0;
+    padding: clamp(22px, 3vw, 32px);
+    border-radius: 22px;
+    background: rgba(61, 220, 151, 0.05);
+    border: 1px solid rgba(61, 220, 151, 0.18);
+  }
+  .trust-panel h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.015em; margin: 8px 0 10px; }
+  .trust-panel p { font-size: 13.8px; color: var(--text-2); line-height: 1.55; }
+  .trust-panel p + p { margin-top: 10px; }
+  .trust-hash { display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .trust-label {
+    font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .trust-hash code {
+    display: block; padding: 10px 12px; border-radius: 10px;
+    background: rgba(0, 0, 0, 0.38); border: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--font-mono); font-size: 11.5px; line-height: 1.5;
+    color: var(--text-2); overflow-wrap: anywhere; word-break: break-all;
+  }
+  .trust-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  .trust-actions .release-link { margin-top: 0; }
+  .trust-copy {
+    display: inline-flex; align-items: center; height: 30px; padding: 0 12px;
+    border-radius: 999px; border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.055); color: var(--text);
+    font-family: var(--font-sans); font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: border-color .2s, background .2s;
+  }
+  .trust-copy:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.3); }
+  .trust-copy:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
+  .trust-panel .trust-cmd {
+    font-family: var(--font-mono); font-size: 11px; line-height: 1.6; color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .trust-note { min-height: 18px; font-size: 12px; color: var(--success); }
+  @media (max-width: 760px) { .trust-panel { grid-template-columns: 1fr; } }
 
   /* ---------- COMPARISON TABLE ---------- */
   .compare-wrap {
@@ -2039,13 +2114,11 @@
       <p>Watch Kinan install the app, start a server, and get friends in.</p>
     </div>
     <div class="video-frame reveal">
-      <iframe
-        src="https://www.youtube-nocookie.com/embed/lfS44IkpkBo?rel=0"
-        title="K BNG M Hoster tutorial"
-        loading="lazy"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen></iframe>
+      <button class="video-facade" type="button" id="videoPlay" data-video-id="lfS44IkpkBo" aria-label="Play the tutorial video. YouTube loads after you press play.">
+        <img src="assets/tutorial-poster.jpg" width="1280" height="720" loading="lazy" alt="Video preview: Kinan installs K BNG M Hoster, starts a server, and gets friends in.">
+        <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="video-note">Press play to load YouTube</span>
+      </button>
     </div>
     <p class="video-link">Video not loading? <a href="https://youtu.be/lfS44IkpkBo" target="_blank" rel="noopener">Watch it on YouTube</a>.</p>
   </div>
@@ -2432,9 +2505,14 @@
             <li>Scan &amp; Fix diagnostics with one-click repair</li>
             <li>Mod Manager with repository detection and dedupe</li>
           </ul>
-          <a class="release-link" data-release-link href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener">
-            View full release on GitHub →
-          </a>
+          <div class="release-links">
+            <a class="release-link" data-release-link href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener">
+              View full release on GitHub →
+            </a>
+            <a class="release-link" href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases" target="_blank" rel="noopener">
+              All releases →
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -2553,7 +2631,25 @@
         <a class="release-link" data-discord-link href="https://discord.gg/RGuTCDPJhH" target="_blank" rel="noopener">Ask on Discord →</a>
       </div>
     </div>
-    <p class="feature-note reveal">Still stuck? Open an <a href="https://github.com/Kinan0713/K-BNG-M-Hoster/issues" target="_blank" rel="noopener">issue on GitHub</a> and attach your log.</p>
+    <div class="trust-panel reveal" id="verify">
+      <div>
+        <div class="eyebrow">Check the installer</div>
+        <h3>Is the download safe?</h3>
+        <p>The app is open source, and the installer is unsigned. That is why Windows can warn about it. To check that you have the official file, compare its SHA-256 hash with the one here. The hash comes from the GitHub release.</p>
+        <p class="trust-cmd">Open Command Prompt in your Downloads folder and run:<br>certutil -hashfile <span data-installer-name>K.BNG.M.Hoster.Setup.0.8.0.exe</span> SHA256</p>
+      </div>
+      <div class="trust-hash">
+        <span class="trust-label">SHA-256 · <span data-installer-name>K.BNG.M.Hoster.Setup.0.8.0.exe</span></span>
+        <code data-installer-hash>f5698ba5c9422931ff9e13cf0c9ed2f144e74a9ec972630bc64111cf3bc18b50</code>
+        <div class="trust-actions">
+          <button type="button" class="trust-copy" id="copyHash">Copy hash</button>
+          <a class="release-link" data-virustotal-link href="https://www.virustotal.com/gui/file/f5698ba5c9422931ff9e13cf0c9ed2f144e74a9ec972630bc64111cf3bc18b50" target="_blank" rel="noopener">Check on VirusTotal →</a>
+          <a class="release-link" href="https://github.com/Kinan0713/K-BNG-M-Hoster" target="_blank" rel="noopener">Read the source →</a>
+        </div>
+        <p class="trust-note" id="copyHashNote" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="feature-note reveal">Still stuck? <a href="https://github.com/Kinan0713/K-BNG-M-Hoster/issues" target="_blank" rel="noopener">Report a problem on GitHub</a> and attach your log.</p>
   </div>
 </section>
 
@@ -2696,7 +2792,7 @@
       <span>© <span id="year"></span> K BNG M Hoster · MIT License · Kinan (@Kinan0713) · <span data-release-version>v0.8.0</span></span>
       <span>Not affiliated with BeamNG GmbH or BeamMP.</span>
     </div>
-    <p class="footer-privacy">No analytics and no tracking. This page loads the GitHub API for release and star counts, and YouTube for the tutorial video.</p>
+    <p class="footer-privacy">No analytics and no tracking. This page loads the GitHub API for release and star counts. YouTube loads only when you press play on the tutorial video.</p>
   </div>
 </footer>
 
@@ -2743,6 +2839,7 @@ const SITE_CONFIG = {
     assets: [
       {
         name: 'K.BNG.M.Hoster.Setup.0.8.0.exe',
+        digest: 'sha256:f5698ba5c9422931ff9e13cf0c9ed2f144e74a9ec972630bc64111cf3bc18b50',
         browser_download_url: 'https://github.com/Kinan0713/K-BNG-M-Hoster/releases/download/v0.8.0/K.BNG.M.Hoster.Setup.0.8.0.exe'
       }
     ]
@@ -2890,7 +2987,7 @@ function applyConfigText() {
    ========================================================================== */
 (function initReleaseSync() {
   const API = `https://api.github.com/repos/${REPO}/releases/latest`;
-  const CACHE_KEY = 'kbngm_release_v18';
+  const CACHE_KEY = 'kbngm_release_v19';
   const TTL = 10 * 60 * 1000;
   const pill = $('#livePill');
   const pillText = $('#pillText');
@@ -2935,6 +3032,18 @@ function applyConfigText() {
     const url = rel.html_url || RELEASE_URL;
     const asset = pickAsset(rel);
     const assetUrl = asset && asset.browser_download_url ? asset.browser_download_url : url;
+
+    // Keep the installer name and SHA-256 hash in step with the release.
+    if (asset && asset.name) {
+      $$('[data-installer-name]').forEach(el => { el.textContent = asset.name; });
+    }
+    const digest = asset && typeof asset.digest === 'string' && /^sha256:[0-9a-f]{64}$/i.test(asset.digest)
+      ? asset.digest.slice(7).toLowerCase()
+      : '';
+    if (digest) {
+      $$('[data-installer-hash]').forEach(el => { el.textContent = digest; });
+      $$('[data-virustotal-link]').forEach(el => { el.setAttribute('href', `https://www.virustotal.com/gui/file/${digest}`); });
+    }
 
     $$('[data-release-version]').forEach(el => { el.textContent = version; });
     $$('[data-release-link]').forEach(el => { el.setAttribute('href', url); });
@@ -3311,6 +3420,59 @@ if (menuBtn && navLinks) {
     if (e.key === 'Escape' && navLinks.classList.contains('open')) closeMenu(true);
   });
 }
+
+/* ==========================================================================
+   YOUTUBE FACADE — load the player only after a click
+   ========================================================================== */
+(function initVideoFacade() {
+  const btn = $('#videoPlay');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.videoId;
+    if (!id) return;
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0&autoplay=1`;
+    frame.title = 'K BNG M Hoster tutorial';
+    frame.loading = 'eager';
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.setAttribute('allowfullscreen', '');
+    btn.replaceWith(frame);
+  });
+})();
+
+/* ==========================================================================
+   COPY INSTALLER HASH
+   ========================================================================== */
+(function initCopyHash() {
+  const btn = $('#copyHash');
+  const note = $('#copyHashNote');
+  if (!btn) return;
+  btn.addEventListener('click', async () => {
+    const hashEl = $('[data-installer-hash]');
+    const hash = hashEl ? hashEl.textContent.trim() : '';
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(hash);
+      ok = true;
+    } catch (_) {
+      try {
+        const range = document.createRange();
+        range.selectNodeContents(hashEl);
+        const sel = getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        ok = document.execCommand('copy');
+        sel.removeAllRanges();
+      } catch (_) { ok = false; }
+    }
+    if (note) {
+      note.textContent = ok ? 'Hash copied.' : 'Could not copy. Select the hash and copy it by hand.';
+      clearTimeout(note._t);
+      note._t = setTimeout(() => { note.textContent = ''; }, 2600);
+    }
+  });
+})();
 
 renderSocials();
 applyConfigText();

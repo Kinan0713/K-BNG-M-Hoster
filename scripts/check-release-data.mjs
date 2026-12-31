@@ -58,6 +58,28 @@ if (assetUrl && version) {
   }
 }
 
+const digest = grab(/digest:\s*'sha256:([0-9a-f]{64})'/, fallback, 'fallbackRelease asset digest');
+const hashLabel = grab(/data-installer-hash>([0-9a-f]{64})</, html, 'installer hash label');
+if (digest && hashLabel && digest !== hashLabel) {
+  errors.push(`Installer hash label is ${hashLabel}, fallback digest is ${digest}`);
+}
+const vtLink = grab(/data-virustotal-link href="([^"]+)"/, html, 'VirusTotal link');
+if (digest && vtLink && !vtLink.endsWith(`/gui/file/${digest}`)) {
+  errors.push(`VirusTotal link does not use hash ${digest}: ${vtLink}`);
+}
+const assetName = grab(/name:\s*'([^']+\.exe)'/, fallback, 'fallbackRelease asset name');
+const nameLabels = [...html.matchAll(/data-installer-name>([^<]+)</g)].map(m => m[1].trim());
+if (assetName) {
+  if (!nameLabels.length) errors.push('Missing installer name label');
+  for (const n of nameLabels) {
+    if (n !== assetName) errors.push(`Installer name label "${n}" does not match ${assetName}`);
+  }
+}
+const datePublished = grab(/"datePublished":\s*"([^"]+)"/, html, 'datePublished');
+if (publishedAt && datePublished && datePublished !== publishedAt.slice(0, 10)) {
+  errors.push(`datePublished ${datePublished} does not match release date ${publishedAt.slice(0, 10)}`);
+}
+
 const titleVersion = grab(/<h3 data-release-title>([^<]+)</, html, 'changelog title');
 if (version && titleVersion && !titleVersion.includes(version)) {
   errors.push(`Changelog title "${titleVersion}" does not include version ${version}`);
