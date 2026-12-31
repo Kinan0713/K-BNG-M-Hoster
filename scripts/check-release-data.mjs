@@ -75,6 +75,20 @@ if (assetName) {
     if (n !== assetName) errors.push(`Installer name label "${n}" does not match ${assetName}`);
   }
 }
+const hashOnlyCount = (html.match(/data-hash-only/g) || []).length;
+if (hashOnlyCount < 4) {
+  errors.push(`Expected 4 data-hash-only elements (label, hash, copy, VirusTotal), found ${hashOnlyCount}`);
+}
+if (!/id="trustHashMissing"[^>]*\bhidden\b/.test(html)) {
+  errors.push('Missing hidden #trustHashMissing note');
+}
+if (!/\bdata-hash-missing\b/.test(html)) {
+  errors.push('Missing data-hash-missing elements');
+}
+const missingNote = html.match(/id="trustHashMissing"[\s\S]*?<\/p>/);
+if (missingNote && !/data-release-link/.test(missingNote[0])) {
+  errors.push('#trustHashMissing note does not link to the release page');
+}
 const datePublished = grab(/"datePublished":\s*"([^"]+)"/, html, 'datePublished');
 if (publishedAt && datePublished && datePublished !== publishedAt.slice(0, 10)) {
   errors.push(`datePublished ${datePublished} does not match release date ${publishedAt.slice(0, 10)}`);

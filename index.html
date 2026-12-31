@@ -1613,6 +1613,8 @@
   }
   .trust-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
   .trust-actions .release-link { margin-top: 0; }
+  .trust-hash [hidden], .trust-panel [hidden] { display: none !important; }
+  .trust-missing .release-link { margin-top: 0; }
   .trust-copy {
     display: inline-flex; align-items: center; height: 30px; padding: 0 12px;
     border-radius: 999px; border: 1px solid var(--border-strong);
@@ -2635,15 +2637,16 @@
       <div>
         <div class="eyebrow">Check the installer</div>
         <h3>Is the download safe?</h3>
-        <p>The app is open source, and the installer is unsigned. That is why Windows can warn about it. To check that you have the official file, compare its SHA-256 hash with the one here. The hash comes from the GitHub release.</p>
+        <p>The app is open source, and the installer is unsigned. That is why Windows can warn about it. <span data-hash-only>To check that you have the official file, compare its SHA-256 hash with the one here. The hash comes from the GitHub release.</span><span data-hash-missing hidden>To check that you have the official file, open the GitHub release page and compare the hash there.</span></p>
         <p class="trust-cmd">Open Command Prompt in your Downloads folder and run:<br>certutil -hashfile <span data-installer-name>K.BNG.M.Hoster.Setup.0.8.0.exe</span> SHA256</p>
       </div>
       <div class="trust-hash">
-        <span class="trust-label">SHA-256 · <span data-installer-name>K.BNG.M.Hoster.Setup.0.8.0.exe</span></span>
-        <code data-installer-hash>f5698ba5c9422931ff9e13cf0c9ed2f144e74a9ec972630bc64111cf3bc18b50</code>
+        <span class="trust-label" data-hash-only>SHA-256 · <span data-installer-name>K.BNG.M.Hoster.Setup.0.8.0.exe</span></span>
+        <code data-hash-only data-installer-hash>f5698ba5c9422931ff9e13cf0c9ed2f144e74a9ec972630bc64111cf3bc18b50</code>
+        <p class="trust-missing" id="trustHashMissing" data-hash-missing hidden>This release does not publish a SHA-256 hash. <a class="release-link" data-release-link href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener">Open the GitHub release page →</a> and compare the file there.</p>
         <div class="trust-actions">
-          <button type="button" class="trust-copy" id="copyHash">Copy hash</button>
-          <a class="release-link" data-virustotal-link href="https://www.virustotal.com/gui/file/f5698ba5c9422931ff9e13cf0c9ed2f144e74a9ec972630bc64111cf3bc18b50" target="_blank" rel="noopener">Check on VirusTotal →</a>
+          <button type="button" class="trust-copy" data-hash-only id="copyHash">Copy hash</button>
+          <a class="release-link" data-hash-only data-virustotal-link href="https://www.virustotal.com/gui/file/f5698ba5c9422931ff9e13cf0c9ed2f144e74a9ec972630bc64111cf3bc18b50" target="_blank" rel="noopener">Check on VirusTotal →</a>
           <a class="release-link" href="https://github.com/Kinan0713/K-BNG-M-Hoster" target="_blank" rel="noopener">Read the source →</a>
         </div>
         <p class="trust-note" id="copyHashNote" role="status" aria-live="polite"></p>
@@ -3040,9 +3043,16 @@ function applyConfigText() {
     const digest = asset && typeof asset.digest === 'string' && /^sha256:[0-9a-f]{64}$/i.test(asset.digest)
       ? asset.digest.slice(7).toLowerCase()
       : '';
+    // Never show an old hash for a release that has no hash. Hide the hash
+    // block and point to the release page instead.
+    $$('[data-hash-only]').forEach(el => { el.hidden = !digest; });
+    $$('[data-hash-missing]').forEach(el => { el.hidden = !!digest; });
     if (digest) {
       $$('[data-installer-hash]').forEach(el => { el.textContent = digest; });
       $$('[data-virustotal-link]').forEach(el => { el.setAttribute('href', `https://www.virustotal.com/gui/file/${digest}`); });
+    } else {
+      const note = $('#copyHashNote');
+      if (note) note.textContent = '';
     }
 
     $$('[data-release-version]').forEach(el => { el.textContent = version; });
