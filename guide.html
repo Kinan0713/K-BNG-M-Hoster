@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How to host a BeamMP server — K BNG M Hoster setup guide</title>
+<meta name="description" content="Step-by-step guide: download K BNG M Hoster, start a BeamMP server for BeamNG.drive, pick a private or public route for friends, and add mods." />
+<link rel="canonical" href="https://kinan0713.github.io/K-BNG-M-Hoster/guide.html" />
+<meta name="theme-color" content="#050403" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="How to host a BeamMP server — K BNG M Hoster setup guide" />
+<meta property="og:description" content="Step-by-step guide: download, start a server, pick how friends connect, and add mods." />
+<meta property="og:url" content="https://kinan0713.github.io/K-BNG-M-Hoster/guide.html" />
+<meta property="og:image" content="https://kinan0713.github.io/K-BNG-M-Hoster/assets/og-image.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+<style>
+  :root { color-scheme: dark; --bg: #050403; --text: #fbf7f1; --text-2: #cfc3b5; --muted: #958573; --accent: #ff7a00; --accent-light: #ffb35c; --line: rgba(255, 255, 255, 0.12); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    padding: 0 0 56px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255, 122, 0, 0.2), transparent 60%), var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+  header { padding: 26px 0 8px; }
+  header a { color: var(--text); font-weight: 700; text-decoration: none; }
+  header a:hover { color: var(--accent-light); }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-light); margin-bottom: 10px; }
+  h1 { font-size: clamp(1.9rem, 6vw, 3rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 14px; }
+  .lead { color: var(--text-2); font-size: 1.05rem; margin-bottom: 28px; }
+  h2 { font-size: clamp(1.25rem, 3vw, 1.6rem); font-weight: 800; letter-spacing: -0.025em; margin: 36px 0 12px; }
+  p { color: var(--text-2); margin-bottom: 12px; }
+  strong { color: var(--text); }
+  a { color: var(--accent-light); }
+  a:hover { color: #fff; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 3px; border-radius: 6px; }
+  ol, ul { margin: 0 0 14px 22px; color: var(--text-2); }
+  li { margin-bottom: 8px; }
+  .card { background: rgba(255, 255, 255, 0.045); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
+  .card p:last-child { margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); color: var(--text-2); vertical-align: top; }
+  th { color: var(--text); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 700; font-size: 14px; text-decoration: none; border: 1px solid transparent; }
+  .primary { background: var(--accent); color: #180c02; }
+  .primary:hover { background: var(--accent-light); color: #180c02; }
+  .ghost { background: rgba(255, 255, 255, 0.055); color: var(--text); border-color: rgba(255, 255, 255, 0.14); }
+  .ghost:hover { border-color: rgba(255, 255, 255, 0.3); color: #fff; }
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  @media (max-width: 520px) { th, td { padding: 8px 6px; font-size: 0.9rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a href="./">← K BNG M Hoster</a></header>
+
+  <main>
+    <div class="eyebrow">Setup guide</div>
+    <h1>How to host a BeamMP server</h1>
+    <p class="lead">This guide shows how to install K BNG M Hoster, start a server for BeamNG.drive, and get your friends in. It takes about five minutes.</p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li><strong>Windows 10 or 11</strong> on the PC that hosts the server. The app is for Windows only.</li>
+      <li><strong>BeamNG.drive</strong> on each PC that will play.</li>
+      <li><strong>BeamMP AuthKey (optional).</strong> You only need one for a public server. Get a free key from <a href="https://keymaster.beammp.com" target="_blank" rel="noopener">keymaster.beammp.com</a>.</li>
+      <li><strong>No admin rights to install.</strong> The installer is per-user. Windows may still ask you to run the app as administrator.</li>
+    </ul>
+
+    <h2>Step 1 — Download and install</h2>
+    <ol>
+      <li>Download the installer from the <a href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener">official GitHub Releases page</a>. Get it only from there.</li>
+      <li>Run the installer. It creates Start Menu and Desktop shortcuts, and it lets you choose the install folder.</li>
+      <li>Start <strong>K BNG M Hoster</strong> from the Desktop or the Start Menu.</li>
+    </ol>
+    <div class="card">
+      <p><strong>Windows may warn you.</strong> The installer is unsigned, so this is a false positive. On the SmartScreen prompt, click <strong>More info → Run anyway</strong>.</p>
+      <p>If Windows Defender removed the file, open <strong>Windows Security → Virus &amp; threat protection → Protection history</strong>, then choose <strong>Restore</strong> or <strong>Allow on device</strong>.</p>
+    </div>
+    <p>You can check that you have the official file on the <a href="./#verify">main page</a>. It shows the SHA-256 hash from the GitHub release.</p>
+
+    <h2>Step 2 — Start the server</h2>
+    <ol>
+      <li>Open the app and press <strong>Start</strong>. The app handles keys, ports, the firewall rule, and network setup for you.</li>
+      <li>Windows shows a firewall prompt the first time. Click <strong>Yes</strong> to allow it. If you click No, you can add the rule later from <strong>Scan &amp; Fix</strong>.</li>
+      <li>For a <strong>public</strong> server, enter your BeamMP AuthKey when the app asks. A <strong>private</strong> server does not need one.</li>
+    </ol>
+
+    <h2>Step 3 — Pick how friends connect</h2>
+    <table>
+      <thead>
+        <tr><th>Route</th><th>Use it when</th><th>What friends do</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Tailscale</strong></td><td>Friends are on other networks. No router changes.</td><td>Join your Tailscale network, then Direct Connect to your Tailscale address.</td></tr>
+        <tr><td><strong>Local LAN</strong></td><td>Friends are in the same house.</td><td>Direct Connect to your LAN address.</td></tr>
+        <tr><td><strong>P2P VPN</strong><br>Radmin, Hamachi, ZeroTier</td><td>Your ISP blocks port forwarding.</td><td>Install the same VPN app, join your network, then Direct Connect.</td></tr>
+        <tr><td><strong>Public</strong></td><td>You want anyone to find the server in the BeamMP browser.</td><td>Search your server name in BeamMP, or Direct Connect. This route needs an AuthKey.</td></tr>
+        <tr><td><strong>FRP tunnel</strong></td><td>You run your own relay server, usually a paid VPS.</td><td>Direct Connect to the FRP address shown in the app.</td></tr>
+      </tbody>
+    </table>
+    <p>Share the join address from the <strong>Dashboard</strong> in the app. Private routes do not need open router ports.</p>
+
+    <h2>Step 4 — Add mods</h2>
+    <p>Open the <strong>Mod Manager</strong> and drag your <code>.zip</code> mods into the window. You can turn mods on or off in one click and run a safety scan. <strong>Cloud Transfer</strong> exports server mods in cloud-sized chunks, so friends can install them on their PC.</p>
+
+    <h2>If something goes wrong</h2>
+    <ul>
+      <li>Run <strong>Scan &amp; Fix</strong> in the app. It checks the server files, port 30814, firewall rules, and your network.</li>
+      <li>Read the <a href="./#faq">FAQ</a> and the <a href="./#help">common fixes</a> on the main page.</li>
+      <li>Ask on <a href="https://discord.gg/RGuTCDPJhH" target="_blank" rel="noopener">Discord</a>, or <a href="https://github.com/Kinan0713/K-BNG-M-Hoster/issues" target="_blank" rel="noopener">open an issue on GitHub</a> and attach your log.</li>
+    </ul>
+
+    <div class="row">
+      <a class="btn primary" href="https://github.com/Kinan0713/K-BNG-M-Hoster/releases/latest" target="_blank" rel="noopener">Download the latest release</a>
+      <a class="btn ghost" href="./#top">Back to the main page</a>
+      <a class="btn ghost" href="https://youtu.be/lfS44IkpkBo" target="_blank" rel="noopener">Watch the video tutorial</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>K BNG M Hoster is free and open source under the MIT license. Not affiliated with BeamNG GmbH or BeamMP.</p>
+  </footer>
+</div>
+</body>
+</html>

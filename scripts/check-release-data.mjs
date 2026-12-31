@@ -94,6 +94,25 @@ if (publishedAt && datePublished && datePublished !== publishedAt.slice(0, 10)) 
   errors.push(`datePublished ${datePublished} does not match release date ${publishedAt.slice(0, 10)}`);
 }
 
+const reportLink = grab(/data-report-link href="([^"]+)"/, html, 'pre-filled issue link');
+if (reportLink) {
+  if (!reportLink.includes('/issues/new?')) errors.push('Report link is not a new-issue URL');
+  const decoded = decodeURIComponent(reportLink.replace(/&amp;/g, '&'));
+  if (tag && !decoded.includes(`App version:** ${tag}`)) {
+    errors.push(`Report link body (App version) does not match ${tag}`);
+  }
+}
+if (!/id="copyCmd"/.test(html)) errors.push('Missing #copyCmd button');
+if (!/id="certutilCmd"/.test(html)) errors.push('Missing #certutilCmd text');
+const sitemapXml = readFileSync(new URL('sitemap.xml', root), 'utf8');
+const lastmod = grab(/<lastmod>([^<]+)<\/lastmod>/, sitemapXml, 'sitemap lastmod');
+if (lastmod) {
+  if (Number.isNaN(Date.parse(lastmod))) errors.push(`sitemap lastmod "${lastmod}" is not a valid date`);
+  else if (publishedAt && lastmod < publishedAt.slice(0, 10)) {
+    errors.push(`sitemap lastmod ${lastmod} is older than release date ${publishedAt.slice(0, 10)}`);
+  }
+}
+
 const titleVersion = grab(/<h3 data-release-title>([^<]+)</, html, 'changelog title');
 if (version && titleVersion && !titleVersion.includes(version)) {
   errors.push(`Changelog title "${titleVersion}" does not include version ${version}`);

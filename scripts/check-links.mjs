@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const pages = ['index.html', '404.html'];
+const pages = ['index.html', '404.html', 'guide.html'];
 const errors = [];
 const idsByPage = {};
 
@@ -77,16 +77,42 @@ try {
   errors.push(`manifest: read error (${e.message})`);
 }
 
-// Sitemap must list the canonical URL
-const indexHtml = readFileSync(join(root, 'index.html'), 'utf8');
-const canonical = (indexHtml.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
+// Sitemap must list the canonical URL of every indexable page
 const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
-if (!canonical) errors.push('index.html: missing canonical link');
-else if (!sitemap.includes(`<loc>${canonical}</loc>`)) errors.push(`sitemap.xml: missing canonical URL ${canonical}`);
+for (const page of pages) {
+  const html = readFileSync(join(root, page), 'utf8');
+  const canonical = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
+  if (page === 'index.html' && !canonical) errors.push('index.html: missing canonical link');
+  if (canonical && !sitemap.includes(`<loc>${canonical}</loc>`)) {
+    errors.push(`sitemap.xml: missing canonical URL ${canonical}`);
+  }
+}
+
+// README local links, images and anchors
+const readme = readFileSync(join(root, 'README.md'), 'utf8');
+const readmeNoCode = readme.replace(/```[\s\S]*?```/g, '');
+const slug = s => s.toLowerCase().replace(/[^\w\- ]/g, '').replace(/ /g, '-');
+const readmeAnchors = new Set([...readmeNoCode.matchAll(/^#+\s+(.+)$/gm)].map(m => slug(m[1].trim())));
+for (const m of readmeNoCode.matchAll(/!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+  const url = m[1].trim();
+  if (!url || url === '#' || /^(https?:|mailto:)/i.test(url)) continue;
+  if (url.startsWith('#')) {
+    if (!readmeAnchors.has(url.slice(1).toLowerCase())) errors.push(`README.md: missing anchor ${url}`);
+    continue;
+  }
+  const [pathPart, hash] = url.split('#');
+  if (pathPart && !existsSync(join(root, pathPart))) {
+    errors.push(`README.md: missing file ${url}`);
+    continue;
+  }
+  if (hash && pathPart === 'README.md' && !readmeAnchors.has(hash.toLowerCase())) {
+    errors.push(`README.md: missing anchor ${url}`);
+  }
+}
 
 if (errors.length) {
   console.error('Link check failed:');
   for (const e of errors) console.error(' - ' + e);
   process.exit(1);
 }
-console.log(`Links OK: ${pages.length} pages, anchors, assets, manifest, sitemap.`);
+console.log(`Links OK: ${pages.length} pages, README, anchors, assets, manifest, sitemap.`);
